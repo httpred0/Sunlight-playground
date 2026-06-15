@@ -19,6 +19,38 @@ The `sunlight-ads` MCP server exposes: `list_components`, `get_component {id}`, 
 - **Exactly one elevated surface** per view (the floatcard), lifted by a gold-tinted glow shadow — no hard border.
 - **Avoid**: bright startup colors, AI-glow gradients, excessive borders.
 
+## Light mode — the pattern
+
+Sunlight ships **two registers**: a dark console (base) and an intentional **light** register
+(`html[data-theme="light"]`). Light mode is **not** a dark-mode inversion — it's its own design.
+The whole thing lives in the `html[data-theme="light"]` block of `prototype/foundations.css`
+(token overrides + shared-component rules). Because pages are token-driven and share
+`console.css`/`elite.css`, **that one block applies to every page** — extend it, don't write
+per-page light CSS.
+
+Rules (match these for any new light-mode work):
+
+- **Surface ladder — cards float (lighter, not darker):** page/topbar `#FFFDFA` < cards/stage
+  `#FFFEFC` < the one focal card `#FFFEFE`. Recessed below: `--c-surface-2 #f7f6f3` (fields) <
+  `--c-surface-3 #ebe7df` (tracks). Card stroke `--c-line #ebe8e1` (soft but visible).
+- **Controls are outlines, not fills:** chips, search, period button, mast-toggle, KPI icon
+  badges, pager buttons → transparent fill + ink stroke `rgba(20,32,27,.22)` (hover `.38`).
+- **Selected / primary = dark ink** (`#060a09` buttons & selected pager, `--c-text` dropdown
+  selected) — **never gold**.
+- **Gold is rationed:** deep gold `--c-accent #a06d12` is the semantic accent; bright `#E6C074`
+  is used ONLY on exposure/heat meters and one accent moment per view. All other data marks
+  (sparklines, dots, scatter grid/labels) are **ink**.
+- **Semantic color reads true:** positive delta = vivid green `#15803d` on a green-tinted pill;
+  negative = ember `#b0413a`. Text is ink at three levels (`#14201b` / `.70` / `.52`).
+- **Dark islands:** the rail always stays dark; one focal surface per page may stay dark
+  (`.op-hero`, `.thesis`, `.explainer`) by re-declaring the dark palette. The topbar is **light**.
+- **Quiet interaction:** hover wash `--c-hover rgba(20,32,27,.045)` (rows + dropdown items match);
+  gentle scrollbar `--c-scroll-thumb .18 → --c-scroll-hover .30`; ink `::selection`.
+- **Baked SVG:** ivory (`#ece4d6`, `rgba(236,228,214,…)`) or dark (`#18221d`) `fill`/`stroke`
+  attributes need explicit `html[data-theme="light"]` overrides (CSS beats inline attrs).
+
+Always verify a light-mode change in the browser at `data-theme="light"` before committing.
+
 ## Build rules
 
 - Consume tokens via the `--c-*` / `--s-*` / `--node-*` variables (defined once in `prototype/console.css :root`,

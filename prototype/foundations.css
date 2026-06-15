@@ -156,6 +156,9 @@ html[data-theme="light"] {
   --c-scroll-hover:     rgba(20,32,27,.30);
 }
 html[data-theme="light"] body { background:var(--c-bg); background-image:radial-gradient(140% 90% at 50% -20%, var(--c-bg-glow) 0%, var(--c-bg) 60%); }
+/* Text selection: gold is reserved for signal — use a neutral ink wash in light
+   (the base ::selection in elite.css stays gold for dark mode). */
+html[data-theme="light"] ::selection { background:rgba(20,32,27,.16); }
 
 /* ── Light-mode component refinements ─────────────────────────────────────── */
 /* Primary action = near-black ink (premium, frees gold for exposure/heat) */
