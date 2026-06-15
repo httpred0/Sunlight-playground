@@ -622,3 +622,33 @@ body { background: var(--c-bg); background-image: radial-gradient(140% 90% at 50
 @media (max-width:860px){ .login { grid-template-columns:1fr; } .login .brandside { min-height:240px; } }
 
 @media (max-width:1180px){ .dash-cols, .det-grid, .th-grid, .book-split, .insert-grid { grid-template-columns:1fr; } .floatcard{ position:static; width:auto; margin-bottom:14px; } .dial{ display:none; } .catalog,.valuation{ position:static; } .test-grid{ grid-template-columns:repeat(2,1fr);} .book-kpis,.kpi-cards{ grid-template-columns:repeat(2,1fr);} .bk.hero{ grid-column:span 2; } }
+
+/* ── Mobile (≤640px) — single column, tight gutters, lean topbar ──────────── */
+@media (max-width:640px){
+  /* gutters + chrome */
+  .wrap, .wrap-wide { padding:0 16px; }
+  .rail { width:54px; flex-basis:54px; }
+  .mast-row { padding:0 12px; gap:10px; }
+  .mast-row .search { flex:1 1 auto; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .masthead .ticker { display:none; }            /* decorative marquee — drop on phones */
+  .con-head { flex-wrap:wrap; gap:12px; padding:18px 0 14px; }
+  /* every multi-column grid collapses to one column */
+  .kpi-cards, .book-kpis, .test-grid, .conv-cols, .mkt-cols, .field-grid,
+  .intake-grid, .sugg-grid, .kern-grid, .desk-grid, .dash-cols, .det-grid,
+  .th-grid, .book-split, .insert-grid, .theory-grid, .ex-cols, .dos-grid
+  { grid-template-columns:1fr !important; }
+  /* dense stat strips → two columns rather than a tall stack */
+  .op-metrics, .mkt-stats, .book-kpis { grid-template-columns:repeat(2,1fr) !important; }
+  .bk.hero { grid-column:span 2; }
+  /* universe: stack the scatter + selected-matter card (overrides inline widths) */
+  .uni-row { flex-direction:column; }
+  .uni-row .floatcard { flex:1 1 auto !important; width:auto !important; }
+  /* hot-board: stack the header, wrap the legend, scroll the wide matrix */
+  .hb-head { flex-direction:column; gap:12px; }
+  .hb-legendwrap { align-items:flex-start; }
+  .hb-legend { flex-wrap:wrap; gap:10px 16px; }
+  .hb-matrix { overflow-x:auto; grid-template-columns:150px repeat(5,minmax(108px,1fr)); }
+  /* trim the largest display headings so they don't overflow */
+  .op-h { font-size:30px; }
+  .ex-band { font-size:36px; }
+}
