@@ -3,8 +3,8 @@
     "name": "Sunlight Design System — Component Catalog",
     "description": "Tiered catalog for the Sunlight intelligence prototype (the 'console tier' on the token layer). Three tiers — atom (a single primitive shown with ALL its variants), molecule (a few atoms composed), organism (a full composed block / page region). Atoms carry a `variants` array of real-markup snippets the explorer renders as a gallery. Molecules/organisms carry `composes` (atom/molecule ids they're built from). Pair with tokens.json.",
     "tiers": { "atom": "indivisible primitive + all variants", "molecule": "small composition of atoms", "organism": "full block / region" },
-    "stylesheets": ["prototype/tokens.css", "prototype/elite.css", "prototype/console.css (console tier — primary)", "prototype/foundations.css (type/elevation/semantic/icons/light)", "prototype/dossier.css (entity dossier)", "prototype/book.css (the book — portfolio)"],
-    "pages": ["discover (dashboard)", "login", "dossier (entity dossier)", "book (the book — full portfolio table)"],
+    "stylesheets": ["prototype/tokens.css", "prototype/elite.css", "prototype/console.css (console tier — primary)", "prototype/foundations.css (type/elevation/semantic/icons/light)", "prototype/dossier.css (entity dossier)", "prototype/book.css (the book — portfolio)", "prototype/research.css (research — theory catalog)"],
+    "pages": ["discover (dashboard)", "login", "dossier (entity dossier)", "book (the book — full portfolio table)", "research (the theory catalog)"],
     "scripts": ["prototype/nav.js ([data-href])", "discover.html inline (node-select, filters, dropdowns, hot-board hover)"]
   },
 
@@ -198,6 +198,16 @@
       "tokens": ["--c-accent arc (stroke:var)", "--c-line-2 track", "mono % center"],
       "composedBy": ["assessment-summary"], "pages": "book" },
 
+    { "id": "strength-meter", "name": "Strength Meter", "tier": "atom",
+      "role": "Five-cell square meter (n filled) + mono count — theory momentum / matter weight.",
+      "anatomy": [".meter > i(.on) ×5 + .mc count"],
+      "variants": [
+        { "name": "4 / 5", "html": "<span class=\"meter\"><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i></i><span class=\"mc\">20</span></span>" },
+        { "name": "2 / 5", "html": "<span class=\"meter\"><i class=\"on\"></i><i class=\"on\"></i><i></i><i></i><i></i><span class=\"mc\">6</span></span>" }
+      ],
+      "tokens": ["--c-accent on", "--c-line-2 off", "mono count"],
+      "composedBy": ["theory-card"], "pages": "research" },
+
     { "id": "range-bar", "name": "Range Bar", "tier": "atom",
       "role": "Low–modeled–high band with midpoint marker.",
       "anatomy": [".range > .track > .fill + .mid", ".range .scale (.mv)"],
@@ -390,6 +400,33 @@
       "states": ["row hover", "responsive: win/modeled columns collapse < 1180px", "paginated 12/page (.bk-foot pager)"],
       "notes": "Recovery cell uses a fixed-width $ range (.bk-val:not(.r) .amt 118px) + fixed meta-bar (152px) so the Confirmed chip and bar align across every row.",
       "tokens": ["--c-surface", "--c-shadow", "--c-line dividers", "grid columns"], "pages": "book" },
+
+    { "id": "catalog-hero", "name": "Catalog Hero", "tier": "molecule",
+      "role": "Research editorial header — Sora italic eyebrow, large Sora display title, intro paragraph.",
+      "anatomy": [".cat-hero (.eye + h1 + .intro)"],
+      "composes": ["section-header"],
+      "tokens": ["Sora 56px title", "Sora italic eyebrow", "--fs-body intro --c-dim"], "pages": "research" },
+
+    { "id": "theory-card", "name": "Theory Card", "tier": "molecule",
+      "role": "An 'in play' ERISA theory — rank, strength meter, category chip, title, italic subtype, description, status + descriptor chips, and a live-matters footer (logos or codes).",
+      "anatomy": [".theory-card (.tc-top(.tc-rank + meter + chip), .tc-title, .tc-sub, .tc-desc, .tc-chips, .tc-foot(.tc-logos/.tc-codes + .tc-count))"],
+      "composes": ["strength-meter", "chip", "avatar"],
+      "states": ["hover (lift)"],
+      "notes": "Status chips: Emerging (tag-s norm) / Surging (tag-s high); descriptors use .chip-o (outline pill). Category tag uses tag-s ghost.",
+      "tokens": ["--c-surface card", "--fs-h2 title", "Sora italic sub", "tag-s + .chip-o"], "pages": "research" },
+
+    { "id": "catalog-footer", "name": "Catalog Footer", "tier": "molecule",
+      "role": "Full-catalog expander row — count of remaining scored theories + an open (+) affordance.",
+      "anatomy": [".cat-foot (.eye + .lbl) + .plus(.mi add)"],
+      "composes": ["icon"],
+      "tokens": ["--c-surface", "--c-line-2 plus", "Sora italic eyebrow"], "pages": "research" },
+
+    { "id": "explainer-panel", "name": "Explainer Panel", "tier": "organism",
+      "role": "Research's one elevated dark surface — two columns (The Index / Methodology) of label·value rows + a footer stat strip.",
+      "anatomy": [".explainer (.glow) > .ex-cols > .ex-col(.eye + h2 + .ex-row(.k/.v)) + .ex-stats > .st(.n/.l)"],
+      "composes": ["section-header"],
+      "notes": "Exactly one elevated surface on the page — --c-ink-deep + --elev-float, gold-tinted glow.",
+      "tokens": ["--c-ink-deep", "--elev-float", "Sora display h2", "--c-accent stats", "mono numbers"], "pages": "research" },
 
     { "id": "login", "name": "Login", "tier": "organism",
       "role": "Auth split screen — brand panel + sign-in card.",

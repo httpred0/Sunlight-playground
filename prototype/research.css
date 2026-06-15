@@ -1,0 +1,65 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   SUNLIGHT · Research — the theory catalog. Editorial hero + dark explainer
+   panel (the one elevated surface) + "in play" theory cards + full-catalog row.
+   New components: catalog-hero · explainer-panel · theory-card · strength-meter
+   · catalog-footer. Token-driven; numbers mono; Sora for display/editorial.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Editorial hero ───────────────────────────────────────────────────────── */
+.cat-hero { padding:30px 0 26px; max-width:760px; }
+.cat-hero .eye { font-family:var(--font-family-serif); font-style:italic; font-size:var(--fs-h3); color:var(--c-faint); }
+.cat-hero h1 { margin:6px 0 0; font-family:var(--font-family-serif); font-weight:var(--fw-bold); font-size:56px; line-height:1.02; letter-spacing:var(--tracking-tight); color:var(--c-text); }
+.cat-hero .intro { margin-top:18px; font-size:var(--fs-body); line-height:1.65; color:var(--c-dim); }
+
+/* ── Explainer panel — THE one elevated dark surface ──────────────────────── */
+.explainer { position:relative; overflow:hidden; background:var(--c-ink-deep); border:1px solid var(--c-line); border-radius:var(--r-card); box-shadow:var(--elev-float); padding:30px 34px 26px; }
+.explainer .glow { position:absolute; right:-80px; top:-80px; width:280px; height:280px; border-radius:50%; background:radial-gradient(circle, rgba(230,192,116,.10), transparent 70%); pointer-events:none; }
+.ex-cols { position:relative; display:grid; grid-template-columns:1fr 1fr; gap:48px; }
+.ex-col .eye { font-family:var(--font-family-serif); font-style:italic; font-size:var(--fs-title); color:var(--c-faint); }
+.ex-col h2 { margin:4px 0 22px; font-family:var(--font-family-serif); font-weight:var(--fw-semibold); font-size:30px; letter-spacing:var(--tracking-snug); color:var(--c-text); }
+.ex-row { display:grid; grid-template-columns:150px 1fr; gap:18px; padding:14px 0; border-top:1px solid var(--c-line); }
+.ex-row .k { font-size:var(--fs-body-sm); font-weight:var(--fw-semibold); color:var(--c-text); }
+.ex-row .v { font-size:var(--fs-body-sm); line-height:1.55; color:var(--c-dim); }
+.ex-stats { position:relative; display:flex; gap:44px; margin-top:26px; padding-top:22px; border-top:1px solid var(--c-line); }
+.ex-stats .st { display:flex; align-items:baseline; gap:9px; }
+.ex-stats .st .n { font-family:var(--font-family-monospace); font-variant-numeric:tabular-nums; font-size:var(--fs-h2); color:var(--c-accent); }
+.ex-stats .st .l { font-size:var(--fs-body-sm); color:var(--c-dim); }
+
+/* ── "In play" theory cards ───────────────────────────────────────────────── */
+.inplay-eye { font-family:var(--font-family-serif); font-style:italic; font-size:var(--fs-h3); color:var(--c-faint); margin:34px 0 16px; }
+.theory-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+.theory-card { display:flex; flex-direction:column; background:var(--c-surface); border:1px solid var(--c-line); border-radius:var(--r-card); box-shadow:var(--c-shadow); padding:22px 22px 0; min-height:340px; transition:border-color .15s, transform .15s; cursor:pointer; }
+.theory-card:hover { border-color:var(--c-line-2); transform:translateY(-2px); }
+.tc-top { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:14px; }
+.tc-rank { font-family:var(--font-family-monospace); font-variant-numeric:tabular-nums; font-size:26px; color:var(--c-faint); }
+.tc-tagrow { display:flex; align-items:center; gap:10px; }
+.tc-title { font-family:var(--font-family-base); font-size:var(--fs-h2); font-weight:var(--fw-semibold); letter-spacing:var(--tracking-snug); color:var(--c-text); line-height:1.2; }
+.tc-sub { font-family:var(--font-family-serif); font-style:italic; font-size:var(--fs-body-sm); color:var(--c-faint); margin-top:8px; }
+.tc-desc { font-size:var(--fs-body-sm); line-height:1.6; color:var(--c-dim); margin-top:12px; }
+.tc-chips { display:flex; flex-wrap:wrap; gap:7px; margin-top:14px; }
+.tc-foot { margin-top:auto; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 0; border-top:1px solid var(--c-line); }
+.tc-logos { display:flex; align-items:center; gap:7px; }
+.tc-logos img { width:18px; height:18px; object-fit:contain; opacity:.85; }
+.tc-codes { font-family:var(--font-family-monospace); font-size:var(--fs-caption); color:var(--c-dim); letter-spacing:.04em; }
+.tc-count { font-family:var(--font-family-serif); font-style:italic; font-size:var(--fs-caption); color:var(--c-faint); }
+
+/* strength meter (5 cells) */
+.meter { display:inline-flex; gap:3px; align-items:center; }
+.meter i { width:7px; height:7px; border-radius:2px; background:var(--c-line-2); }
+.meter i.on { background:var(--c-accent); }
+.meter .mc { font-family:var(--font-family-monospace); font-size:var(--fs-caption); color:var(--c-dim); margin-left:6px; }
+
+/* outline descriptor chip (alongside the filled tag-s) */
+.chip-o { display:inline-flex; align-items:center; height:22px; padding:0 10px; border-radius:var(--r-pill); border:1px solid var(--c-line-2); background:transparent; color:var(--c-dim); font-size:var(--fs-caption); }
+
+/* ── Full catalog expander row ────────────────────────────────────────────── */
+.cat-foot { display:flex; align-items:center; justify-content:space-between; gap:16px; margin:18px 0 48px; padding:18px 22px; background:var(--c-surface); border:1px solid var(--c-line); border-radius:var(--r-card); box-shadow:var(--c-shadow); cursor:pointer; transition:border-color .15s; }
+.cat-foot:hover { border-color:var(--c-line-2); }
+.cat-foot .eye { font-family:var(--font-family-serif); font-style:italic; font-size:var(--fs-body-sm); color:var(--c-faint); }
+.cat-foot .lbl { font-size:var(--fs-body); color:var(--c-text); margin-top:4px; }
+.cat-foot .lbl b { font-weight:var(--fw-semibold); }
+.cat-foot .plus { width:34px; height:34px; flex:0 0 auto; border-radius:var(--r-md); border:1px solid var(--c-line-2); display:grid; place-items:center; color:var(--c-dim); }
+.cat-foot .plus .mi { font-size:20px; }
+
+@media (max-width:1180px){ .theory-grid { grid-template-columns:1fr; } .ex-cols { grid-template-columns:1fr; gap:30px; } }
+@media (max-width:760px){ .cat-hero h1 { font-size:42px; } }
