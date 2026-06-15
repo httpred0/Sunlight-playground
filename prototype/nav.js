@@ -28,8 +28,11 @@
   // (without the expand animation) and save it after each toggle.
   var shell = document.querySelector('.shell');
   if (shell) {
+    var isMobile = function () { return window.matchMedia('(max-width:640px)').matches; };
+    // Restore the saved expanded state on desktop only. On mobile the rail is an
+    // off-canvas drawer that always starts closed (the menu toggle opens it).
     try {
-      if (localStorage.getItem('sunlight-nav') === 'open') {
+      if (localStorage.getItem('sunlight-nav') === 'open' && !isMobile()) {
         shell.classList.add('no-nav-anim', 'nav-open');
         void shell.offsetWidth; // flush so the restore doesn't animate
         requestAnimationFrame(function () { shell.classList.remove('no-nav-anim'); });
@@ -38,6 +41,14 @@
     var tg = document.querySelector('.mast-toggle');
     if (tg) tg.addEventListener('click', function () {
       try { localStorage.setItem('sunlight-nav', shell.classList.contains('nav-open') ? 'open' : 'closed'); } catch (e) {}
+    });
+    // Mobile drawer scrim: covers the content while the rail is open; tap to close.
+    var scrim = document.createElement('div');
+    scrim.className = 'nav-scrim';
+    shell.appendChild(scrim);
+    scrim.addEventListener('click', function () {
+      shell.classList.remove('nav-open');
+      try { localStorage.setItem('sunlight-nav', 'closed'); } catch (e) {}
     });
   }
 

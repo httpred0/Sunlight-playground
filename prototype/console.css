@@ -626,11 +626,22 @@ body { background: var(--c-bg); background-image: radial-gradient(140% 90% at 50
 
 @media (max-width:1180px){ .dash-cols, .det-grid, .th-grid, .book-split, .insert-grid { grid-template-columns:1fr; } .floatcard{ position:static; width:auto; margin-bottom:14px; } .dial{ display:none; } .catalog,.valuation{ position:static; } .test-grid{ grid-template-columns:repeat(2,1fr);} .book-kpis,.kpi-cards{ grid-template-columns:repeat(2,1fr);} .bk.hero{ grid-column:span 2; } }
 
+/* Drawer scrim is desktop-inert; it only paints on mobile when the rail is open */
+.nav-scrim { display:none; }
+
 /* ── Mobile (≤640px) — single column, tight gutters, lean topbar ──────────── */
 @media (max-width:640px){
   /* gutters + chrome */
   .wrap, .wrap-wide { padding:0 16px; }
-  .rail { width:54px; flex-basis:54px; }
+  /* left rail = off-canvas drawer: hidden until the menu toggle opens it, then it
+     slides in EXPANDED (labels) over a scrim covering the content */
+  .rail { position:fixed; top:0; left:0; height:100dvh; width:230px; flex-basis:230px;
+    z-index:120; align-items:stretch; transform:translateX(-100%);
+    transition:transform .26s var(--motion-ease-standard); }
+  .shell.nav-open .rail { transform:translateX(0); box-shadow:0 24px 70px rgba(3,13,10,.55); }
+  .nav-scrim { display:block; position:fixed; inset:0; background:rgba(3,13,10,.5);
+    z-index:110; opacity:0; pointer-events:none; transition:opacity .22s var(--motion-ease-standard); }
+  .shell.nav-open .nav-scrim { opacity:1; pointer-events:auto; }
   .mast-row { padding:0 12px; gap:10px; }
   .mast-row .search { flex:1 1 auto; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .masthead .ticker { display:none; }            /* decorative marquee — drop on phones */
