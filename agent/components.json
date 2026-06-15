@@ -45,6 +45,8 @@
         { "name": "status · low", "html": "<span class=\"tag-s low\">Stable</span>" },
         { "name": "status · crit", "html": "<span class=\"tag-s crit\">Critical</span>" },
         { "name": "ghost (unassessed)", "html": "<span class=\"tag-s ghost\">Unassessed</span>" },
+        { "name": "outline (.chip-o)", "html": "<span class=\"chip-o\">pre-precedent</span>" },
+        { "name": "source tier (.tier)", "html": "<span class=\"tier primary\">primary</span>&nbsp; <span class=\"tier ngo\">ngo</span>" },
         { "name": "gold chip", "html": "<span class=\"chip chip--gold\"><span class=\"dot\"></span> Heaviest</span>" },
         { "name": "filter + count", "html": "<span class=\"fchip\">All verticals <span class=\"ct\">12</span></span>" },
         { "name": "filter · active", "html": "<span class=\"fchip\" aria-current=\"true\">Financial Domination <span class=\"ct\">8</span></span>" },
@@ -228,6 +230,49 @@
       ],
       "tokens": ["--s-low-fg met", "--c-line-2 unmet", "--c-text checkbox on"],
       "composedBy": ["command-center"], "pages": "opportunities" },
+
+    { "id": "select", "name": "Select", "tier": "atom",
+      "role": "Native form select (and the label that pairs with it). Shares the input chrome.",
+      "anatomy": [".flabel + select.fselect"],
+      "variants": [
+        { "name": "with label", "html": "<div style=\"width:240px\"><label class=\"flabel\">Jurisdiction and forum</label><select class=\"fselect\"><option>England High Court</option></select></div>" },
+        { "name": "filter", "html": "<div style=\"width:200px\"><label class=\"flabel\">Forum</label><select class=\"fselect\"><option>All forums</option></select></div>" }
+      ],
+      "tokens": ["--c-surface-2 bg", "--c-line-2 border", "--c-accent focus", "--fs-body", "--r-md"],
+      "composedBy": ["filter-bar", "scorer", "date-range"], "pages": "opportunities" },
+
+    { "id": "segmented-control", "name": "Segmented Control", "tier": "atom",
+      "role": "Button row / single-select toggle group (the active segment fills). Case·Compare, Priority, English·Dutch.",
+      "anatomy": [".seg(.dark) > button(.on)"],
+      "variants": [
+        { "name": "two-option", "html": "<div class=\"seg dark\" style=\"width:220px\"><button class=\"on\">Case</button><button>Compare</button></div>" },
+        { "name": "three-option", "html": "<div class=\"seg dark\" style=\"width:340px\"><button>Merit-led</button><button class=\"on\">Balanced</button><button>Capital-efficient</button></div>" }
+      ],
+      "tokens": ["--c-surface-2 track", "active fill (ink/#000)", "--r-pill"],
+      "composedBy": ["command-center", "scorer"], "pages": "opportunities" },
+
+    { "id": "tabs", "name": "Tabs", "tier": "atom",
+      "role": "Underline tab bar — active tab carries a gold underline. Used for sub-views (.tabs) and the Command Center top nav (.cc-tabbar).",
+      "anatomy": [".tabs > a[aria-current]", ".cc-tabbar > .cc-tab.on"],
+      "variants": [
+        { "name": "sub-tabs", "html": "<div class=\"tabs\"><a aria-current=\"true\">Forum readiness</a><a>Rationale</a><a>Next step</a></div>" },
+        { "name": "command tabs", "html": "<div class=\"cc-tabbar\"><button class=\"cc-tab on\">Desk</button><button class=\"cc-tab\">Intake</button><button class=\"cc-tab\">Market</button><button class=\"cc-tab\">Sources</button></div>" }
+      ],
+      "tokens": ["--c-accent underline", "--c-text active / --c-dim rest", "--c-line baseline"],
+      "composedBy": ["command-center", "matter-hero"], "pages": "opportunities" },
+
+    { "id": "empty-state", "name": "Empty State", "tier": "atom",
+      "role": "Calm placeholder card for an empty list / no-results state.",
+      "anatomy": [".rf-empty"],
+      "variants": [ { "name": "empty", "html": "<div style=\"width:540px\"><div class=\"rf-empty\">No pending drafts.</div></div>" } ],
+      "tokens": ["--c-surface", "--c-line", "--c-dim text", "--r-card"],
+      "composedBy": ["review-queue"], "pages": "refinery" },
+
+    { "id": "ticker", "name": "Ticker", "tier": "atom",
+      "role": "Auto-scrolling 'heating up now' marquee of matters, edge-masked. Lives in the masthead.",
+      "anatomy": [".ticker > .track > .it(b + .th + .amt)"],
+      "tokens": ["--c-ink-deep bg", "edge mask gradient", "64s linear loop", "mono amounts"],
+      "composedBy": ["masthead"], "pages": "all" },
 
     { "id": "range-bar", "name": "Range Bar", "tier": "atom",
       "role": "Low–modeled–high band with midpoint marker.",
@@ -496,6 +541,17 @@
       "anatomy": [".rf-hero(.eye/h1/.intro/.note) + .rf-empty (pending) + .rq-table(.rq-head + .rq-row…)"],
       "composes": ["revision-row", "chip", "section-header"],
       "tokens": ["Sora display hero", "--c-surface table", "tag-s status chips"], "pages": "refinery" },
+
+    { "id": "breadcrumb-stepper", "name": "Breadcrumb + Stepper", "tier": "molecule",
+      "role": "Dossier top bar — a back-to-context breadcrumb on the left and a prev/next matter stepper on the right.",
+      "anatomy": [".dos-bar > .dos-crumb(.mi + text) + .dos-stepper > .step(.mi)"],
+      "composes": ["icon"],
+      "tokens": ["--c-dim crumb", "--c-surface step pills", "--r-pill"], "pages": "dossier" },
+
+    { "id": "metric-strip", "name": "Metric Strip", "tier": "molecule",
+      "role": "A row of hairline-divided key metrics — overline label + mono value (e.g. capital / EV / p(win) / risk-adjusted / transferability).",
+      "anatomy": [".op-metrics > .m(.k/.v)"],
+      "tokens": ["--fs-overline labels", "mono values", "--c-line dividers", "--c-surface"], "pages": "opportunities" },
 
     { "id": "login", "name": "Login", "tier": "organism",
       "role": "Auth split screen — brand panel + sign-in card.",
