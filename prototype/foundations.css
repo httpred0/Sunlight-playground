@@ -188,6 +188,10 @@ html[data-theme="light"] .filt:hover,
 html[data-theme="light"] .period-btn:hover { border-color:rgba(20,32,27,.38); }
 /* KPI icon badges: outline style (transparent fill, darker stroke) */
 html[data-theme="light"] .kpi-card .ic { background:transparent; border-color:rgba(20,32,27,.22); }
+/* the hero (exposure) card carries the accent — its badge keeps a gold stroke */
+html[data-theme="light"] .kpi-card.hero .ic { border-color:var(--c-accent); }
+/* Heat bars: the track was an un-themed ivory hair — give it real contrast under the gold fill */
+html[data-theme="light"] .heat { background:rgba(20,32,27,.12); }
 /* Section caption ("exposure × win-probability · …") used the un-themed ivory faint */
 html[data-theme="light"] .sec .note { color:var(--c-faint); }
 /* Data marks (sparklines, KPI dots, connection dots + legend) read as ink in

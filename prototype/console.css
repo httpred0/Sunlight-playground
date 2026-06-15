@@ -406,7 +406,9 @@ body { background: var(--c-bg); background-image: radial-gradient(140% 90% at 50
 .hm-ent .eb { font-family:var(--font-family-monospace); font-size:var(--fs-micro); color:var(--c-faint); margin-top:3px; }
 
 .hm-theory { align-items:center; gap:14px; padding:20px 0; }
-.hm-theory .th { display:block; }
+/* Reserve room for the trailing status chip so a long title wraps to a second
+   line and the chip flows inline with it (instead of orphaning on its own line). */
+.hm-theory .th { display:block; max-width:calc(100% - 56px); }
 .hm-theory .tn { font-size:var(--fs-body); font-weight:var(--fw-semibold); color:var(--c-text); }
 .hm-theory .tag-s { vertical-align:middle; margin-left:8px; position:relative; top:-1px; }
 .hm-theory .tnum { color:var(--c-faint); font-weight:600; margin-right:2px; }
