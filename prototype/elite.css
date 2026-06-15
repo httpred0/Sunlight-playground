@@ -24,7 +24,7 @@ a { color: inherit; text-decoration: none; }
 .mono    { font-family: var(--font-family-monospace); font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
 .eyebrow {
   font-family: var(--font-family-base); text-transform: uppercase;
-  letter-spacing: 0.18em; font-size: 10px; font-weight: 600; color: var(--gold-on-dark);
+  letter-spacing: 0.18em; font-size: var(--fs-overline); font-weight: var(--fw-semibold); color: var(--gold-on-dark);
 }
 .eyebrow.dim { color: var(--on-canvas-faint); }
 .kicker { font-family: var(--font-family-serif); font-style: italic; color: var(--on-canvas-dim); }
