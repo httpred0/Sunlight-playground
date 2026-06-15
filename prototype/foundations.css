@@ -135,11 +135,11 @@ html[data-theme="light"] {
   --sem-warning-bg:rgba(154,110,28,.13);  --sem-warning-bd:rgba(154,110,28,.34);
   --sem-error-bg:rgba(176,65,58,.11);     --sem-error-bd:rgba(176,65,58,.32);
   --sem-info-bg:rgba(67,107,120,.12);     --sem-info-bd:rgba(67,107,120,.30);
-  /* elevation — soft ink shadows */
-  --elev-1: 0 1px 2px rgba(3,13,10,.06), 0 2px 6px -3px rgba(3,13,10,.10);
-  --elev-2: 0 2px 4px rgba(3,13,10,.05), 0 10px 26px -14px rgba(3,13,10,.16);
-  --elev-3: 0 1px 2px rgba(3,13,10,.05), 0 18px 44px -22px rgba(3,13,10,.20);
-  --elev-float: 0 1px 2px rgba(3,13,10,.06), 0 22px 50px -26px rgba(160,109,18,.26), 0 6px 18px -10px rgba(160,109,18,.18);
+  /* elevation — soft, layered ink shadows so cards float (not just hairlines) */
+  --elev-1: 0 1px 2px rgba(3,13,10,.05), 0 3px 8px -3px rgba(3,13,10,.09);
+  --elev-2: 0 1px 3px rgba(3,13,10,.05), 0 6px 16px -6px rgba(3,13,10,.11), 0 14px 30px -14px rgba(3,13,10,.10);
+  --elev-3: 0 1px 2px rgba(3,13,10,.05), 0 5px 14px -4px rgba(3,13,10,.09), 0 20px 40px -16px rgba(3,13,10,.12);
+  --elev-float: 0 2px 6px -2px rgba(3,13,10,.10), 0 10px 24px -8px rgba(3,13,10,.14), 0 28px 56px -24px rgba(3,13,10,.20);
   /* adaptive helpers */
   --c-hover:        rgba(20,32,27,.045);
   --c-hover-strong: rgba(20,32,27,.08);
@@ -156,14 +156,37 @@ html[data-theme="light"] body { background:var(--c-bg); background-image:radial-
    They become a "dark island": the dark token values are re-declared on them so
    every descendant (icons, search, ticker, profile menu, action button) renders
    dark-mode-correct, and the white wordmark stays visible. */
+/* Dark islands in light mode: the chrome (rail/masthead) AND one focal surface
+   per view (floatcard, matter hero, thesis callout, explainer panel) stay dark
+   on the light page — a deliberate dark/light mix. They re-declare the full dark
+   palette so every descendant renders dark-mode-correct. */
 html[data-theme="light"] .rail,
-html[data-theme="light"] .masthead {
-  --c-rail:#060a09; --c-ink-deep:#0a100d;
-  --c-surface:#0e1512; --c-surface-2:#131c18; --c-surface-3:#18221d;
+html[data-theme="light"] .masthead,
+html[data-theme="light"] .floatcard,
+html[data-theme="light"] .op-hero,
+html[data-theme="light"] .thesis,
+html[data-theme="light"] .explainer {
+  --c-bg:#080d0b; --c-rail:#060a09; --c-ink-deep:#0a100d;
+  --c-surface:#0e1512; --c-surface-2:#131c18; --c-surface-3:#18221d; --c-panel:#0C140F;
+  --c-stage-1:#0d1411; --c-stage-2:#0a110e; --c-hero-2:#14120b;
   --c-line:rgba(236,228,214,.08); --c-line-2:rgba(236,228,214,.14);
-  --c-text:#ece4d6; --c-dim:rgba(236,228,214,.62); --c-faint:rgba(236,228,214,.40);
+  --c-text:#ece4d6; --c-dim:rgba(236,228,214,.62); --c-faint:rgba(236,228,214,.40); --c-prose:#dcd4c6;
   --c-accent:#e6c074; --c-accent-ink:#171206; --c-accent-hover:#f0d089;
-  --c-hover:rgba(236,228,214,.05); --c-hover-strong:rgba(236,228,214,.09);
+  --c-hover:rgba(236,228,214,.05); --c-hover-strong:rgba(236,228,214,.09); --node-bg-sel:#f4eedf;
+  --sem-primary:#e6c074; --sem-error:#ec8a7e; --sem-warning:#e0b06a; --sem-info:#9fbcc9; --sem-success:#a9c4a6;
+  --sem-primary-bg:rgba(230,192,116,.13); --sem-primary-bd:rgba(230,192,116,.30);
+  --sem-success-bg:rgba(157,184,154,.13); --sem-success-bd:rgba(157,184,154,.28);
+  --sem-warning-bg:rgba(224,176,106,.14); --sem-warning-bd:rgba(224,176,106,.30);
+  --sem-error-bg:rgba(224,116,106,.13); --sem-error-bd:rgba(224,116,106,.30);
+  --sem-info-bg:rgba(159,188,201,.12); --sem-info-bd:rgba(159,188,201,.26);
   --shadow-pop:0 18px 44px -18px rgba(0,0,0,.7);
+  --c-shadow:0 1px 0 rgba(255,255,255,.04) inset, 0 24px 60px -34px rgba(0,0,0,.8);
   color:#ece4d6;
+}
+/* the focal cards float on the light page with a real ink shadow (not the dark-bg gold glow) */
+html[data-theme="light"] .floatcard,
+html[data-theme="light"] .op-hero,
+html[data-theme="light"] .thesis,
+html[data-theme="light"] .explainer {
+  --elev-float:0 2px 6px -2px rgba(3,13,10,.14), 0 14px 30px -10px rgba(3,13,10,.22), 0 30px 60px -28px rgba(3,13,10,.30);
 }
