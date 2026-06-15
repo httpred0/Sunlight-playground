@@ -624,7 +624,12 @@ body { background: var(--c-bg); background-image: radial-gradient(140% 90% at 50
 .login .fcard .hint { font-size:var(--fs-body-sm); color:var(--c-dim); margin-bottom:28px; }
 @media (max-width:860px){ .login { grid-template-columns:1fr; } .login .brandside { min-height:240px; } }
 
-@media (max-width:1180px){ .dash-cols, .det-grid, .th-grid, .book-split, .insert-grid { grid-template-columns:1fr; } .floatcard{ position:static; width:auto; margin-bottom:14px; } .dial{ display:none; } .catalog,.valuation{ position:static; } .test-grid{ grid-template-columns:repeat(2,1fr);} .book-kpis,.kpi-cards{ grid-template-columns:repeat(2,1fr);} .bk.hero{ grid-column:span 2; } }
+@media (max-width:1180px){ .dash-cols, .det-grid, .th-grid, .book-split, .insert-grid { grid-template-columns:1fr; } .floatcard{ position:static; width:auto; margin-bottom:14px; } .dial{ display:none; } .catalog,.valuation{ position:static; } .test-grid{ grid-template-columns:repeat(2,1fr);} .book-kpis,.kpi-cards{ grid-template-columns:repeat(2,1fr);} .bk.hero{ grid-column:span 2; }
+  /* side-index rows/pager are absolutely positioned for the desktop stretched
+     layout; once it stacks (no fixed height) let them flow so it isn't collapsed */
+  .side-index .side-rows { position:static; inset:auto; padding:0; max-height:none; }
+  .side-index .side-pager { position:static; inset:auto; margin-top:14px; }
+}
 
 /* Drawer scrim is desktop-inert; it only paints on mobile when the rail is open */
 .nav-scrim { display:none; }
@@ -647,13 +652,23 @@ body { background: var(--c-bg); background-image: radial-gradient(140% 90% at 50
   .masthead .ticker { display:none; }            /* decorative marquee — drop on phones */
   .con-head { flex-wrap:wrap; gap:12px; padding:18px 0 14px; }
   /* every multi-column grid collapses to one column */
-  .kpi-cards, .book-kpis, .test-grid, .conv-cols, .mkt-cols, .field-grid,
+  .book-kpis, .test-grid, .conv-cols, .mkt-cols, .field-grid,
   .intake-grid, .sugg-grid, .kern-grid, .desk-grid, .dash-cols, .det-grid,
   .th-grid, .book-split, .insert-grid, .theory-grid, .ex-cols, .dos-grid
   { grid-template-columns:1fr !important; }
   /* dense stat strips → two columns rather than a tall stack */
   .op-metrics, .mkt-stats, .book-kpis { grid-template-columns:repeat(2,1fr) !important; }
   .bk.hero { grid-column:span 2; }
+  /* KPI cards → horizontal swipe rail (no visible scrollbar, bleeds to edges) */
+  .kpi-cards { display:flex; overflow-x:auto; gap:12px; margin:6px -16px 30px; padding:2px 16px;
+    scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; scrollbar-width:none; }
+  .kpi-cards::-webkit-scrollbar { display:none; }
+  .kpi-cards > .kpi-card { flex:0 0 80%; scroll-snap-align:start; }
+  /* filter row → horizontal swipe rail; the Show-heat toggle is dropped on phones */
+  .filterrow { flex-wrap:nowrap; overflow-x:auto; margin:0 -16px; padding:0 16px 16px; scrollbar-width:none; }
+  .filterrow::-webkit-scrollbar { display:none; }
+  .filterrow > * { flex:0 0 auto; }
+  .filterrow .toggle { display:none; }
   /* universe: stack the scatter + selected-matter card (overrides inline widths) */
   .uni-row { flex-direction:column; }
   .uni-row .floatcard { flex:1 1 auto !important; width:auto !important; }
