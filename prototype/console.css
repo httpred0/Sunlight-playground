@@ -392,7 +392,10 @@ body { background: var(--c-bg); background-image: radial-gradient(140% 90% at 50
 .dot.s0 { background:transparent; border:1.5px solid var(--c-line-2); }
 
 /* matrix grid */
-.hb-matrix { display:grid; grid-template-columns:300px repeat(5,1fr); }
+.hb-matrix { display:grid; grid-template-columns:300px repeat(5,1fr); overflow-x:auto; }   /* scrolls when the matrix is wider than its container (tablet/mobile); inert on desktop */
+/* Wide data tables scroll horizontally when they exceed their container (inert on desktop) */
+.tbl-wrap { overflow-x:auto; }
+.tbl-wrap .evtable { min-width:520px; }
 .hm-cell { border-bottom:1px solid var(--c-line); display:flex; }
 .hm-topspace, .hm-topband { border-bottom:0; padding:14px 0 10px; }
 .hm-topband { grid-column:2 / -1; flex-direction:column; justify-content:center; padding-left:18px; border-left:1px solid var(--c-line); }
@@ -647,10 +650,7 @@ body { background: var(--c-bg); background-image: radial-gradient(140% 90% at 50
   .hb-head { flex-direction:column; gap:12px; }
   .hb-legendwrap { align-items:flex-start; }
   .hb-legend { flex-wrap:wrap; gap:10px 16px; }
-  .hb-matrix { overflow-x:auto; grid-template-columns:150px repeat(5,minmax(108px,1fr)); }
-  /* wide data tables scroll horizontally instead of overflowing the page */
-  .tbl-wrap { overflow-x:auto; }
-  .tbl-wrap .evtable { min-width:520px; }
+  .hb-matrix { grid-template-columns:150px repeat(5,minmax(108px,1fr)); }
   /* trim the largest display headings so they don't overflow */
   .op-h { font-size:30px; }
   .ex-band { font-size:36px; }
