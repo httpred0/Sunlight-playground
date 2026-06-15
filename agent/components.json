@@ -1,220 +1,327 @@
 {
   "$meta": {
     "name": "Sunlight Design System — Component Catalog",
-    "description": "Product components for the Sunlight intelligence prototype (the 'console tier' on top of the token layer). Scope: the live pages — discover (dashboard), login, dossier (entity dossier). Each entry: anatomy (key classes), variants, states/interactions, tokens consumed, and where it's used. Pair with tokens.json.",
-    "stylesheets": ["prototype/tokens.css (imports tokens/css/*)", "prototype/elite.css (editorial layer)", "prototype/console.css (console tier — primary)", "prototype/foundations.css (type/elevation/semantic/icons/light)", "prototype/dossier.css (entity-dossier page layer)"],
-    "pages": ["discover (dashboard)", "login", "dossier (entity dossier — built from the ADS)"],
-    "scripts": ["prototype/nav.js ([data-href] navigation)", "discover.html inline (node-select, filters, period & profile dropdowns, map reflow, hot-board hover)"]
+    "description": "Tiered catalog for the Sunlight intelligence prototype (the 'console tier' on the token layer). Three tiers — atom (a single primitive shown with ALL its variants), molecule (a few atoms composed), organism (a full composed block / page region). Atoms carry a `variants` array of real-markup snippets the explorer renders as a gallery. Molecules/organisms carry `composes` (atom/molecule ids they're built from). Pair with tokens.json.",
+    "tiers": { "atom": "indivisible primitive + all variants", "molecule": "small composition of atoms", "organism": "full block / region" },
+    "stylesheets": ["prototype/tokens.css", "prototype/elite.css", "prototype/console.css (console tier — primary)", "prototype/foundations.css (type/elevation/semantic/icons/light)", "prototype/dossier.css (entity dossier)"],
+    "pages": ["discover (dashboard)", "login", "dossier (entity dossier)"],
+    "scripts": ["prototype/nav.js ([data-href])", "discover.html inline (node-select, filters, dropdowns, hot-board hover)"]
   },
 
   "components": [
-    {
-      "id": "shell",
-      "name": "App Shell",
-      "role": "Top-level dashboard layout: collapsible rail + main column.",
-      "anatomy": [".shell", ".shell.nav-open (expanded)", ".shell-main"],
-      "tokens": ["--c-bg", "--c-bg-glow (radial)"],
-      "pages": "discover"
-    },
-    {
-      "id": "rail",
-      "name": "Collapsible Navigation Rail",
-      "role": "Icon rail (68px) expanding to labelled rail (230px); brand, nav, profile menu.",
-      "anatomy": [".rail", ".railtop > .mark (.mk-icon / .mk-word brand)", ".rnav > a > svg + .rl-label (The Universe)", ".rspace", ".profile > .ravatar (.rav-ic) + .profile-menu (.pm-item, .pm-switch)"],
-      "variants": ["collapsed (default)", "expanded (.shell.nav-open)"],
-      "states": ["nav item aria-current (gold active)", "hover", "profile menu open (.profile.open)", "theme switch (.profile.light)"],
-      "interactions": ["toggle via .mast-toggle", "profile click opens menu above avatar (dark/light switch + Log out -> login)"],
-      "tokens": ["--c-rail bg", "--c-accent active", "--r-md item radius", "--r-pill avatar", "0.26s expand"],
-      "notes": "Icons, brand, and avatar are pinned to a constant x (24 / 24 / center-34) in both states so nothing shifts during the width animation — only the rail widens and labels fade in.",
-      "pages": "discover"
-    },
-    {
-      "id": "masthead",
-      "name": "Masthead / Top Bar",
-      "role": "Toggle + ask-bar + live ticker + primary action, all 38px tall.",
-      "anatomy": [".masthead > .mast-row", ".mast-toggle (.ic-open / .ic-close panel icons)", ".search (ask-bar pill)", ".ticker > .track > .it (b + .th + .amt) — marquee", ".btn--primary action"],
-      "interactions": ["marquee scrolls seamlessly (no hover pause)", "toggle expands/collapses the rail"],
-      "tokens": ["--c-surface", "--c-line-2", "--r-pill", "ticker divider rgba(236,228,214,.20)", "mask fade edges"],
-      "pages": "discover"
-    },
-    {
-      "id": "kpi-card",
-      "name": "KPI / Instrument Card",
-      "role": "Headline metric card with icon, WoW delta pill, value, label, sparkline / dots / progress.",
-      "anatomy": [".kpi-card (+ .hero)", ".kc-top (.ic icon, .delta)", ".delta (.up/.down/.flat, .dv icon+value, .wk caption)", ".val (mono)", ".lab", ".sub", ".spark (svg)", ".dots", ".prog"],
-      "variants": ["default", "hero (gold-tinted, glow)"],
-      "states": ["hover lift (-3px, gold border + shadow)", "hero hover (stronger gold border + amber glow)"],
-      "tokens": ["--c-surface", "--r-card", "--s-high (hero glow)", "--s-low (delta up)", "--s-crit (delta down)", "Geist Mono val"],
-      "notes": "Delta pill = single-line pill: trend icon + value + uppercase 'vs last wk' caption.",
-      "pages": "discover"
-    },
-    {
-      "id": "filter-bar",
-      "name": "Filter Chips + Toggle",
-      "role": "Faceted filters with dropdown menus, sort, and a heat toggle.",
-      "anatomy": [".filterrow", ".filt (.l label, .v value, .cv chevron) + .filt-menu (button list)", ".filt.sortf", ".toggle (.sw switch) 'Show heat'"],
-      "interactions": ["click .filt -> opens .filt-menu, select sets value & closes", "toggle .on shows/hides the universe heat fill (.stage.no-heat)"],
-      "states": [".filt.open (gold border, chevron flipped)", "menu item aria-selected (gold + check)"],
-      "tokens": ["--r-pill chip", "--c-surface-2 menu", "--c-accent selected", "gold switch when on"],
-      "pages": "discover"
-    },
-    {
-      "id": "period-dropdown",
-      "name": "Date-Range Button",
-      "role": "Calendar button that opens a period menu (Last 7/30/90 days, YTD, All time).",
-      "anatomy": [".period-btn (.cal icon, .pv label, .cv chevron) + .filt-menu"],
-      "tokens": ["btn--outline btn--sm base", "--c-accent open"],
-      "pages": "discover"
-    },
-    {
-      "id": "universe-scatter",
-      "name": "The Universe (4-Quadrant Scatter)",
-      "role": "Exposure x win-probability map of matters, logo-marker bubbles, quadrant cross, faded grid, heat fill.",
-      "anatomy": [".stage (+ .no-heat)", "svg.scatter-plot", "radial-masked grid <g>", "quadrant cross + watermark labels (QUICK WINS / PURSUE NOW / WATCH / BUILD THE CASE)", "axis ticks (50% / 32% / $19.2M / $558M) + titles", ".heat-fill (rounded, inset 8)", ".node (.hot / .sel): .glow .ring rect.bg image .nlabel + <title> tooltip"],
-      "interactions": ["hover marker -> native name tooltip", "click marker -> selects: swaps the floatcard data + moves ring/label/glow highlight (12-company data map)"],
-      "behavior": "Responsive reflow keeps markers a constant pixel size while the plot fills width (no distortion): viewBox width tracks container aspect at fixed height; all x-coords remapped from data; ResizeObserver-driven.",
-      "tokens": ["--node-bg / -hot / -sel", "viz grid mask", "--s-high warm quadrant", "Geist Mono ticks"],
-      "pages": "discover"
-    },
-    {
-      "id": "floatcard",
-      "name": "Selected-Matter Card",
-      "role": "The one elevated dark surface — selected entity dossier-at-a-glance beside the map.",
-      "anatomy": [".floatcard", ".fc-top (.lg logo, .nm name + .tag-s, .sub)", ".fc-progress (.pl modeled band, .bar, .fc-meta: Midpoint + Filing window right-aligned)", ".fc-instruments (.inst: .inst-lbl, svg .dial gauge 48% + ring 1/5 equal-size, .inst-chip full-width)", ".fc-alert (info-icon + bold lead : body)", ".btn--primary pinned bottom (margin-top:auto)"],
-      "tokens": ["--c-panel (card + inner panels match)", "floatcard gold-glow shadow", "--r-card / 8px inner", "--c-accent gauges"],
-      "notes": "No stroke; elevation is purely the gold-tinted glow shadow + lit top edge. Win-prob gauge & evidence ring share one 160x150 viewBox at r=60.",
-      "pages": "discover"
-    },
-    {
-      "id": "side-index",
-      "name": "Ranked Index (Heaviest Exposure)",
-      "role": "Scrollable ranked list of matters with heat bars + exposure bands + pager.",
-      "anatomy": [".side-index (.sh header)", ".side-rows (abs-positioned, internal scroll, scrollbar at edge)", ".row (.nm logo|.mark monogram + .t name/sub, .heatcell > .heat bar, .bd band)", ".side-pager (.meta, .pages > .pg)"],
-      "notes": "Height matches the universe widget; rows/pager are absolutely positioned so the card conforms to the map height. Rank numbers (.rk) hidden.",
-      "tokens": ["--c-surface", "--r-card", "heat bar gradient --viz-2 -> --c-accent"],
-      "pages": "discover"
-    },
-    {
-      "id": "hotboard-matrix",
-      "name": "Hot Board (Theory x Entity Matrix)",
-      "role": "Connection-strength matrix: theories (rows) x top entities (cols), dots = strong/moderate/limited.",
-      "anatomy": [".hotboard", ".hb-head (.hb-titlerow h2, .hb-sub + info icon, .hb-legend dot s0/s1/s2)", ".hb-matrix (grid 300px + 5fr): empty corner, .hm-ent column headers (logo+name+band), .hm-theory rows ('1.' .tnum inline + .tn + .tag-s chip), .hm-dot cells (.dot s0/s1/s2)"],
-      "interactions": ["hover a theory row or entity column -> focuses its dots, dims the rest (.sel-row / .sel-col)"],
-      "tokens": ["--s-high chip (tag-s)", "viz.connectionDot", "--c-line dividers", "Sora numbers"],
-      "notes": "Theory tags use the same .tag-s chip as 'High'/'On file'; the chip flows inline after the (wrapping) title.",
-      "pages": "discover"
-    },
-    {
-      "id": "button",
-      "name": "Button",
-      "role": "Action button family.",
-      "anatomy": [".btn + .btn--primary | .btn--outline | .btn--ghost", "sizes: .btn--sm", "layout: .btn--block"],
-      "tokens": ["--r-pill", "--c-accent primary (gold bg, ink text)", "--c-accent-hover", "outline = hairline border"],
-      "pages": "discover, login"
-    },
-    {
-      "id": "tag-chip",
-      "name": "Status Tag / Chip",
-      "role": "Compact status pill (High / On file / Emerging / Heaviest …).",
-      "anatomy": [".tag-s + .high | .norm | .low | .crit", ".chip (+ .chip--gold)"],
-      "tokens": ["--s-high / --s-norm / --s-low / --s-crit", "--r-pill"],
-      "pages": "discover"
-    },
-    {
-      "id": "section-header",
-      "name": "Section Header / Eyebrow",
-      "role": "Page + section framing.",
-      "anatomy": [".con-head (h1 + .date + control)", ".eyebrow (Sora italic)", ".faint"],
-      "tokens": ["Sora display for headings/eyebrows", "--c-faint notes"],
-      "pages": "discover, login"
-    },
-    {
-      "id": "login",
-      "name": "Login",
-      "role": "Auth split screen — brand panel + sign-in card.",
-      "anatomy": [".login split layout", ".brandside (.wm wordmark, .tag tagline, .veil)", ".formside > .fcard (h2 + .frow > .flabel + .finput, .hint)", ".btn--primary.btn--block 'Sign in'"],
-      "interactions": ["Sign in -> discover (data-href via nav.js)"],
-      "tokens": ["--c-ink-deep brandside", "--c-panel fcard", "--c-accent CTA", "Sora display"],
-      "pages": "login"
-    },
-    {
-      "id": "entity-masthead",
-      "name": "Entity Masthead",
-      "role": "Dossier identity header: logo + name + theory/stage/jurisdiction chips beside the hero exposure number, confidence + provenance.",
-      "anatomy": [".dos-mast", ".dos-id (.lg logo, h1, .meta, .dos-chips > .tag-s)", ".dos-expo (.k label, .v hero $, .cf confidence, .note provenance)"],
-      "tokens": ["--fs-h1 name", "--fs-stat-lg hero $", "--c-accent exposure", "--fs-overline label", "tag-s chips"],
-      "notes": "The hero exposure is the only gold number; provenance ('as of', not risk-adjusted) sits inline for trust.",
-      "pages": "dossier"
-    },
-    {
-      "id": "range-bar",
-      "name": "Range Bar",
-      "role": "Low–modeled–high exposure band with a midpoint marker + component tiles.",
-      "anatomy": [".range > .track > .fill + .mid", ".range .scale (.mv midpoint)", ".expo-parts > .p (.pk/.pv)"],
-      "tokens": ["--viz-2 -> --c-accent gradient fill", "--c-surface-3 track", "--fs-caption scale", "mono numerals"],
-      "pages": "dossier"
-    },
-    {
-      "id": "confidence-meter",
-      "name": "Confidence Meter",
-      "role": "Four-dot strength indicator (n of 4) for a modeled finding.",
-      "anatomy": [".conf > i (.on filled)"],
-      "states": ["on (gold)", "off (track)"],
-      "tokens": ["--c-accent on", "--c-surface-3 / --c-line-2 off", "--r-pill"],
-      "pages": "dossier"
-    },
-    {
-      "id": "thesis-callout",
-      "name": "Thesis Callout",
-      "role": "The single elevated dark surface stating the modeled thesis in one restrained paragraph.",
-      "anatomy": [".thesis (.glow, .eyebrow serif, p with <b> emphasis)"],
-      "tokens": ["--c-panel", "--elev-float (the one elevated surface)", "--c-prose body", "Sora italic eyebrow"],
-      "notes": "Exactly one per view — uses --elev-float (gold-tinted glow), no border. Calm, not decorative.",
-      "pages": "dossier"
-    },
-    {
-      "id": "recommend-list",
-      "name": "Recommended-Next List",
-      "role": "Numbered, actionable next steps; the first is the highlighted primary.",
-      "anatomy": [".recs > .rec (.n number, .body > .t/.d/.who owner·effort)", ".rec.primary (gold-tinted)"],
-      "variants": ["default", "primary (first item)"],
-      "tokens": ["--s-high-bg/-bd primary", "--fs-body title", "mono .who", "--r-sm"],
-      "pages": "dossier"
-    },
-    {
-      "id": "evidence-table",
-      "name": "Evidence Table",
-      "role": "Browsable proof behind the exposure: artifact · type · supports · strength.",
-      "anatomy": [".evtable (th overline headers, td rows, .ty mono type, strength via tag-s)"],
-      "states": ["row hover"],
-      "tokens": ["--fs-overline headers", "--c-line hairlines", "tag-s strength chips", "mono type"],
-      "pages": "dossier"
-    },
-    {
-      "id": "fact-row",
-      "name": "Fact Row / Key Facts",
-      "role": "Label/value rows for entity facts; values in mono, hairline separated.",
-      "anatomy": [".facts > .fact (.k label, .v mono value)"],
-      "tokens": ["--fs-body-sm", "mono values", "--c-line dividers"],
-      "pages": "dossier"
-    },
-    {
-      "id": "comparable-row",
-      "name": "Comparable Matters",
+
+    { "id": "icon", "name": "Icon", "tier": "atom",
+      "role": "Material Symbols glyph referenced by name. currentColor, token-sized.",
+      "anatomy": [".mi", ".mi.fill", ".mi-sm", ".mi-xs"],
+      "variants": [
+        { "name": "default (20)", "html": "<span class=\"mi\">scatter_plot</span>" },
+        { "name": "filled", "html": "<span class=\"mi fill\">balance</span>" },
+        { "name": "small (18)", "html": "<span class=\"mi mi-sm\">search</span>" },
+        { "name": "x-small (15)", "html": "<span class=\"mi mi-xs\">expand_more</span>" }
+      ],
+      "tokens": ["currentColor", "font-variation-settings FILL/wght/opsz"],
+      "composedBy": ["rail", "masthead", "kpi-card", "date-range", "hotboard-matrix"], "pages": "discover · dossier" },
+
+    { "id": "button", "name": "Button", "tier": "atom",
+      "role": "Pill action. One gold primary per view; outline + ghost secondary; sm + block sizes.",
+      "anatomy": [".btn", ".btn--primary", ".btn--outline", ".btn--ghost", ".btn--sm", ".btn--block"],
+      "variants": [
+        { "name": "primary", "html": "<button class=\"btn btn--primary\">Open dossier</button>" },
+        { "name": "outline", "html": "<button class=\"btn btn--outline\">Add to compare</button>" },
+        { "name": "ghost", "html": "<button class=\"btn btn--ghost\">Dismiss</button>" },
+        { "name": "small primary", "html": "<button class=\"btn btn--primary btn--sm\">Export brief</button>" },
+        { "name": "small outline", "html": "<button class=\"btn btn--outline btn--sm\">Filters</button>" },
+        { "name": "block", "html": "<div style=\"width:240px\"><button class=\"btn btn--primary btn--block btn--sm\">Open full brief</button></div>" }
+      ],
+      "tokens": ["--c-accent / --c-accent-ink primary", "--c-line-2 outline", "--r-pill", "--fw-medium"],
+      "composedBy": ["masthead", "action-stack", "login", "floatcard"], "pages": "all" },
+
+    { "id": "chip", "name": "Chip", "tier": "atom",
+      "role": "Compact pill label. Families: status (data-state), gold accent, filter (+count), theory tag, and the date-range dropdown pill.",
+      "anatomy": [".tag-s (.high/.norm/.low/.crit)", ".chip / .chip--gold", ".fchip > .ct (filter + count)", ".tag (theory)", ".period-btn (date-range)"],
+      "variants": [
+        { "name": "status · high", "html": "<span class=\"tag-s high\">High</span>" },
+        { "name": "status · norm", "html": "<span class=\"tag-s norm\">On file</span>" },
+        { "name": "status · low", "html": "<span class=\"tag-s low\">Stable</span>" },
+        { "name": "status · crit", "html": "<span class=\"tag-s crit\">Critical</span>" },
+        { "name": "gold chip", "html": "<span class=\"chip chip--gold\"><span class=\"dot\"></span> Heaviest</span>" },
+        { "name": "filter + count", "html": "<span class=\"fchip\">All verticals <span class=\"ct\">12</span></span>" },
+        { "name": "filter · active", "html": "<span class=\"fchip\" aria-current=\"true\">Financial Domination <span class=\"ct\">8</span></span>" },
+        { "name": "theory tag", "html": "<span class=\"tag\">Emerging</span>" },
+        { "name": "date-range (dropdown pill)", "html": "<button class=\"btn btn--outline btn--sm period-btn\"><span class=\"mi cal\">calendar_today</span><span class=\"pv\">Last 7 days</span><span class=\"mi cv\">expand_more</span></button>" }
+      ],
+      "tokens": ["--s-* status (derived from --sem-*)", "--c-accent gold", "--r-pill", "--fs-overline / --fs-label"],
+      "composedBy": ["filter-bar", "entity-masthead", "evidence-table", "hotboard-matrix", "date-range"], "pages": "discover · dossier" },
+
+    { "id": "toggle", "name": "Toggle", "tier": "atom",
+      "role": "Binary switch — the heat toggle and the dark/light profile switch.",
+      "anatomy": [".toggle > .sw", ".toggle.on", ".pm-switch (profile)"],
+      "variants": [
+        { "name": "off", "html": "<span class=\"toggle\"><span class=\"sw\"></span> Show heat</span>" },
+        { "name": "on", "html": "<span class=\"toggle on\"><span class=\"sw\"></span> Show heat</span>" }
+      ],
+      "tokens": ["--c-surface-3 track", "--c-accent on", "--s-high-bd", "--r-pill"],
+      "composedBy": ["filter-bar", "rail"], "pages": "discover" },
+
+    { "id": "input", "name": "Input", "tier": "atom",
+      "role": "Text field + label for forms.",
+      "anatomy": [".flabel", ".finput", ".finput:focus (--c-accent)"],
+      "variants": [
+        { "name": "empty", "html": "<div style=\"width:300px\"><label class=\"flabel\">Username</label><input class=\"finput\" placeholder=\"Your name\"></div>" },
+        { "name": "filled", "html": "<div style=\"width:300px\"><label class=\"flabel\">Password</label><input class=\"finput\" type=\"password\" value=\"············\"></div>" }
+      ],
+      "tokens": ["--c-surface-2 bg", "--c-line-2 border", "--c-accent focus", "--fs-body", "--r-md"],
+      "composedBy": ["login"], "pages": "login" },
+
+    { "id": "search", "name": "Search Field", "tier": "atom",
+      "role": "Pill command/search input in the masthead.",
+      "anatomy": [".search (+ .k shortcut hint)"],
+      "variants": [ { "name": "default", "html": "<div style=\"width:320px\"><div class=\"search\">Ask Sunlight, or check a company…</div></div>" } ],
+      "tokens": ["--c-surface", "--c-line-2", "--r-pill"],
+      "composedBy": ["masthead"], "pages": "discover · dossier" },
+
+    { "id": "dropdown-menu", "name": "Dropdown Menu", "tier": "atom",
+      "role": "Floating option list for filters / period; selected item marked.",
+      "anatomy": [".filt-menu > button", "button[aria-selected]"],
+      "variants": [ { "name": "open", "html": "<span class=\"filt\" style=\"position:relative\"><div class=\"filt-menu\" style=\"display:block;position:static;min-width:190px\"><button>All verticals</button><button aria-selected=\"true\">Financial Domination</button><button>Healthcare</button></div></span>" } ],
+      "tokens": ["--c-surface-2", "--c-line-2", "--c-accent selected", "--r-md"],
+      "composedBy": ["filter-bar", "date-range"], "pages": "discover" },
+
+    { "id": "list-row", "name": "List Row", "tier": "atom",
+      "role": "Ranked index row — rank/logo, name + subtitle, heat bar, mono band.",
+      "anatomy": [".side-index .row (.nm img + .t/s, .heat, .bd)"],
+      "variants": [ { "name": "row", "html": "<div class=\"side-index\" style=\"padding:0;border:0;background:none;box-shadow:none;position:relative;display:block\"><div class=\"row\"><span class=\"nm\"><img src=\"../prototype/assets/logos/salesforce.ico\"><span class=\"t\">Salesforce<s>Financial Domination</s></span></span><span class=\"bd\">$350M</span></div></div>" } ],
+      "tokens": ["--fs-body-sm name", "mono band", "--c-surface-2 hover", "--r-md"],
+      "composedBy": ["side-index"], "pages": "discover" },
+
+    { "id": "pagination", "name": "Pagination", "tier": "atom",
+      "role": "Compact pager — prev/next + numbered pages, current highlighted gold.",
+      "anatomy": [".side-pager > .pages > .pg (.nav, [aria-current])"],
+      "variants": [ { "name": "pager", "html": "<div class=\"side-index\" style=\"padding:0;border:0;background:none;box-shadow:none;position:relative\"><div class=\"side-pager\" style=\"position:static;left:auto;right:auto;bottom:auto;border-top:0;padding-top:0;justify-content:flex-start;gap:14px\"><span class=\"meta\">Showing 1–12 of 39</span><span class=\"pages\"><button class=\"pg nav\">‹</button><button class=\"pg\" aria-current=\"true\">1</button><button class=\"pg\">2</button><button class=\"pg\">3</button><button class=\"pg nav\">›</button></span></div></div>" } ],
+      "tokens": ["mono numerals", "--c-accent current", "--c-line", "--r-sm"],
+      "composedBy": ["side-index"], "pages": "discover" },
+
+    { "id": "scrollbar", "name": "Scrollbar", "tier": "atom",
+      "role": "Thin themed scrollbar for overflow regions.",
+      "anatomy": [".side-rows::-webkit-scrollbar (8px, --c-line-2 thumb)"],
+      "variants": [ { "name": "scroll region", "html": "<div class=\"side-rows\" style=\"position:static;height:120px;overflow-y:auto;left:auto;right:auto;top:auto;bottom:auto;width:260px\"><div style=\"height:320px;background:linear-gradient(180deg,var(--c-surface-2),transparent);border-radius:8px\"></div></div>" } ],
+      "tokens": ["--c-line-2 thumb", "8px width"],
+      "composedBy": ["side-index"], "pages": "discover" },
+
+    { "id": "avatar", "name": "Avatar / Logo Badge", "tier": "atom",
+      "role": "Square framed container for a company logo or profile glyph.",
+      "anatomy": [".lg (floatcard)", ".rail .ravatar (.rav-ic)", ".hm-ent .lg"],
+      "variants": [
+        { "name": "logo badge", "html": "<span class=\"lg\" style=\"width:42px;height:42px;border-radius:var(--r-md);background:var(--c-surface-2);border:1px solid var(--c-line);display:grid;place-items:center\"><img src=\"../prototype/assets/logos/salesforce.ico\" style=\"width:26px;height:26px\"></span>" },
+        { "name": "profile avatar", "html": "<span class=\"rav-ic\" style=\"width:34px;height:34px;border:1px solid var(--c-line-2);border-radius:var(--r-pill);display:grid;place-items:center;color:var(--c-dim)\"><span class=\"mi\">person</span></span>" }
+      ],
+      "tokens": ["--c-surface-2", "--c-line", "--r-md / --r-pill"],
+      "composedBy": ["rail", "floatcard", "side-index", "hotboard-matrix", "entity-masthead", "comparable-list"], "pages": "discover · dossier" },
+
+    { "id": "stat-value", "name": "Stat Value", "tier": "atom",
+      "role": "Large mono metric number + label; hero (gold) variant.",
+      "anatomy": [".kpi-card .val (.u unit)", ".kpi-card .lab"],
+      "variants": [
+        { "name": "default", "html": "<div class=\"kpi-card\" style=\"padding:0;border:0;background:none;box-shadow:none\"><div class=\"val\">40</div><div class=\"lab\">Matters tracked</div></div>" },
+        { "name": "hero (gold)", "html": "<div class=\"kpi-card hero\" style=\"padding:0;border:0;background:none;box-shadow:none\"><div class=\"val\"><span class=\"u\">$</span>2.01<span class=\"u\">B</span></div><div class=\"lab\">Modeled exposure</div></div>" }
+      ],
+      "tokens": ["--fs-stat", "mono tabular", "--c-accent hero", "--c-faint unit"],
+      "composedBy": ["kpi-card"], "pages": "discover" },
+
+    { "id": "delta", "name": "Delta Chip", "tier": "atom",
+      "role": "Mono change pill with trend glyph — up / flat / down.",
+      "anatomy": [".kpi-card .delta (.up/.flat/.down) > .dv + .wk"],
+      "variants": [
+        { "name": "up", "html": "<div class=\"kpi-card\" style=\"padding:0;border:0;background:none;box-shadow:none\"><span class=\"delta up\"><span class=\"dv\"><span class=\"mi\">trending_up</span>+6</span><span class=\"wk\">vs last wk</span></span></div>" },
+        { "name": "flat", "html": "<div class=\"kpi-card\" style=\"padding:0;border:0;background:none;box-shadow:none\"><span class=\"delta flat\"><span class=\"dv\"><span class=\"mi\">trending_flat</span>0</span><span class=\"wk\">vs last wk</span></span></div>" },
+        { "name": "down", "html": "<div class=\"kpi-card\" style=\"padding:0;border:0;background:none;box-shadow:none\"><span class=\"delta down\"><span class=\"dv\"><span class=\"mi\">trending_down</span>-3</span><span class=\"wk\">vs last wk</span></span></div>" }
+      ],
+      "tokens": ["--s-low up", "--s-crit down", "--c-dim flat", "--fs-caption / --fs-nano"],
+      "composedBy": ["kpi-card"], "pages": "discover" },
+
+    { "id": "sparkline", "name": "Sparkline", "tier": "atom",
+      "role": "Inline trend line (SVG — gold stroke).",
+      "anatomy": [".kpi-card .spark (svg polyline)"],
+      "variants": [ { "name": "trend", "html": "<div class=\"kpi-card\" style=\"padding:0;border:0;background:none;box-shadow:none;width:160px\"><svg class=\"spark\" viewBox=\"0 0 120 26\" preserveAspectRatio=\"none\"><polyline points=\"0,21 18,19 36,20 54,13 72,15 90,9 108,6 120,4\" fill=\"none\" stroke=\"#cda255\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></div>" } ],
+      "tokens": ["SVG stroke (gold literal — CSS vars can't reach SVG attrs)"],
+      "composedBy": ["kpi-card"], "pages": "discover" },
+
+    { "id": "progress", "name": "Progress Bar", "tier": "atom",
+      "role": "Thin filled track for completeness / sizing.",
+      "anatomy": [".kpi-card .prog > i", ".fc-progress .bar > i", ".range .track"],
+      "variants": [ { "name": "80%", "html": "<div class=\"kpi-card\" style=\"padding:0;border:0;background:none;box-shadow:none;width:240px\"><span class=\"prog\" style=\"display:block\"><i style=\"width:80%\"></i></span></div>" } ],
+      "tokens": ["--c-surface-3 track", "--viz-2 → --c-accent fill", "--r-pill"],
+      "composedBy": ["kpi-card", "floatcard", "range-bar"], "pages": "discover · dossier" },
+
+    { "id": "connection-dot", "name": "Connection Dot", "tier": "atom",
+      "role": "Matrix cell strength — strong (filled) / moderate (ring) / limited (faint ring).",
+      "anatomy": [".dot.s2 / .s1 / .s0"],
+      "variants": [
+        { "name": "strong", "html": "<span class=\"dot s2\"></span>" },
+        { "name": "moderate", "html": "<span class=\"dot s1\"></span>" },
+        { "name": "limited", "html": "<span class=\"dot s0\"></span>" }
+      ],
+      "tokens": ["--c-accent fill/ring", "--c-line-2 limited"],
+      "composedBy": ["hotboard-matrix"], "pages": "discover" },
+
+    { "id": "range-bar", "name": "Range Bar", "tier": "atom",
+      "role": "Low–modeled–high band with midpoint marker.",
+      "anatomy": [".range > .track > .fill + .mid", ".range .scale (.mv)"],
+      "variants": [ { "name": "band", "html": "<div style=\"width:360px\"><div class=\"range\"><div class=\"track\"><div class=\"fill\" style=\"left:0;width:82%\"></div><div class=\"mid\" style=\"left:65%\"></div></div><div class=\"scale\"><span>$220M</span><span class=\"mv\">midpoint $430M</span><span>$540M</span></div></div></div>" } ],
+      "tokens": ["--viz-2 → --c-accent gradient", "--c-surface-3 track", "mono scale"],
+      "composedBy": ["entity-masthead", "range-section"], "pages": "dossier" },
+
+    { "id": "confidence-meter", "name": "Confidence Meter", "tier": "atom",
+      "role": "Four-dot strength (n of 4).",
+      "anatomy": [".conf > i (.on)"],
+      "variants": [
+        { "name": "strong (3/4)", "html": "<span class=\"conf\"><i class=\"on\"></i><i class=\"on\"></i><i class=\"on\"></i><i></i></span>" },
+        { "name": "low (1/4)", "html": "<span class=\"conf\"><i class=\"on\"></i><i></i><i></i><i></i></span>" }
+      ],
+      "tokens": ["--c-accent on", "--c-surface-3 off", "--r-pill"],
+      "composedBy": ["entity-masthead"], "pages": "dossier" },
+
+    { "id": "fact-row", "name": "Fact Row", "tier": "atom",
+      "role": "Label/value row, value mono, hairline separated.",
+      "anatomy": [".facts > .fact (.k / .v)"],
+      "variants": [ { "name": "rows", "html": "<div style=\"width:320px\"><div class=\"facts\"><div class=\"fact\"><span class=\"k\">Participants</span><span class=\"v\">58,400</span></div><div class=\"fact\"><span class=\"k\">Plan assets</span><span class=\"v\">$4.1B</span></div></div></div>" } ],
+      "tokens": ["--fs-body-sm", "mono value", "--c-line divider"],
+      "composedBy": ["key-facts", "floatcard"], "pages": "dossier" },
+
+    { "id": "table-row", "name": "Table Row", "tier": "atom",
+      "role": "Evidence/data table row — cells + mono type + strength chip.",
+      "anatomy": [".evtable thead th / tbody td (.ty, strength tag-s)"],
+      "variants": [ { "name": "row", "html": "<table class=\"evtable\" style=\"width:520px\"><thead><tr><th>Artifact</th><th>Type</th><th class=\"r\">Strength</th></tr></thead><tbody><tr><td>Master services agreement</td><td class=\"ty\">contract</td><td class=\"r\"><span class=\"tag-s high\">High</span></td></tr></tbody></table>" } ],
+      "tokens": ["--fs-overline header", "--c-line hairline", "tag-s strength"],
+      "composedBy": ["evidence-table"], "pages": "dossier" },
+
+    { "id": "section-header", "name": "Section Header / Eyebrow", "tier": "atom",
+      "role": "Title row — Geist heading and/or Sora italic editorial eyebrow.",
+      "anatomy": [".con-head h1 (.date)", ".hb-eyebrow / .t-eyebrow (Sora italic)", ".dos-sec .sh h2 + .note"],
+      "variants": [
+        { "name": "page title", "html": "<div><h1 class=\"t-h1\">Intelligence Dashboard</h1></div>" },
+        { "name": "editorial eyebrow", "html": "<div class=\"t-eyebrow\">The thesis</div>" },
+        { "name": "section + note", "html": "<div class=\"dos-sec\" style=\"padding:0;border:0;background:none;box-shadow:none\"><div class=\"sh\"><h2>Evidence</h2><span class=\"note\">5 artifacts · 1 verified</span></div></div>" }
+      ],
+      "tokens": ["--fs-h1 / --fs-h3", "--fs-title eyebrow", "Sora italic", "--c-faint note"],
+      "composedBy": ["side-index", "hotboard-matrix", "dossier sections"], "pages": "all" },
+
+    { "id": "kpi-card", "name": "KPI / Instrument Card", "tier": "molecule",
+      "role": "Headline instrument — icon, delta, big value, label, sparkline/progress. Hero variant is gold.",
+      "anatomy": [".kpi-card (.hero) > .kc-top (ic + delta) + .val + .lab + .spark/.prog"],
+      "variants_note": "see atoms: stat-value, delta, sparkline, progress, icon",
+      "states": ["hover (lift + gold edge)", "hero (gold field)"],
+      "composes": ["icon", "delta", "stat-value", "sparkline", "progress"],
+      "tokens": ["--c-surface", "--c-shadow (=--elev-3)", "--r-card", "--c-accent hero"], "pages": "discover" },
+
+    { "id": "filter-bar", "name": "Filter Bar", "tier": "molecule",
+      "role": "Row of filter chips + sort + heat toggle.",
+      "anatomy": [".filterrow > .filt (.l/.v/.cv) + .filt.sortf + .toggle"],
+      "composes": ["chip", "dropdown-menu", "toggle", "icon"],
+      "states": ["filt.open (caret rotates, menu shown)"],
+      "tokens": ["--c-surface", "--c-line", "--r-pill"], "pages": "discover" },
+
+    { "id": "date-range", "name": "Date-Range Dropdown", "tier": "molecule",
+      "role": "The period selector — a date-range chip that opens a menu.",
+      "anatomy": [".period-btn (cal + .pv + cv) + .filt-menu"],
+      "composes": ["chip", "icon", "dropdown-menu"],
+      "notes": "The trigger is the date-range chip variant; the panel is the dropdown-menu atom.",
+      "tokens": ["--c-surface", "--r-pill"], "pages": "discover" },
+
+    { "id": "key-facts", "name": "Key Facts", "tier": "molecule",
+      "role": "Label/value fact stack inside a section.",
+      "anatomy": [".facts > .fact"],
+      "composes": ["fact-row", "section-header"],
+      "tokens": ["--c-line dividers", "mono values"], "pages": "dossier" },
+
+    { "id": "recommend-list", "name": "Recommended-Next List", "tier": "molecule",
+      "role": "Numbered actionable steps; first is the highlighted primary.",
+      "anatomy": [".recs > .rec(.primary) (.n + .body .t/.d/.who)"],
+      "composes": ["section-header"],
+      "tokens": ["--s-high-bg primary", "--fs-body", "mono .who"], "pages": "dossier" },
+
+    { "id": "evidence-table", "name": "Evidence Table", "tier": "molecule",
+      "role": "Browsable proof — artifact · type · supports · strength.",
+      "anatomy": [".evtable (th + td rows, strength via tag-s)"],
+      "composes": ["table-row", "chip", "section-header"],
+      "tokens": ["--fs-overline headers", "--c-line", "tag-s"], "pages": "dossier" },
+
+    { "id": "comparable-list", "name": "Comparable Matters", "tier": "molecule",
       "role": "Ranked peer matters with logo + recovery band.",
-      "anatomy": [".cmp > .row (.nm logo+name, .bd mono band)"],
-      "states": ["row hover"],
-      "tokens": ["--fs-body-sm", "mono band", "--r-sm"],
-      "pages": "dossier"
-    },
-    {
-      "id": "action-stack",
-      "name": "Action Stack",
-      "role": "Vertical action group with one gold primary and outline secondaries.",
-      "anatomy": [".actions > .btn--block (1 primary + outlines)"],
-      "tokens": ["--c-accent primary", "--c-line-2 outline", "btn pill"],
-      "notes": "One primary action per view (the gold rule) — 'Open full brief'.",
-      "pages": "dossier"
-    }
+      "anatomy": [".cmp > .row (.nm logo+name, .bd)"],
+      "composes": ["avatar", "section-header"],
+      "tokens": ["--fs-body-sm", "mono band"], "pages": "dossier" },
+
+    { "id": "action-stack", "name": "Action Stack", "tier": "molecule",
+      "role": "Vertical action group — one gold primary + outline secondaries.",
+      "anatomy": [".actions > .btn--block"],
+      "composes": ["button"],
+      "notes": "One primary per view (the gold rule).", "tokens": ["--c-accent primary", "btn pill"], "pages": "dossier" },
+
+    { "id": "thesis-callout", "name": "Thesis Callout", "tier": "molecule",
+      "role": "The single elevated dark surface stating the modeled thesis.",
+      "anatomy": [".thesis (.glow, .eyebrow, p > b)"],
+      "composes": ["section-header"],
+      "notes": "Exactly one elevated surface per view — --elev-float, no border.",
+      "tokens": ["--c-panel", "--elev-float", "--c-prose", "Sora italic eyebrow"], "pages": "dossier" },
+
+    { "id": "shell", "name": "App Shell", "tier": "organism",
+      "role": "Top-level layout: collapsible rail + main column.",
+      "anatomy": [".shell (.nav-open) > .rail + .shell-main"],
+      "composes": ["rail", "masthead"],
+      "tokens": ["--c-bg", "--c-bg-glow"], "pages": "discover · dossier" },
+
+    { "id": "rail", "name": "Collapsible Navigation Rail", "tier": "organism",
+      "role": "Icon rail (68px) → labelled rail (230px); brand, nav, profile.",
+      "anatomy": [".rail > .railtop(.mark) + .rnav(a > .mi + .rl-label) + .profile(.ravatar + .profile-menu)"],
+      "composes": ["icon", "avatar", "toggle", "button"],
+      "states": ["collapsed", "expanded (.shell.nav-open)", "active item (gold)", "profile menu open"],
+      "tokens": ["--c-rail", "--c-accent active", "--r-md", "0.26s expand"], "pages": "discover · dossier" },
+
+    { "id": "masthead", "name": "Masthead / Top Bar", "tier": "organism",
+      "role": "Toggle · search · heating-up ticker · primary action.",
+      "anatomy": [".masthead > .mast-row (.mast-toggle + .search + .ticker + .btn)"],
+      "composes": ["icon", "search", "button", "chip"],
+      "interactions": ["toggle rail", "ticker auto-scroll"],
+      "tokens": ["--c-ink-deep", "--c-line"], "pages": "discover · dossier" },
+
+    { "id": "universe-scatter", "name": "The Universe (Scatter)", "tier": "organism",
+      "role": "Quadrant exposure × win-probability map of entity nodes + dial + floatcard.",
+      "anatomy": [".stage > .grid-bg + svg .node + .floatcard + .dial + .stagecap"],
+      "composes": ["avatar", "floatcard"],
+      "states": ["node hover (name)", "node sel (gold ring)", "heat on/off"],
+      "tokens": ["--c-stage-1/2", "--node-bg(-hot/-sel)", "SVG fills (literal)"], "pages": "discover" },
+
+    { "id": "floatcard", "name": "Selected-Matter Card", "tier": "organism",
+      "role": "The one elevated surface on the map — selected matter instrument.",
+      "anatomy": [".floatcard > .fc-top(.lg + .nm/.sub) + .fc-meta + .inst + .fc-alert + .btn"],
+      "composes": ["avatar", "chip", "progress", "fact-row", "button", "icon"],
+      "tokens": ["--c-panel", "--elev-float (one elevated surface)"], "pages": "discover" },
+
+    { "id": "side-index", "name": "Ranked Index (Heaviest Exposure)", "tier": "organism",
+      "role": "Scrollable, paginated ranked list of entities by exposure.",
+      "anatomy": [".side-index > .sh + .side-rows(.row…) + .side-pager"],
+      "composes": ["list-row", "pagination", "scrollbar", "section-header", "avatar"],
+      "tokens": ["--c-surface", "--c-shadow", "--r-card"], "pages": "discover" },
+
+    { "id": "hotboard-matrix", "name": "Hot Board (Theory × Entity Matrix)", "tier": "organism",
+      "role": "Connection matrix — theories × top entities, dot strength, hover highlight.",
+      "anatomy": [".hotboard > .hb-head + .hb-matrix(.hm-ent / .hm-theory / .hm-dot)"],
+      "composes": ["connection-dot", "chip", "avatar", "section-header"],
+      "states": ["row/column hover highlight (.has-sel/.sel-row/.sel-col)"],
+      "tokens": ["--c-surface", "--c-accent dots", "--c-line grid"], "pages": "discover" },
+
+    { "id": "entity-masthead", "name": "Entity Masthead", "tier": "organism",
+      "role": "Dossier identity header — logo + name + chips beside the hero exposure, confidence + provenance.",
+      "anatomy": [".dos-mast > .dos-id(.lg + h1 + .dos-chips) + .dos-expo(.v + .cf + .note)"],
+      "composes": ["avatar", "chip", "confidence-meter", "section-header"],
+      "tokens": ["--fs-h1 name", "--fs-stat-lg hero $", "--c-accent exposure"], "pages": "dossier" },
+
+    { "id": "login", "name": "Login", "tier": "organism",
+      "role": "Auth split screen — brand panel + sign-in card.",
+      "anatomy": [".login > .brandside(.wm/.tag) + .formside > .fcard(h2 + .frow + .btn)"],
+      "composes": ["input", "button", "section-header"],
+      "interactions": ["Sign in → discover (data-href)"],
+      "tokens": ["--c-ink-deep brandside", "--c-panel fcard", "--c-accent CTA", "Sora display"], "pages": "login" }
   ]
 }

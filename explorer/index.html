@@ -85,11 +85,12 @@ const PAGE = { discover:'discover.html', login:'login.html', dossier:'dossier.ht
 function pageFor(p){ const w=String(p||'discover').toLowerCase().replace(/[^a-z ].*/,'').trim().split(' ')[0]; return PAGE[w]||'discover.html'; }
 // dashboard-embedded components -> isolate the real element by selector (specimen extractor);
 // standalone-page components fall through to a full-page preview.
-const SPECIMEN={ rail:'.rail', masthead:'.masthead', 'kpi-card':'.kpi-cards', 'filter-bar':'.filterrow',
-  'period-dropdown':'.period-btn', 'universe-scatter':'.stage', floatcard:'.floatcard', 'side-index':'.side-index',
-  'hotboard-matrix':'.hotboard', button:'.btn--primary', 'tag-chip':'.tag-s', 'section-header':'.con-head',
-  /* dossier */ 'entity-masthead':'.dos-mast', 'range-bar':'.dos-sec', 'confidence-meter':'.dos-expo .cf', 'thesis-callout':'.thesis',
-  'recommend-list':'.recs', 'evidence-table':'.evtable', 'fact-row':'.facts', 'comparable-row':'.cmp', 'action-stack':'.actions' };
+// molecules/organisms -> isolated specimen from a real page (atoms use the variant gallery instead)
+const SPECIMEN={ rail:'.rail', masthead:'.masthead', 'universe-scatter':'.stage', floatcard:'.floatcard',
+  'side-index':'.side-index', 'hotboard-matrix':'.hotboard', 'entity-masthead':'.dos-mast',
+  'kpi-card':'.kpi-cards', 'filter-bar':'.filterrow', 'date-range':'.period-btn',
+  'evidence-table':'.evtable', 'recommend-list':'.recs', 'comparable-list':'.cmp', 'action-stack':'.actions',
+  'key-facts':'.facts', 'thesis-callout':'.thesis' };
 function hex(v){ const m=String(v).match(/#[0-9a-fA-F]{3,8}|rgba?\([^)]+\)/); return m?m[0]:'transparent'; }
 const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;};
 
@@ -115,9 +116,14 @@ function buildNav(){
   g1.appendChild(navBtn('Foundations','#overview'));
   const gT=el('div','x-group'); gT.appendChild(el('p',null,'Tokens'));
   [['Palette','#t/palette'],['Typography','#t/type'],['Semantic colors','#t/semantic'],['Elevation','#t/elevation'],['Icons','#t/icons'],['Status & viz','#t/status'],['Radius & spacing','#t/scale']].forEach(([n,h])=>gT.appendChild(navBtn(n,h)));
-  const gC=el('div','x-group'); gC.appendChild(el('p',null,'Components ('+DATA.components.length+')'));
-  DATA.components.forEach(c=>gC.appendChild(navBtn(c.name,'#c/'+c.id)));
-  nav.append(g1,gT,gC);
+  nav.append(g1,gT);
+  [['Atoms','atom'],['Molecules','molecule'],['Organisms','organism']].forEach(([label,tier])=>{
+    const list=DATA.components.filter(c=>(c.tier||'organism')===tier);
+    if(!list.length) return;
+    const g=el('div','x-group'); g.appendChild(el('p',null,label+' ('+list.length+')'));
+    list.forEach(c=>g.appendChild(navBtn(c.name,'#c/'+c.id)));
+    nav.append(g);
+  });
   window.addEventListener('hashchange',()=>{ route(); });
 }
 function navBtn(label,hash){ const b=el('button',null,label); b.dataset.hash=hash; b.onclick=()=>{location.hash=hash;}; return b; }
@@ -148,28 +154,37 @@ function renderOverview(){
 function renderComponent(id){
   const c=DATA.components.find(x=>x.id===id); const m=document.getElementById('main'); m.innerHTML='';
   if(!c){ m.appendChild(topbar('Component',id,'not found')); return; }
-  m.appendChild(topbar('Component',c.name, c.id));
+  const tier=c.tier||'organism';
+  m.appendChild(topbar(tier.toUpperCase(),c.name, c.id));
   m.appendChild(el('div','x-sub',c.role));
   const lay=el('div','x-layout');
   const prev=el('div','x-card');
-  let src, label;
-  if(SPECIMEN[c.id]){ const spage=pageFor(c.pages); src='specimen.html?page='+spage+'&sel='+encodeURIComponent(SPECIMEN[c.id]); label='<span>Isolated specimen</span><code>'+SPECIMEN[c.id]+'</code>'; }
-  else { const page=pageFor(c.pages); src='../prototype/'+page; label='<span>Live page</span><code>prototype/'+page+'</code>'; }
-  const bar=el('div','x-bar',label);
+  const hasGallery = Array.isArray(c.variants) && c.variants.length && typeof c.variants[0]==='object';
+  const bar=el('div','x-bar', hasGallery ? '<span>Variant gallery</span><code>'+c.variants.length+' variants</code>'
+    : SPECIMEN[c.id] ? '<span>Isolated specimen</span><code>'+SPECIMEN[c.id]+'</code>'
+    : '<span>Live page</span><code>prototype/'+pageFor(c.pages)+'</code>');
   const tog=el('button',null,'☾ dark'); tog.style.cssText='border:1px solid var(--line2);border-radius:999px;background:var(--panel);color:var(--dim);cursor:pointer;font:inherit;font-size:11px;padding:4px 11px';
-  bar.appendChild(tog);
-  prev.appendChild(bar);
-  const ifr=el('iframe','x-frame'); ifr.src=src; prev.appendChild(ifr);
-  let theme='dark';
-  const applyTheme=()=>{ try{ ifr.contentDocument.documentElement.setAttribute('data-theme',theme); }catch(e){} };
-  ifr.addEventListener('load',applyTheme);
-  tog.onclick=()=>{ theme=theme==='dark'?'light':'dark'; tog.textContent=theme==='dark'?'☾ dark':'☀ light'; applyTheme(); };
+  bar.appendChild(tog); prev.appendChild(bar);
+  const ifr=el('iframe','x-frame'); prev.appendChild(ifr);
+  if(hasGallery){
+    ifr.srcdoc = galleryDoc(c.variants, 'dark');
+    tog.onclick=()=>{ const dark=ifr.srcdoc.indexOf('data-theme="dark"')>=0; const t=dark?'light':'dark'; tog.textContent=t==='dark'?'☾ dark':'☀ light'; ifr.srcdoc=galleryDoc(c.variants,t); };
+  } else {
+    ifr.src = SPECIMEN[c.id] ? 'specimen.html?page='+pageFor(c.pages)+'&sel='+encodeURIComponent(SPECIMEN[c.id]) : '../prototype/'+pageFor(c.pages);
+    let theme='dark';
+    const applyTheme=()=>{ try{ ifr.contentDocument.documentElement.setAttribute('data-theme',theme); }catch(e){} };
+    ifr.addEventListener('load',applyTheme);
+    tog.onclick=()=>{ theme=theme==='dark'?'light':'dark'; tog.textContent=theme==='dark'?'☾ dark':'☀ light'; applyTheme(); };
+  }
   lay.appendChild(prev);
   // spec panel
   const sp=el('div','x-card x-spec');
   const add=(k,html)=>{ const r=el('div','row'); r.innerHTML='<div class="k">'+k+'</div><div class="v">'+html+'</div>'; sp.appendChild(r); };
+  add('Tier', '<span class="x-pill">'+esc(tier)+'</span>');
   if(c.anatomy) add('Anatomy','<ul>'+c.anatomy.map(a=>'<li><code>'+esc(a)+'</code></li>').join('')+'</ul>');
-  if(c.variants) add('Variants', c.variants.map(v=>'<span class="x-pill">'+esc(v)+'</span>').join(''));
+  if(c.variants) add('Variants', c.variants.map(v=>'<span class="x-pill">'+esc(typeof v==='object'?v.name:v)+'</span>').join(''));
+  if(c.composes) add('Composes', c.composes.map(compLink).join(''));
+  if(c.composedBy) add('Composed by', c.composedBy.map(compLink).join(''));
   if(c.states) add('States', c.states.map(v=>'<span class="x-pill">'+esc(v)+'</span>').join(''));
   if(c.interactions) add('Interactions','<ul>'+c.interactions.map(a=>'<li>'+esc(a)+'</li>').join('')+'</ul>');
   if(c.behavior) add('Behavior', esc(c.behavior));
@@ -178,7 +193,23 @@ function renderComponent(id){
   add('Pages', esc(c.pages));
   lay.appendChild(sp); m.appendChild(lay);
 }
+function compLink(id){ const c=DATA.components.find(x=>x.id===id); return c
+  ? '<a class="x-pill" style="text-decoration:none;cursor:pointer" href="#c/'+id+'">'+esc(c.name)+'</a>'
+  : '<span class="x-pill">'+esc(id)+'</span>'; }
 function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function galleryDoc(variants, theme){
+  const css=['../tokens/css/index.css','../prototype/elite.css','../prototype/console.css','../prototype/foundations.css','../prototype/dossier.css']
+    .map(h=>'<link rel="stylesheet" href="'+h+'">').join('');
+  const ms='<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">';
+  const cells=variants.map(v=>'<div class="vcell"><span class="vlabel">'+esc(v.name)+'</span><div class="vbody">'+v.html+'</div></div>').join('');
+  return '<!doctype html><html data-theme="'+theme+'"><head><meta charset="utf-8">'+css+ms+
+    '<style>html,body{margin:0}body{background:var(--c-bg);background-image:radial-gradient(140% 90% at 50% -20%, var(--c-bg-glow), var(--c-bg) 55%);padding:24px;font-family:var(--font-family-base),system-ui,sans-serif}'+
+    '.gal{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}'+
+    '.vcell{display:flex;flex-direction:column;gap:11px;padding:16px;border:1px solid var(--c-line);border-radius:12px;background:var(--c-surface)}'+
+    '.vlabel{font-family:var(--font-family-monospace);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--c-faint)}'+
+    '.vbody{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-height:24px}</style></head>'+
+    '<body class="con"><div class="gal">'+cells+'</div></body></html>';
+}
 
 function renderTokens(group){
   const m=document.getElementById('main'); m.innerHTML='';
