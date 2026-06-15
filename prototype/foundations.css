@@ -155,7 +155,7 @@ html[data-theme="light"] body { background:var(--c-bg); background-image:radial-
 
 /* ── Light-mode component refinements ─────────────────────────────────────── */
 /* Primary action = near-black ink (premium, frees gold for exposure/heat) */
-html[data-theme="light"] .btn--primary { background:#060a09; color:#fdf9f3; border:1px solid #28332e; box-shadow:0 1px 2px rgba(6,10,9,.38), 0 8px 20px -8px rgba(6,10,9,.45); }
+html[data-theme="light"] .btn--primary { background:#060a09; color:#fdf9f3; border:1px solid #28332e; box-shadow:0 1px 2px rgba(6,10,9,.18), 0 3px 8px -3px rgba(6,10,9,.20); }
 html[data-theme="light"] .btn--primary:hover { background:#14201b; border-color:#33403a; }
 /* Selected pagination chip = dark, like the primary button */
 html[data-theme="light"] .side-pager .pg[aria-current="true"] { background:#060a09; color:#fdf9f3; border-color:#060a09; }
