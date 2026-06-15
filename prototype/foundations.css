@@ -108,11 +108,11 @@ body.con { color: var(--c-text); }
 html[data-theme="light"] {
   /* surfaces: ivory paper, with real separation between bg / card / inset */
   --c-bg:        #fcf8f2;   /* page — warm ivory paper */
-  --c-surface:   #ffffff;   /* cards (cleaner white reads better than the warm) */
-  --c-surface-2: #f7f1e7;   /* inner panels / hover fields */
-  --c-surface-3: #ebe3d4;   /* tracks / insets (darker than card) */
-  --c-line:      rgba(3,13,10,.12);
-  --c-line-2:    rgba(3,13,10,.20);
+  --c-surface:   #ffffff;   /* cards — crisp white, float above the page */
+  --c-surface-2: #f0eadf;   /* recessed inner panels / fields (clearly below the page) */
+  --c-surface-3: #e7e0d0;   /* tracks / insets (deepest tone) */
+  --c-line:      rgba(28,32,30,.11);   /* crisp hairline for containment */
+  --c-line-2:    rgba(28,32,30,.18);
   /* text: stronger contrast than before */
   --c-text:      #14201b;
   --c-dim:       rgba(20,32,27,.70);
@@ -135,11 +135,12 @@ html[data-theme="light"] {
   --sem-warning-bg:rgba(154,110,28,.13);  --sem-warning-bd:rgba(154,110,28,.34);
   --sem-error-bg:rgba(176,65,58,.11);     --sem-error-bd:rgba(176,65,58,.32);
   --sem-info-bg:rgba(67,107,120,.12);     --sem-info-bd:rgba(67,107,120,.30);
-  /* elevation — soft, layered ink shadows so cards float (not just hairlines) */
-  --elev-1: 0 1px 2px rgba(3,13,10,.05), 0 3px 8px -3px rgba(3,13,10,.09);
-  --elev-2: 0 1px 3px rgba(3,13,10,.05), 0 6px 16px -6px rgba(3,13,10,.11), 0 14px 30px -14px rgba(3,13,10,.10);
-  --elev-3: 0 1px 2px rgba(3,13,10,.05), 0 5px 14px -4px rgba(3,13,10,.09), 0 20px 40px -16px rgba(3,13,10,.12);
-  --elev-float: 0 2px 6px -2px rgba(3,13,10,.10), 0 10px 24px -8px rgba(3,13,10,.14), 0 28px 56px -24px rgba(3,13,10,.20);
+  /* elevation — clean, layered soft shadows (close ambient + diffuse drop) so
+     cards read as floating above the page, not just outlined. */
+  --elev-1: 0 1px 1px rgba(28,32,38,.05), 0 2px 4px -1px rgba(28,32,38,.06);
+  --elev-2: 0 1px 2px rgba(28,32,38,.05), 0 4px 10px -2px rgba(28,32,38,.07), 0 10px 22px -8px rgba(28,32,38,.07);
+  --elev-3: 0 1px 2px rgba(28,32,38,.05), 0 5px 14px -3px rgba(28,32,38,.07), 0 16px 34px -12px rgba(28,32,38,.09);
+  --elev-float: 0 2px 6px -2px rgba(28,32,38,.10), 0 12px 26px -8px rgba(28,32,38,.13), 0 30px 56px -24px rgba(28,32,38,.18);
   /* adaptive helpers */
   --c-hover:        rgba(20,32,27,.045);
   --c-hover-strong: rgba(20,32,27,.08);
