@@ -177,7 +177,7 @@ html[data-theme="light"] .scatter-plot .nlabel { fill:var(--c-text); }
 /* Data marks (sparklines, KPI dots, connection dots + legend) read as ink in
    light, not gold — gold stays for the exposure/heat bars only. */
 html[data-theme="light"] .kpi-card .spark polyline { stroke:var(--c-text); }
-html[data-theme="light"] .kpi-card .dots b { background:var(--c-text); }
+html[data-theme="light"] .kpi-card .dots b:not(.off) { background:var(--c-text); }
 html[data-theme="light"] .dot.s2 { background:var(--c-text); border-color:var(--c-text); }
 html[data-theme="light"] .dot.s1 { border-color:var(--c-text); }
 
