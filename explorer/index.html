@@ -84,6 +84,11 @@
 const PAGE = { discover:'discover.html', dossier:'dossier.html', portfolio:'portfolio.html', research:'research.html',
   theories:'theories.html', compare:'compare.html', evidence:'evidence.html', insert:'insert.html', login:'login.html', all:'discover.html' };
 function pageFor(p){ const w=String(p||'discover').toLowerCase().replace(/[^a-z ].*/,'').trim().split(' ')[0]; return PAGE[w]||'discover.html'; }
+// dashboard-embedded components -> isolate the real element by selector (specimen extractor);
+// standalone-page components fall through to a full-page preview.
+const SPECIMEN={ rail:'.rail', masthead:'.masthead', 'kpi-card':'.kpi-cards', 'filter-bar':'.filterrow',
+  'period-dropdown':'.period-btn', 'universe-scatter':'.stage', floatcard:'.floatcard', 'side-index':'.side-index',
+  'hotboard-matrix':'.hotboard', button:'.btn--primary', 'tag-chip':'.tag-s', 'section-header':'.con-head' };
 function hex(v){ const m=String(v).match(/#[0-9a-fA-F]{3,8}|rgba?\([^)]+\)/); return m?m[0]:'transparent'; }
 const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;};
 
@@ -137,10 +142,12 @@ function renderComponent(id){
   m.appendChild(topbar('Component',c.name, c.id));
   m.appendChild(el('div','x-sub',c.role));
   const lay=el('div','x-layout');
-  const page=pageFor(c.pages);
   const prev=el('div','x-card');
-  prev.appendChild(el('div','x-bar','<span>Live context</span><code>prototype/'+page+'</code>'));
-  prev.appendChild(el('iframe','x-frame')); prev.querySelector('iframe').src='../prototype/'+page;
+  let src, label;
+  if(SPECIMEN[c.id]){ src='specimen.html?page=discover.html&sel='+encodeURIComponent(SPECIMEN[c.id]); label='<span>Isolated specimen</span><code>'+SPECIMEN[c.id]+'</code>'; }
+  else { const page=pageFor(c.pages); src='../prototype/'+page; label='<span>Live page</span><code>prototype/'+page+'</code>'; }
+  prev.appendChild(el('div','x-bar',label));
+  prev.appendChild(el('iframe','x-frame')); prev.querySelector('iframe').src=src;
   lay.appendChild(prev);
   // spec panel
   const sp=el('div','x-card x-spec');

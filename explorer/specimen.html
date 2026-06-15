@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sunlight specimen</title>
+<!-- real tokens + component CSS (local only; index.css has no external @import) -->
+<link rel="stylesheet" href="../tokens/css/index.css" />
+<link rel="stylesheet" href="../prototype/elite.css" />
+<link rel="stylesheet" href="../prototype/console.css" />
+<style>
+  @font-face{font-family:"Sora";src:url("../prototype/assets/fonts/Sora.woff2") format("woff2");font-weight:100 800;font-display:swap}
+  @font-face{font-family:"Geist Mono";src:url("../prototype/assets/fonts/GeistMono.woff2") format("woff2");font-weight:100 900;font-display:swap}
+  @font-face{font-family:"EB Garamond";src:url("../prototype/assets/fonts/EBGaramond.woff2") format("woff2");font-weight:400 800;font-display:swap}
+  html,body{margin:0}
+  body{background:#080d0b;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:30px;box-sizing:border-box}
+  #stage{max-width:100%}
+  /* give absolutely-laid-out / fill-height components a frame to render in */
+  #stage .stage,#stage .side-index,#stage .rail{height:600px}
+  #stage .rail{display:flex;flex-direction:column}
+  #stage .masthead,#stage .mast-row{width:780px;max-width:92vw}
+  #stage .kpi-cards{width:940px;max-width:94vw}
+  #stage .filterrow{width:780px;max-width:92vw}
+  #stage .hotboard{width:1020px;max-width:95vw}
+  #stage .side-index{width:360px}
+  #stage .floatcard{position:static}
+  #stage .stage{width:760px;max-width:94vw}
+  #miss{color:#e6c074;font-family:system-ui,sans-serif;font-size:14px}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script>
+  const q = new URLSearchParams(location.search);
+  const page = q.get('page') || 'discover.html';
+  const sel = q.get('sel');
+  const XLINK = 'http://www.w3.org/1999/xlink';
+  fetch('../prototype/' + page).then(r => r.text()).then(html => {
+    const doc = new DOMParser().parseFromString(html, 'text/html');
+    const node = sel ? doc.querySelector(sel) : (doc.querySelector('.wrap') || doc.body);
+    const stage = document.getElementById('stage');
+    if (!node) { stage.innerHTML = '<div id="miss">No element matched <code>' + (sel||'') + '</code> in ' + page + '</div>'; return; }
+    const clone = document.importNode(node, true);
+    [clone, ...clone.querySelectorAll('*')].forEach(elm => {
+      ['src', 'href'].forEach(a => { const v = elm.getAttribute && elm.getAttribute(a); if (v && v.slice(0, 2) === './') elm.setAttribute(a, '../prototype/' + v.slice(2)); });
+      const xl = elm.getAttributeNS && elm.getAttributeNS(XLINK, 'href'); if (xl && xl.slice(0, 2) === './') elm.setAttributeNS(XLINK, 'href', '../prototype/' + xl.slice(2));
+    });
+    stage.appendChild(clone);
+  }).catch(e => { document.getElementById('stage').innerHTML = '<div id="miss">Could not load ' + page + ' — ' + e + '</div>'; });
+</script>
+</body>
+</html>
