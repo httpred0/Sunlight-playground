@@ -109,10 +109,10 @@ html[data-theme="light"] {
   /* surfaces: ivory paper, with real separation between bg / card / inset */
   --c-bg:        #fcf8f2;   /* page — warm ivory paper */
   --c-surface:   #fefdfa;   /* cards — warm off-white (not pure white), float above the page */
-  --c-surface-2: #f0eadf;   /* recessed inner panels / fields (clearly below the page) */
-  --c-surface-3: #e7e0d0;   /* tracks / insets (deepest tone) */
-  --c-line:      rgba(28,32,30,.11);   /* crisp hairline for containment */
-  --c-line-2:    rgba(28,32,30,.18);
+  --c-surface-2: #f7f6f3;   /* recessed panels / fields / icon badges (soft neutral) */
+  --c-surface-3: #ebe7df;   /* tracks / insets (deepest tone) */
+  --c-line:      #f3f2ee;   /* card + element strokes (soft warm-grey) */
+  --c-line-2:    rgba(28,32,30,.15);
   /* text: stronger contrast than before */
   --c-text:      #14201b;
   --c-dim:       rgba(20,32,27,.70);
@@ -155,8 +155,12 @@ html[data-theme="light"] body { background:var(--c-bg); background-image:radial-
 
 /* ── Light-mode component refinements ─────────────────────────────────────── */
 /* Primary action = near-black ink (premium, frees gold for exposure/heat) */
-html[data-theme="light"] .btn--primary { background:#060a09; color:#fdf9f3; box-shadow:0 1px 2px rgba(28,32,38,.10), 0 6px 16px -6px rgba(28,32,38,.22); }
-html[data-theme="light"] .btn--primary:hover { background:#14201b; }
+html[data-theme="light"] .btn--primary { background:#060a09; color:#fdf9f3; border:1px solid #28332e; box-shadow:0 1px 2px rgba(6,10,9,.38), 0 8px 20px -8px rgba(6,10,9,.45); }
+html[data-theme="light"] .btn--primary:hover { background:#14201b; border-color:#33403a; }
+/* Selected pagination chip = dark, like the primary button */
+html[data-theme="light"] .side-pager .pg[aria-current="true"] { background:#060a09; color:#fdf9f3; border-color:#060a09; }
+/* Heaviest-exposure row hover: quiet neutral wash, not a strong tint */
+html[data-theme="light"] .side-index .row:hover { background:var(--c-hover); }
 /* Hero exposure number reads dark (gold tint background already carries the accent) */
 html[data-theme="light"] .kpi-card.hero .val { color:var(--c-text); }
 /* Delta chips: neutral recessed pill, trend value carries the color, label is quiet */
