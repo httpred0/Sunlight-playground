@@ -81,7 +81,7 @@
 </div>
 
 <script>
-const PAGE = { discover:'discover.html', login:'login.html', dossier:'dossier.html', all:'discover.html' };
+const PAGE = { discover:'discover.html', login:'login.html', dossier:'dossier.html', book:'book.html', all:'discover.html' };
 function pageFor(p){ const w=String(p||'discover').toLowerCase().replace(/[^a-z ].*/,'').trim().split(' ')[0]; return PAGE[w]||'discover.html'; }
 // dashboard-embedded components -> isolate the real element by selector (specimen extractor);
 // standalone-page components fall through to a full-page preview.
@@ -90,7 +90,8 @@ const SPECIMEN={ rail:'.rail', masthead:'.masthead', 'universe-scatter':'.stage'
   'side-index':'.side-index', 'hotboard-matrix':'.hotboard', 'entity-masthead':'.dos-mast',
   'kpi-card':'.kpi-cards', 'filter-bar':'.filterrow', 'date-range':'.period-btn',
   'evidence-table':'.evtable', 'recommend-list':'.recs', 'comparable-list':'.cmp', 'action-stack':'.actions',
-  'key-facts':'.facts', 'thesis-callout':'.thesis' };
+  'key-facts':'.facts', 'thesis-callout':'.thesis',
+  'portfolio-table':'.book-table', 'book-row':'.bk-row' };
 function hex(v){ const m=String(v).match(/#[0-9a-fA-F]{3,8}|rgba?\([^)]+\)/); return m?m[0]:'transparent'; }
 const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;};
 
@@ -198,7 +199,7 @@ function compLink(id){ const c=DATA.components.find(x=>x.id===id); return c
   : '<span class="x-pill">'+esc(id)+'</span>'; }
 function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 function galleryDoc(variants, theme){
-  const css=['../tokens/css/index.css','../prototype/elite.css','../prototype/console.css','../prototype/foundations.css','../prototype/dossier.css']
+  const css=['../tokens/css/index.css','../prototype/elite.css','../prototype/console.css','../prototype/foundations.css','../prototype/dossier.css','../prototype/book.css']
     .map(h=>'<link rel="stylesheet" href="'+h+'">').join('');
   const ms='<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">';
   const cells=variants.map(v=>'<div class="vcell"><span class="vlabel">'+esc(v.name)+'</span><div class="vbody">'+v.html+'</div></div>').join('');

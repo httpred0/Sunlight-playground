@@ -1,0 +1,53 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   SUNLIGHT · The Book (Portfolio) — page layer on the ADS tokens.
+   A dense, ranked portfolio table: entity · case · recovery (confirmed) ·
+   win-probability · modeled exposure. New components: portfolio-table,
+   book-row, heat-swatch, meta-bar (mini range). Zero hardcoded color/size.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.book-head { display:flex; align-items:flex-start; justify-content:space-between; gap:24px; padding:24px 0 14px; }
+.book-head .date { margin-top:6px; font-size:var(--fs-label); color:var(--c-faint); }
+
+/* the portfolio table -------------------------------------------------------- */
+.book-table { background:var(--c-surface); border:1px solid var(--c-line); border-radius:var(--r-card); box-shadow:var(--c-shadow); overflow:hidden; margin-bottom:48px; }
+
+/* shared row grid: entity · case · recovery · win-prob · modeled */
+.bk-row, .bk-colhead { display:grid; grid-template-columns:minmax(210px,1.5fr) 130px minmax(190px,1.1fr) 140px minmax(180px,1.1fr); gap:18px; align-items:center; padding:0 22px; }
+
+.bk-colhead { height:42px; border-bottom:1px solid var(--c-line); }
+.bk-colhead span { font-family:var(--font-family-base); font-size:var(--fs-overline); font-weight:var(--fw-semibold); letter-spacing:var(--tracking-caps); text-transform:uppercase; color:var(--c-faint); }
+.bk-colhead .r { text-align:right; }
+
+.bk-row { min-height:74px; border-bottom:1px solid var(--c-line); transition:background .14s; cursor:pointer; }
+.bk-row:last-child { border-bottom:0; }
+.bk-row:hover { background:var(--c-surface-2); }
+
+/* entity cell */
+.bk-ent { display:flex; align-items:center; gap:12px; min-width:0; }
+.bk-swatch { width:11px; height:11px; border-radius:3px; flex:0 0 auto; background:var(--c-accent); }
+.bk-swatch.s4 { opacity:1; } .bk-swatch.s3 { opacity:.72; } .bk-swatch.s2 { opacity:.5; } .bk-swatch.s1 { opacity:.34; }
+.bk-swatch.none { background:var(--c-line-2); opacity:1; }
+.bk-ent .nm { min-width:0; }
+.bk-ent .nm .t { font-size:var(--fs-body); font-weight:var(--fw-medium); color:var(--c-text); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.bk-ent .nm .s { font-size:var(--fs-caption); color:var(--c-faint); margin-top:2px; }
+
+/* case cell */
+.bk-case { font-size:var(--fs-body-sm); color:var(--c-dim); line-height:1.3; }
+.bk-case.nocase { color:var(--c-faint); }
+
+/* value cell: mono band + chip, optional mini bar below */
+.bk-val { display:flex; flex-direction:column; gap:7px; }
+.bk-val .line { display:flex; align-items:center; gap:9px; flex-wrap:wrap; }
+.bk-val .amt { font-family:var(--font-family-monospace); font-variant-numeric:tabular-nums; font-size:var(--fs-body-sm); letter-spacing:var(--tracking-snug); color:var(--c-text); white-space:nowrap; }
+.bk-val .amt.dim { color:var(--c-faint); }
+.bk-val.r { align-items:flex-end; }
+.bk-val.r .line { justify-content:flex-end; }
+
+/* mini range/heat bar under the recovery band */
+.meta-bar { height:4px; border-radius:var(--r-pill); background:var(--c-surface-3); overflow:hidden; width:100%; max-width:150px; }
+.meta-bar i { display:block; height:100%; border-radius:var(--r-pill); background:linear-gradient(90deg, var(--viz-2), var(--c-accent)); }
+
+@media (max-width:1180px){
+  .bk-row, .bk-colhead { grid-template-columns:minmax(160px,1.4fr) 110px minmax(150px,1fr); }
+  .bk-colhead .c4, .bk-colhead .c5, .bk-row .c4, .bk-row .c5 { display:none; }
+}

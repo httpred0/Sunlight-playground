@@ -3,8 +3,8 @@
     "name": "Sunlight Design System — Component Catalog",
     "description": "Tiered catalog for the Sunlight intelligence prototype (the 'console tier' on the token layer). Three tiers — atom (a single primitive shown with ALL its variants), molecule (a few atoms composed), organism (a full composed block / page region). Atoms carry a `variants` array of real-markup snippets the explorer renders as a gallery. Molecules/organisms carry `composes` (atom/molecule ids they're built from). Pair with tokens.json.",
     "tiers": { "atom": "indivisible primitive + all variants", "molecule": "small composition of atoms", "organism": "full block / region" },
-    "stylesheets": ["prototype/tokens.css", "prototype/elite.css", "prototype/console.css (console tier — primary)", "prototype/foundations.css (type/elevation/semantic/icons/light)", "prototype/dossier.css (entity dossier)"],
-    "pages": ["discover (dashboard)", "login", "dossier (entity dossier)"],
+    "stylesheets": ["prototype/tokens.css", "prototype/elite.css", "prototype/console.css (console tier — primary)", "prototype/foundations.css (type/elevation/semantic/icons/light)", "prototype/dossier.css (entity dossier)", "prototype/book.css (the book — portfolio)"],
+    "pages": ["discover (dashboard)", "login", "dossier (entity dossier)", "book (the book — full portfolio table)"],
     "scripts": ["prototype/nav.js ([data-href])", "discover.html inline (node-select, filters, dropdowns, hot-board hover)"]
   },
 
@@ -44,6 +44,7 @@
         { "name": "status · norm", "html": "<span class=\"tag-s norm\">On file</span>" },
         { "name": "status · low", "html": "<span class=\"tag-s low\">Stable</span>" },
         { "name": "status · crit", "html": "<span class=\"tag-s crit\">Critical</span>" },
+        { "name": "ghost (unassessed)", "html": "<span class=\"tag-s ghost\">Unassessed</span>" },
         { "name": "gold chip", "html": "<span class=\"chip chip--gold\"><span class=\"dot\"></span> Heaviest</span>" },
         { "name": "filter + count", "html": "<span class=\"fchip\">All verticals <span class=\"ct\">12</span></span>" },
         { "name": "filter · active", "html": "<span class=\"fchip\" aria-current=\"true\">Financial Domination <span class=\"ct\">8</span></span>" },
@@ -51,7 +52,7 @@
         { "name": "date-range (dropdown pill)", "html": "<button class=\"btn btn--outline btn--sm period-btn\"><span class=\"mi cal\">calendar_today</span><span class=\"pv\">Last 7 days</span><span class=\"mi cv\">expand_more</span></button>" }
       ],
       "tokens": ["--s-* status (derived from --sem-*)", "--c-accent gold", "--r-pill", "--fs-overline / --fs-label"],
-      "composedBy": ["filter-bar", "entity-masthead", "evidence-table", "hotboard-matrix", "date-range"], "pages": "discover · dossier" },
+      "composedBy": ["filter-bar", "entity-masthead", "evidence-table", "hotboard-matrix", "date-range", "book-row"], "pages": "discover · dossier · book" },
 
     { "id": "toggle", "name": "Toggle", "tier": "atom",
       "role": "Binary switch — the heat toggle and the dark/light profile switch.",
@@ -164,6 +165,29 @@
       "tokens": ["--c-accent fill/ring", "--c-line-2 limited"],
       "composedBy": ["hotboard-matrix"], "pages": "discover" },
 
+    { "id": "heat-swatch", "name": "Heat Swatch", "tier": "atom",
+      "role": "Tiny square encoding exposure intensity in gold; grey when there's no case.",
+      "anatomy": [".bk-swatch (.s4/.s3/.s2/.s1 intensity, .none)"],
+      "variants": [
+        { "name": "s4 (heaviest)", "html": "<span class=\"bk-swatch s4\"></span>" },
+        { "name": "s3", "html": "<span class=\"bk-swatch s3\"></span>" },
+        { "name": "s2", "html": "<span class=\"bk-swatch s2\"></span>" },
+        { "name": "s1 (light)", "html": "<span class=\"bk-swatch s1\"></span>" },
+        { "name": "none (no case)", "html": "<span class=\"bk-swatch none\"></span>" }
+      ],
+      "tokens": ["--c-accent (opacity-stepped)", "--c-line-2 none"],
+      "composedBy": ["book-row"], "pages": "book" },
+
+    { "id": "meta-bar", "name": "Meta Bar", "tier": "atom",
+      "role": "Thin gold proportion bar under a value (recovery magnitude). A flat sibling of Progress.",
+      "anatomy": [".meta-bar > i"],
+      "variants": [
+        { "name": "high", "html": "<div style=\"width:160px\"><div class=\"meta-bar\"><i style=\"width:82%\"></i></div></div>" },
+        { "name": "low", "html": "<div style=\"width:160px\"><div class=\"meta-bar\"><i style=\"width:24%\"></i></div></div>" }
+      ],
+      "tokens": ["--c-surface-3 track", "--viz-2 → --c-accent fill", "--r-pill"],
+      "composedBy": ["book-row"], "pages": "book" },
+
     { "id": "range-bar", "name": "Range Bar", "tier": "atom",
       "role": "Low–modeled–high band with midpoint marker.",
       "anatomy": [".range > .track > .fill + .mid", ".range .scale (.mv)"],
@@ -265,6 +289,13 @@
       "notes": "Exactly one elevated surface per view — --elev-float, no border.",
       "tokens": ["--c-panel", "--elev-float", "--c-prose", "Sora italic eyebrow"], "pages": "dossier" },
 
+    { "id": "book-row", "name": "Book Row", "tier": "molecule",
+      "role": "One portfolio line — heat swatch + entity, case, recovery band (Confirmed) + meta-bar, win-probability, modeled exposure; each value carries a confidence chip.",
+      "anatomy": [".bk-row (grid) > .bk-ent(.bk-swatch + .nm) + .bk-case + .bk-val(.amt + tag-s + .meta-bar) ×3"],
+      "composes": ["heat-swatch", "chip", "meta-bar"],
+      "states": ["row hover", "nocase (dim case + ghost chips)"],
+      "tokens": ["mono bands", "tag-s confidence (low/norm/high/ghost)", "--c-line row divider"], "pages": "book" },
+
     { "id": "shell", "name": "App Shell", "tier": "organism",
       "role": "Top-level layout: collapsible rail + main column.",
       "anatomy": [".shell (.nav-open) > .rail + .shell-main"],
@@ -316,6 +347,13 @@
       "anatomy": [".dos-mast > .dos-id(.lg + h1 + .dos-chips) + .dos-expo(.v + .cf + .note)"],
       "composes": ["avatar", "chip", "confidence-meter", "section-header"],
       "tokens": ["--fs-h1 name", "--fs-stat-lg hero $", "--c-accent exposure"], "pages": "dossier" },
+
+    { "id": "portfolio-table", "name": "Portfolio Table (The Book)", "tier": "organism",
+      "role": "The Book — full ranked portfolio: entity · case · recovery (confirmed) · win-probability · modeled exposure, with a column header and confidence chips per cell.",
+      "anatomy": [".book-table > .bk-colhead + .bk-row…"],
+      "composes": ["book-row", "section-header", "date-range", "chip", "heat-swatch", "meta-bar"],
+      "states": ["row hover", "responsive: win/modeled columns collapse < 1180px"],
+      "tokens": ["--c-surface", "--c-shadow", "--c-line dividers", "grid columns"], "pages": "book" },
 
     { "id": "login", "name": "Login", "tier": "organism",
       "role": "Auth split screen — brand panel + sign-in card.",

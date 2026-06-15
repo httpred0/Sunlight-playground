@@ -140,6 +140,7 @@ body { background: var(--c-bg); background-image: radial-gradient(140% 90% at 50
 .tag-s.high { color:var(--s-high-fg); background:var(--s-high-bg); border-color:var(--s-high-bd); }
 .tag-s.norm { color:var(--s-norm-fg); background:var(--s-norm-bg); border-color:var(--s-norm-bd); }
 .tag-s.low  { color:var(--s-low-fg);  background:var(--s-low-bg);  border-color:var(--s-low-bd); }
+.tag-s.ghost { color:var(--c-faint); background:transparent; border-color:var(--c-line); }
 
 /* Filter chips + toggles -------------------------------------------------- */
 .fchips { display:flex; align-items:center; gap:8px; }
