@@ -603,8 +603,8 @@ body { background: var(--c-bg); background-image: radial-gradient(140% 90% at 50
 .login .brandside .veil { position:absolute; inset:0; background:linear-gradient(180deg, rgba(8,13,11,.3), rgba(8,13,11,.92)); }
 .login .brandside > * { position:relative; }
 .login .brandside .wm { height:22px; }
-.login .brandside .tag { font-family:var(--font-family-serif); font-style:normal; font-size:var(--fs-display-sm); line-height:1.25; color:var(--c-text); max-width:14ch; }
-.login .brandside .ft { font-size:var(--fs-sm); color:var(--c-dim); }
+.login .brandside .tag { display:block; background:none; padding:0; height:auto; font-family:var(--font-family-serif); font-style:normal; font-size:var(--fs-display-sm); line-height:1.25; color:var(--c-text); max-width:20ch; text-align:center; align-self:center; }
+.login .brandside .ft { font-size:var(--fs-sm); color:var(--c-dim); text-align:center; align-self:stretch; }
 .login .formside { display:grid; place-items:center; padding:48px; background:var(--c-bg); }
 .login .fcard { width:100%; max-width:360px; }
 .login .fcard h2 { font-family:var(--font-family-serif); font-weight:var(--fw-regular); font-size:var(--fs-display-sm); margin:0 0 6px; }
