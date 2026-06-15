@@ -270,6 +270,12 @@ html[data-theme="light"] .kpi-card .prog i { background:#e6c074; }
 html[data-theme="light"] .floatcard .fc-progress .bar i { background:#e6c074; }
 html[data-theme="light"] .floatcard .dial .g-prog { stroke:#e6c074; }
 html[data-theme="light"] .bk-gauge .arc { stroke:#e6c074; }
+/* Book "by exposure" bars: a ramp of BRIGHT gold (#E6C074), not deep gold. The
+   per-tier opacity (.78 strong / .52 partial) lives on the base classes and
+   carries through; "no case" (.case-nc) stays the neutral grey. */
+html[data-theme="light"] .bar.case-os, html[data-theme="light"] .sw.case-os,
+html[data-theme="light"] .bar.case-st, html[data-theme="light"] .sw.case-st,
+html[data-theme="light"] .bar.case-pc, html[data-theme="light"] .sw.case-pc { background:#e6c074; }
 /* its gauges were baked dark (track #18221d, ivory text) — theme for light */
 html[data-theme="light"] .dial path[stroke="#18221d"],
 html[data-theme="light"] .dial circle[stroke="#18221d"] { stroke:var(--c-surface-3); }
