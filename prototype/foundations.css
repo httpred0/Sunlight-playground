@@ -232,10 +232,31 @@ html[data-theme="light"] .thesis,
 html[data-theme="light"] .explainer {
   --elev-float:0 2px 6px -2px rgba(3,13,10,.14), 0 14px 30px -10px rgba(3,13,10,.22), 0 30px 60px -28px rgba(3,13,10,.30);
 }
-/* Floatcard is a light card now — give it an edge so it separates from the (also light) stage */
-html[data-theme="light"] .floatcard { border:1px solid var(--c-line-2); }
+/* Floatcard is a light card now. Outer edge is very light; the nested item
+   panels carry the (slightly darker) stroke so they read as contained. Lift is
+   kept subtle. */
+html[data-theme="light"] .floatcard {
+  border:1px solid var(--c-line);
+  box-shadow:0 1px 2px rgba(28,32,38,.05), 0 6px 16px -8px rgba(28,32,38,.09), 0 16px 32px -22px rgba(28,32,38,.11);
+}
+html[data-theme="light"] .floatcard .fc-progress,
+html[data-theme="light"] .floatcard .inst,
+html[data-theme="light"] .floatcard .fc-alert,
+html[data-theme="light"] .floatcard .fc-top .lg { border-color:var(--c-line-2); }
+/* Modeled-band loader + win-probability arc: solid gold (were grey→gold gradients) */
+html[data-theme="light"] .floatcard .fc-progress .bar i { background:var(--c-accent); }
+html[data-theme="light"] .floatcard .dial .g-prog { stroke:var(--c-accent); }
 /* its gauges were baked dark (track #18221d, ivory text) — theme for light */
 html[data-theme="light"] .dial path[stroke="#18221d"],
 html[data-theme="light"] .dial circle[stroke="#18221d"] { stroke:var(--c-surface-3); }
 html[data-theme="light"] .dial .g-pct,
 html[data-theme="light"] .dial .e-txt { fill:var(--c-text); }
+/* Masthead toggle: outline style like the filter chips (no fill, ink stroke) */
+html[data-theme="light"] .mast-toggle { background:transparent; border-color:rgba(20,32,27,.22); }
+html[data-theme="light"] .mast-toggle:hover { border-color:rgba(20,32,27,.38); }
+/* Universe nodes: non-selected sit on the card surface (selected stays ink-black) */
+html[data-theme="light"] .scatter-plot .node:not(.sel) rect.bg { fill:var(--c-surface); }
+/* Axis readouts ($19.2M / $558M / 50% / 32%) are mono — read darker than the watermarks */
+html[data-theme="light"] .scatter-plot text[font-family="Geist Mono, monospace"] { fill:var(--c-dim); }
+/* 'Pursue now' quadrant highlight — more present on the light paper */
+html[data-theme="light"] .heat-fill { fill:rgba(230,192,116,.26); }
