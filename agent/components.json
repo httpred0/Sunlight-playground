@@ -385,9 +385,10 @@
 
     { "id": "portfolio-table", "name": "Portfolio Table (The Book)", "tier": "organism",
       "role": "The Book — full ranked portfolio: entity · case · recovery (confirmed) · win-probability · modeled exposure, with a column header and confidence chips per cell.",
-      "anatomy": [".book-table > .bk-colhead + .bk-row…"],
-      "composes": ["book-row", "section-header", "date-range", "chip", "heat-swatch", "meta-bar"],
-      "states": ["row hover", "responsive: win/modeled columns collapse < 1180px"],
+      "anatomy": [".book-table > .bk-colhead + .bk-row… + .bk-foot(.side-pager)"],
+      "composes": ["book-row", "section-header", "date-range", "chip", "heat-swatch", "meta-bar", "pagination"],
+      "states": ["row hover", "responsive: win/modeled columns collapse < 1180px", "paginated 12/page (.bk-foot pager)"],
+      "notes": "Recovery cell uses a fixed-width $ range (.bk-val:not(.r) .amt 118px) + fixed meta-bar (152px) so the Confirmed chip and bar align across every row.",
       "tokens": ["--c-surface", "--c-shadow", "--c-line dividers", "grid columns"], "pages": "book" },
 
     { "id": "login", "name": "Login", "tier": "organism",
