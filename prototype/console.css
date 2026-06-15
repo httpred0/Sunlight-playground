@@ -194,7 +194,7 @@ body { background: var(--c-bg); background-image: radial-gradient(140% 90% at 50
 .kpi-card .delta .dv { display:inline-flex; align-items:center; gap:4px; line-height:1; position:relative; top:-1px; }
 .kpi-card .delta svg { width:12px; height:12px; flex:0 0 auto; display:block; }
 .kpi-card .delta .mi { font-size:15px; flex:0 0 auto; }
-.kpi-card .delta .wk { font-family:var(--font-family-base); font-size:var(--fs-nano); font-weight:var(--fw-medium); letter-spacing:var(--tracking-wide); text-transform:uppercase; line-height:1; white-space:nowrap; color:var(--c-faint); position:relative; top:0.3px; }
+.kpi-card .delta .wk { font-family:var(--font-family-base); font-size:var(--fs-nano); font-weight:var(--fw-medium); letter-spacing:var(--tracking-wide); text-transform:uppercase; line-height:1; white-space:nowrap; color:var(--c-faint); position:relative; top:0.8px; }
 .kpi-card .delta.up { color:var(--s-low-fg); background:var(--s-low-bg); border-color:var(--s-low-bd); }
 .kpi-card .delta.up .wk { color:var(--s-low-fg); opacity:.85; }
 .kpi-card .delta.down { color:var(--s-crit-fg); background:var(--s-crit-bg); border-color:var(--s-crit-bd); }
