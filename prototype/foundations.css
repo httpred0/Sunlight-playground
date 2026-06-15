@@ -267,6 +267,8 @@ html[data-theme="light"] .dial path[stroke="#18221d"],
 html[data-theme="light"] .dial circle[stroke="#18221d"] { stroke:var(--c-surface-3); }
 html[data-theme="light"] .dial .g-pct,
 html[data-theme="light"] .dial .e-txt { fill:var(--c-text); }
+/* Topbar bottom edge: a touch darker so the light masthead separates from content */
+html[data-theme="light"] .masthead { border-bottom-color:rgba(20,32,27,.14); }
 /* Masthead toggle: outline style like the filter chips (no fill, ink stroke) */
 html[data-theme="light"] .mast-toggle { background:transparent; border-color:rgba(20,32,27,.22); }
 html[data-theme="light"] .mast-toggle:hover { border-color:rgba(20,32,27,.38); }
