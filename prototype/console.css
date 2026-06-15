@@ -110,8 +110,8 @@ body { background: var(--c-bg); background-image: radial-gradient(140% 90% at 50
 
 /* Masthead --------------------------------------------------------------- */
 .masthead { background: var(--c-ink-deep); border-bottom: 1px solid var(--c-line); backdrop-filter: none; }
-.search { border-radius: var(--r-pill); border-color: var(--c-line-2); background: var(--c-surface); height: 36px; }
-.search .k { border-radius: 6px; }
+.search { border-radius: var(--r-pill); border-color: var(--c-line); background: var(--c-surface-2); color: var(--c-dim); height: 36px; }
+.search .k { border-radius: 6px; color: var(--c-faint); border-color: var(--c-line-2); }
 
 /* Buttons → soft rounded -------------------------------------------------- */
 .btn { border-radius: var(--r-pill); height: 38px; font-weight: 500; }
