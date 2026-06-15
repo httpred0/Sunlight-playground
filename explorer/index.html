@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sunlight ADS · Explorer</title>
+<style>
+  /* local brand fonts (no external/network stylesheet — keeps the inline script unblocked) */
+  @font-face{font-family:"Sora";src:url("../prototype/assets/fonts/Sora.woff2") format("woff2");font-weight:100 800;font-display:swap}
+  @font-face{font-family:"Geist Mono";src:url("../prototype/assets/fonts/GeistMono.woff2") format("woff2");font-weight:100 900;font-display:swap}
+  :root{
+    --bg:#0b1310; --side:#0e1512; --panel:#101a16; --line:rgba(236,228,214,.10); --line2:rgba(236,228,214,.16);
+    --text:#ece4d6; --dim:rgba(236,228,214,.62); --faint:rgba(236,228,214,.40); --gold:#e6c074;
+    --sans:"Geist","Sora",system-ui,sans-serif; --mono:"Geist Mono",ui-monospace,Consolas,monospace; --disp:"Sora","Geist",sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:14px}
+  a{color:inherit}
+  .x-shell{display:grid;grid-template-columns:264px minmax(0,1fr);min-height:100vh}
+  /* sidebar */
+  .x-side{position:sticky;top:0;height:100vh;overflow:auto;background:var(--side);border-right:1px solid var(--line);padding:18px 14px}
+  .x-brand{display:grid;gap:2px;padding:6px 8px 18px}
+  .x-brand strong{font-family:var(--disp);font-size:17px;letter-spacing:.01em}
+  .x-brand span{color:var(--faint);font-size:11px}
+  .x-nav{display:grid;gap:10px}
+  .x-group{display:grid;gap:2px}
+  .x-group>p{margin:14px 8px 5px;color:var(--faint);font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+  .x-nav button{width:100%;min-height:31px;border:0;border-radius:8px;background:transparent;color:var(--dim);cursor:pointer;font:inherit;font-size:12.5px;text-align:left;padding:0 9px}
+  .x-nav button:hover{background:rgba(236,228,214,.05);color:var(--text)}
+  .x-nav button.on{background:rgba(230,192,116,.12);color:var(--gold);font-weight:600}
+  /* main */
+  .x-main{min-width:0}
+  .x-top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding:24px 24px 6px}
+  .x-top .eye{margin:0 0 6px;color:var(--faint);font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+  .x-top h1{margin:0;font-family:var(--disp);font-size:24px;font-weight:600;letter-spacing:-.01em}
+  .x-top .chip{border:1px solid var(--line2);border-radius:999px;background:var(--panel);color:var(--dim);font-family:var(--mono);font-size:11px;padding:6px 11px;white-space:nowrap}
+  .x-sub{padding:2px 24px 0;color:var(--dim);font-size:12.5px}
+  /* component view */
+  .x-layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;padding:18px 24px 32px}
+  .x-card{border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow:hidden}
+  .x-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:40px;border-bottom:1px solid var(--line);padding:0 14px}
+  .x-bar span{color:var(--faint);font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+  .x-bar code{font-family:var(--mono);font-size:11px;color:var(--dim);background:rgba(236,228,214,.06);border-radius:6px;padding:3px 9px}
+  .x-frame{width:100%;height:660px;border:0;display:block;background:var(--bg)}
+  .x-spec{align-content:start;display:grid}
+  .x-spec .row{border-bottom:1px solid var(--line);padding:13px 15px}
+  .x-spec .row:last-child{border-bottom:0}
+  .x-spec .k{color:var(--faint);font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;margin-bottom:7px}
+  .x-spec .v{font-size:12.5px;color:var(--text);line-height:1.5}
+  .x-spec ul{margin:0;padding:0;list-style:none;display:grid;gap:5px}
+  .x-spec li{font-size:12px;color:var(--dim);line-height:1.45}
+  .x-spec code,.x-spec .mono{font-family:var(--mono);font-size:11.5px;color:var(--gold)}
+  .x-pill{display:inline-block;border:1px solid var(--line2);border-radius:999px;padding:2px 9px;font-size:11px;color:var(--dim);margin:0 5px 5px 0}
+  /* tokens page */
+  .x-tok{display:grid;gap:18px;padding:18px 24px 32px}
+  .x-sec{border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow:hidden}
+  .x-sec>h2{margin:0;font-family:var(--disp);font-size:15px;font-weight:600;padding:15px 16px;border-bottom:1px solid var(--line)}
+  .x-swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;padding:16px}
+  .x-sw{display:grid;grid-template-columns:46px 1fr;gap:11px;align-items:center;border:1px solid var(--line);border-radius:9px;padding:9px;background:rgba(236,228,214,.02)}
+  .x-sw .chip{width:46px;height:46px;border-radius:8px;border:1px solid var(--line2)}
+  .x-sw strong{display:block;font-size:12px;font-weight:600}
+  .x-sw small{display:block;font-family:var(--mono);font-size:10.5px;color:var(--faint);margin-top:2px;overflow-wrap:anywhere}
+  .x-type{display:grid;gap:14px;padding:16px}
+  .x-type .t{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:rgba(236,228,214,.02)}
+  .x-type .lab{font-family:var(--mono);font-size:11px;color:var(--faint);margin-bottom:8px}
+  .x-statuschips{display:flex;flex-wrap:wrap;gap:10px;padding:16px}
+  .x-tag{display:inline-flex;align-items:center;height:24px;padding:0 11px;border-radius:999px;font-size:11px;font-weight:600}
+  .x-scale{display:grid;gap:8px;padding:16px}
+  .x-scale .r{display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:center;font-family:var(--mono);font-size:11.5px;color:var(--dim)}
+  .x-scale .bar{height:16px;border-radius:4px;background:linear-gradient(90deg,var(--gold),rgba(230,192,116,.4))}
+  .x-scale .rad{height:34px;background:rgba(230,192,116,.14);border:1.5px solid var(--gold)}
+</style>
+</head>
+<body>
+<div class="x-shell">
+  <aside class="x-side">
+    <div class="x-brand"><strong>Sunlight ADS</strong><span>design system · explorer</span></div>
+    <nav class="x-nav" id="nav"></nav>
+  </aside>
+  <main class="x-main" id="main"></main>
+</div>
+
+<script>
+const PAGE = { discover:'discover.html', dossier:'dossier.html', portfolio:'portfolio.html', research:'research.html',
+  theories:'theories.html', compare:'compare.html', evidence:'evidence.html', insert:'insert.html', login:'login.html', all:'discover.html' };
+function pageFor(p){ const w=String(p||'discover').toLowerCase().replace(/[^a-z ].*/,'').trim().split(' ')[0]; return PAGE[w]||'discover.html'; }
+function hex(v){ const m=String(v).match(/#[0-9a-fA-F]{3,8}|rgba?\([^)]+\)/); return m?m[0]:'transparent'; }
+const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;};
+
+let DATA={};
+Promise.all([
+  fetch('../agent/components.json').then(r=>r.json()),
+  fetch('../agent/tokens.json').then(r=>r.json()),
+  fetch('../brand/client-theme.json').then(r=>r.json())
+]).then(([c,t,b])=>{ DATA={components:c.components,tokens:t,brand:b}; buildNav(); route(); })
+ .catch(e=>{ document.getElementById('main').innerHTML='<div class="x-tok"><p>Could not load specs — serve the repo (npm run serve) and open /explorer/.<br>'+e+'</p></div>'; });
+
+function buildNav(){
+  const nav=document.getElementById('nav');
+  const g1=el('div','x-group'); g1.appendChild(el('p',null,'Overview'));
+  g1.appendChild(navBtn('Foundations','#overview'));
+  const gT=el('div','x-group'); gT.appendChild(el('p',null,'Tokens'));
+  [['Palette','#t/palette'],['Typography','#t/type'],['Status & viz','#t/status'],['Radius & spacing','#t/scale']].forEach(([n,h])=>gT.appendChild(navBtn(n,h)));
+  const gC=el('div','x-group'); gC.appendChild(el('p',null,'Components ('+DATA.components.length+')'));
+  DATA.components.forEach(c=>gC.appendChild(navBtn(c.name,'#c/'+c.id)));
+  nav.append(g1,gT,gC);
+  window.addEventListener('hashchange',()=>{ route(); });
+}
+function navBtn(label,hash){ const b=el('button',null,label); b.dataset.hash=hash; b.onclick=()=>{location.hash=hash;}; return b; }
+function setActive(){ document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on', b.dataset.hash===('#'+location.hash.slice(1)))); }
+
+function route(){
+  const h=location.hash.slice(1)||'overview'; setActive();
+  if(h.startsWith('c/')) return renderComponent(h.slice(2));
+  if(h.startsWith('t/')) return renderTokens(h.slice(2));
+  return renderOverview();
+}
+
+function topbar(eye,title,chip){ const t=el('div','x-top'); t.innerHTML='<div><p class="eye">'+eye+'</p><h1>'+title+'</h1></div>'+(chip?'<span class="chip">'+chip+'</span>':''); return t; }
+
+function renderOverview(){
+  const m=document.getElementById('main'); m.innerHTML='';
+  m.appendChild(topbar('Sunlight','Foundations',DATA.components.length+' components'));
+  const wrap=el('div','x-tok');
+  wrap.appendChild(el('div',null,'<div class="x-sub" style="padding:0 0 6px">'+DATA.brand.brand.notes+'</div>'));
+  const sec=el('div','x-sec'); sec.appendChild(el('h2',null,'Type system'));
+  const ty=el('div','x-type');
+  ty.innerHTML='<div class="t"><div class="lab">--font-family-base · Geist (UI / structure)</div><div style="font-size:22px">Intelligence that reads like a deliverable</div></div>'+
+    '<div class="t"><div class="lab">--font-family-serif · Sora (display / editorial accents)</div><div style="font-family:var(--disp);font-size:22px">The universe of fiduciary exposure</div></div>'+
+    '<div class="t"><div class="lab">--font-family-monospace · Geist Mono (all data, tabular)</div><div style="font-family:var(--mono);font-size:22px">$1.85B – $4.38B · 48% · 20 matters</div></div>';
+  sec.appendChild(ty); wrap.appendChild(sec); m.appendChild(wrap);
+}
+
+function renderComponent(id){
+  const c=DATA.components.find(x=>x.id===id); const m=document.getElementById('main'); m.innerHTML='';
+  if(!c){ m.appendChild(topbar('Component',id,'not found')); return; }
+  m.appendChild(topbar('Component',c.name, c.id));
+  m.appendChild(el('div','x-sub',c.role));
+  const lay=el('div','x-layout');
+  const page=pageFor(c.pages);
+  const prev=el('div','x-card');
+  prev.appendChild(el('div','x-bar','<span>Live context</span><code>prototype/'+page+'</code>'));
+  prev.appendChild(el('iframe','x-frame')); prev.querySelector('iframe').src='../prototype/'+page;
+  lay.appendChild(prev);
+  // spec panel
+  const sp=el('div','x-card x-spec');
+  const add=(k,html)=>{ const r=el('div','row'); r.innerHTML='<div class="k">'+k+'</div><div class="v">'+html+'</div>'; sp.appendChild(r); };
+  if(c.anatomy) add('Anatomy','<ul>'+c.anatomy.map(a=>'<li><code>'+esc(a)+'</code></li>').join('')+'</ul>');
+  if(c.variants) add('Variants', c.variants.map(v=>'<span class="x-pill">'+esc(v)+'</span>').join(''));
+  if(c.states) add('States', c.states.map(v=>'<span class="x-pill">'+esc(v)+'</span>').join(''));
+  if(c.interactions) add('Interactions','<ul>'+c.interactions.map(a=>'<li>'+esc(a)+'</li>').join('')+'</ul>');
+  if(c.behavior) add('Behavior', esc(c.behavior));
+  if(c.tokens) add('Tokens', c.tokens.map(v=>'<span class="x-pill">'+esc(v)+'</span>').join(''));
+  if(c.notes) add('Notes', esc(c.notes));
+  add('Pages', esc(c.pages));
+  lay.appendChild(sp); m.appendChild(lay);
+}
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+function renderTokens(group){
+  const m=document.getElementById('main'); m.innerHTML='';
+  const T=DATA.tokens;
+  if(group==='palette'){
+    m.appendChild(topbar('Tokens','Palette'));
+    const wrap=el('div','x-tok');
+    wrap.appendChild(swSec('Brand primitives', Object.entries(T.brandPrimitives).filter(([k,v])=>v&&v.value).map(([k,v])=>[k,v.value,v.use])));
+    wrap.appendChild(swSec('Console surfaces', Object.entries(T.consoleTier.surfaces).map(([k,v])=>[k,v,''])));
+    wrap.appendChild(swSec('Accent + nodes', [...Object.entries(T.consoleTier.accent),...Object.entries(T.consoleTier.nodes||{}).filter(([k])=>k[0]=='-')].map(([k,v])=>[k,v,''])));
+    m.appendChild(wrap); return;
+  }
+  if(group==='type'){ renderOverview(); document.querySelector('.x-top h1').textContent='Typography'; document.querySelector('.x-top .eye').textContent='Tokens'; return; }
+  if(group==='status'){
+    m.appendChild(topbar('Tokens','Status & viz'));
+    const wrap=el('div','x-tok');
+    const sec=el('div','x-sec'); sec.appendChild(el('h2',null,'Status chips'));
+    const sc=el('div','x-statuschips');
+    Object.entries(T.status).forEach(([name,s])=>{ if(!s.fg)return; const t=el('span','x-tag',name); t.style.color=s.fg; t.style.background=s.bg; t.style.border='1px solid '+s.bd; sc.appendChild(t); });
+    sec.appendChild(sc); wrap.appendChild(sec);
+    // viz dots
+    const v=el('div','x-sec'); v.appendChild(el('h2',null,'Connection strength (viz)'));
+    const vd=el('div','x-statuschips');
+    [['strong','#e6c074','#e6c074'],['moderate','transparent','#e6c074'],['limited','transparent','rgba(236,228,214,.14)']].forEach(([n,f,b])=>{
+      const wrap2=el('span','x-tag'); wrap2.style.gap='8px'; wrap2.style.color='var(--dim)'; wrap2.style.border='1px solid var(--line)';
+      wrap2.innerHTML='<i style="width:14px;height:14px;border-radius:50%;background:'+f+';border:1.5px solid '+b+';display:inline-block"></i> '+n; vd.appendChild(wrap2); });
+    v.appendChild(vd); wrap.appendChild(v); m.appendChild(wrap); return;
+  }
+  if(group==='scale'){
+    m.appendChild(topbar('Tokens','Radius & spacing'));
+    const wrap=el('div','x-tok');
+    const r=el('div','x-sec'); r.appendChild(el('h2',null,'Radius'));
+    const rs=el('div','x-scale');
+    [['--r-card / cards','12'],['inner panels','8'],['--r-pill / chips·buttons','22']].forEach(([n,px])=>{ rs.appendChild(el('div','r','<span>'+n+'</span><div class="rad" style="border-radius:'+px+'px"></div>')); });
+    r.appendChild(rs); wrap.appendChild(r);
+    const s=el('div','x-sec'); s.appendChild(el('h2',null,'Spacing (8px scale)'));
+    const ss=el('div','x-scale');
+    [['4 / space-0-5',4],['8 / space-1',8],['12',12],['16',16],['24',24],['32',32],['48',48],['64',64]].forEach(([n,px])=>{ ss.appendChild(el('div','r','<span>'+n+'</span><div class="bar" style="width:'+px+'px"></div>')); });
+    s.appendChild(ss); wrap.appendChild(s); m.appendChild(wrap); return;
+  }
+  renderOverview();
+}
+function swSec(title, rows){
+  const sec=el('div','x-sec'); sec.appendChild(el('h2',null,title));
+  const g=el('div','x-swatches');
+  rows.forEach(([name,val,use])=>{ const sw=el('div','x-sw'); sw.innerHTML='<span class="chip" style="background:'+hex(val)+'"></span><div><strong>'+esc(name)+'</strong><small>'+esc(val)+(use?' · '+esc(use):'')+'</small></div>'; g.appendChild(sw); });
+  sec.appendChild(g); return sec;
+}
+</script>
+</body>
+</html>
