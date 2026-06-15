@@ -247,9 +247,11 @@ html[data-theme="light"] .floatcard .fc-progress,
 html[data-theme="light"] .floatcard .inst,
 html[data-theme="light"] .floatcard .fc-alert,
 html[data-theme="light"] .floatcard .fc-top .lg { border-color:var(--c-line-2); }
-/* Modeled-band loader + win-probability arc: solid gold (were grey→gold gradients) */
-html[data-theme="light"] .floatcard .fc-progress .bar i { background:var(--c-accent); }
-html[data-theme="light"] .floatcard .dial .g-prog { stroke:var(--c-accent); }
+/* Gold meters read as bright gold (#E6C074), not the deep ink-gold accent or a
+   grey→gold gradient: modeled-exposure bar, modeled-band loader, win-prob arc. */
+html[data-theme="light"] .kpi-card .prog i { background:#e6c074; }
+html[data-theme="light"] .floatcard .fc-progress .bar i { background:#e6c074; }
+html[data-theme="light"] .floatcard .dial .g-prog { stroke:#e6c074; }
 /* its gauges were baked dark (track #18221d, ivory text) — theme for light */
 html[data-theme="light"] .dial path[stroke="#18221d"],
 html[data-theme="light"] .dial circle[stroke="#18221d"] { stroke:var(--c-surface-3); }
