@@ -4,35 +4,40 @@
    three brand fonts (variable woff2 mirrored from the production build).
    ───────────────────────────────────────────────────────────────────────── */
 
-@import url('https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap');
+/* Geist (UI) is the only remote face — Geist Mono is local (below), so it's
+   dropped from this import. display=optional => the browser uses it only if it's
+   ready within the block window and never swaps mid-view, so there's no reflow. */
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&display=optional');
 @import "../tokens/css/index.css";
 
-/* Brand fonts (variable). Latin subset mirrored from the Sunlight build. */
+/* Brand fonts (variable). Latin subset mirrored from the Sunlight build.
+   display=optional + a <link rel=preload> in each page head => present at first
+   paint with no font-swap layout shift. */
 @font-face {
   font-family: "Sora";
   src: url("./assets/fonts/Sora.woff2") format("woff2");
   font-weight: 100 800;
   font-style: normal;
-  font-display: swap;
+  font-display: optional;
 }
 @font-face {
   font-family: "EB Garamond";
   src: url("./assets/fonts/EBGaramond.woff2") format("woff2");
   font-weight: 400 800;
   font-style: normal;
-  font-display: swap;
+  font-display: optional;
 }
 @font-face {
   font-family: "EB Garamond";
   src: url("./assets/fonts/EBGaramond-Italic.woff2") format("woff2");
   font-weight: 400 800;
   font-style: italic;
-  font-display: swap;
+  font-display: optional;
 }
 @font-face {
   font-family: "Geist Mono";
   src: url("./assets/fonts/GeistMono.woff2") format("woff2");
   font-weight: 100 900;
   font-style: normal;
-  font-display: swap;
+  font-display: optional;
 }
