@@ -85,6 +85,9 @@
    left uncolored text invisible in light mode). */
 body.con { color: var(--c-text); }
 
+/* Restore the rail's saved expanded state without animating it on load. */
+.shell.no-nav-anim, .shell.no-nav-anim * { transition: none !important; }
+
 /* ── Themed scrollbars — consistent thin gold-on-dark across the interface ── */
 .con { scrollbar-width: thin; scrollbar-color: var(--c-line-2) transparent; }
 .con ::-webkit-scrollbar { width:8px; height:8px; }

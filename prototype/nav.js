@@ -23,6 +23,24 @@
   syncTickers();
   window.addEventListener('resize', syncTickers);
 
+  // Rail expand/collapse: persist + restore across pages. The inline toggle on
+  // .mast-toggle still flips .shell.nav-open; here we restore the saved state
+  // (without the expand animation) and save it after each toggle.
+  var shell = document.querySelector('.shell');
+  if (shell) {
+    try {
+      if (localStorage.getItem('sunlight-nav') === 'open') {
+        shell.classList.add('no-nav-anim', 'nav-open');
+        void shell.offsetWidth; // flush so the restore doesn't animate
+        requestAnimationFrame(function () { shell.classList.remove('no-nav-anim'); });
+      }
+    } catch (e) {}
+    var tg = document.querySelector('.mast-toggle');
+    if (tg) tg.addEventListener('click', function () {
+      try { localStorage.setItem('sunlight-nav', shell.classList.contains('nav-open') ? 'open' : 'closed'); } catch (e) {}
+    });
+  }
+
   // Affordances
   ['.stage .node', '[data-href]'].forEach(function (sel) {
     document.querySelectorAll(sel).forEach(function (n) { n.style.cursor = 'pointer'; });
