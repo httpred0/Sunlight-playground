@@ -104,7 +104,7 @@ body.con { color: var(--c-text); }
 /* ── LIGHT MODE — warm-paper register. Flip the console tokens. ──────────── */
 html[data-theme="light"] {
   /* surfaces: ivory paper, with real separation between bg / card / inset */
-  --c-bg:        #eee6d6;   /* page */
+  --c-bg:        #fcf8f2;   /* page — warm ivory paper */
   --c-surface:   #ffffff;   /* cards (cleaner white reads better than the warm) */
   --c-surface-2: #f7f1e7;   /* inner panels / hover fields */
   --c-surface-3: #ebe3d4;   /* tracks / insets (darker than card) */
@@ -122,7 +122,7 @@ html[data-theme="light"] {
   --c-panel:     #ffffff;
   --c-stage-1:   #f3ece0;
   --c-stage-2:   #e9e0d0;
-  --c-bg-glow:   #fcf6ea;
+  --c-bg-glow:   #fffdf7;
   --node-bg:     #ece3d2; --node-bg-hot:#e3d8c2; --node-bg-sel:#14201b;
   /* semantics — deeper, AA-contrast on paper */
   --sem-primary:#a06d12; --sem-error:#b0413a; --sem-warning:#9a6e1c; --sem-info:#436b78; --sem-success:#5c7d58;
