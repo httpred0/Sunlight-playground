@@ -69,40 +69,42 @@
         <button class="btn btn--outline btn--sm period-btn"><span class="mi cal">calendar_today</span><span class="pv">All time</span><span class="mi cv">expand_more</span></button>
       </div>
 
-      <!-- book-summary (organism): recoverable + gauge + exposure chart, on brand sunset -->
-      <div class="book-banner">
-        <div class="bg"></div><div class="veil"></div>
-        <div class="inner">
-          <div class="bh-top">
-            <div>
-              <div class="bh-eyebrow">Recoverable across the book</div>
-              <div class="bh-band">$1.93B – $4.71B</div>
-              <div class="bh-risk"><span class="k">Risk-adjusted value</span><span class="v">$674M – $1.37B</span><span class="tag-s norm">Modeled</span></div>
-            </div>
-            <div class="bh-right">
-              <div class="bk-gauge">
-                <svg viewBox="0 0 120 120"><circle class="trk" cx="60" cy="60" r="54"/><circle class="arc" cx="60" cy="60" r="54" stroke-dasharray="196.8 339.3"/></svg>
-                <div class="cap"><span class="pct">58%</span><span class="sub">of book</span></div>
-              </div>
-              <div class="bh-stats">
-                <div class="bh-stat"><div class="k">Matters</div><div class="v">26</div></div>
-                <div class="bh-stat"><div class="k">Risk-adjusted</div><div class="v">15 <small>/ 26</small></div></div>
-                <div class="bh-stat"><div class="k">Unassessed</div><div class="v">6</div></div>
-              </div>
-            </div>
+      <!-- Row 1 — Executive summary: Widget A (recoverable, 70%) + Widget B (assessment, 30%) -->
+      <div class="bk-exec">
+        <div class="exec exec-a">
+          <div class="glow"></div>
+          <div class="ex-eyebrow">Recoverable across the book</div>
+          <div class="ex-band">$1.93B – $4.71B</div>
+          <div class="ex-risk">
+            <div class="k">Risk-adjusted value</div>
+            <div class="ln"><span class="v">$674M – $1.37B</span><span class="tag-s norm">Modeled</span></div>
           </div>
+        </div>
+        <div class="exec exec-b">
+          <div class="bk-gauge">
+            <svg viewBox="0 0 120 120"><circle class="trk" cx="60" cy="60" r="54"/><circle class="arc" cx="60" cy="60" r="54" stroke-dasharray="196.8 339.3"/></svg>
+            <div class="cap"><span class="pct">58%</span><span class="sub">of book assessed</span></div>
+          </div>
+          <div class="assess-stats">
+            <div class="st"><div class="n">26</div><div class="l">Matters</div></div>
+            <div class="st"><div class="n">15</div><div class="l">Risk-adjusted</div></div>
+            <div class="st"><div class="n">6</div><div class="l">Unassessed</div></div>
+          </div>
+        </div>
+      </div>
 
-          <div class="bk-chart">
-            <div class="ch-head">
-              <div class="ch-eyebrow">The book, by exposure</div>
-              <div class="ch-legend">
-                <span class="lg"><span class="sw case-os"></span> Open-and-shut</span>
-                <span class="lg"><span class="sw case-st"></span> Strong</span>
-                <span class="lg"><span class="sw case-pc"></span> Partial class</span>
-                <span class="lg"><span class="sw case-nc"></span> No case</span>
-              </div>
-            </div>
-            <div class="bk-bars">
+      <!-- Row 2 — Exposure distribution: the chart is the hero, full-width -->
+      <div class="bk-chart-card">
+        <div class="ch-head">
+          <div class="ch-eyebrow">The book, by exposure</div>
+          <div class="ch-legend">
+            <span class="lg"><span class="sw case-os"></span> Open-and-shut</span>
+            <span class="lg"><span class="sw case-st"></span> Strong</span>
+            <span class="lg"><span class="sw case-pc"></span> Partial class</span>
+            <span class="lg"><span class="sw case-nc"></span> No case</span>
+          </div>
+        </div>
+        <div class="bk-bars">
               <div class="bar-col"><span class="bv">$350M</span><div class="bar case-os" style="height:150px"></div><span class="bx">Salesforce</span></div>
               <div class="bar-col"><span class="bv">$269M</span><div class="bar case-st" style="height:115px"></div><span class="bx">US Bancorp</span></div>
               <div class="bar-col"><span class="bv">$253M</span><div class="bar case-pc" style="height:108px"></div><span class="bx">Abbott Laboratories</span></div>
@@ -130,8 +132,6 @@
               <div class="bar-col"><span class="bv">—</span><div class="bar dash"></div><span class="bx">Lowe's</span></div>
               <div class="bar-col"><span class="bv">—</span><div class="bar dash"></div><span class="bx">Tesla</span></div>
             </div>
-          </div>
-        </div>
       </div>
 
       <!-- portfolio-table (organism) -->
