@@ -180,8 +180,12 @@ html[data-theme="light"] .stage { background:var(--c-surface); }
 html[data-theme="light"] .scatter-plot line:not([stroke-dasharray]) { stroke:rgba(28,32,30,.10); }
 html[data-theme="light"] .scatter-plot line[stroke-dasharray] { stroke:rgba(28,32,30,.22); }
 html[data-theme="light"] .scatter-plot circle[r="3"] { fill:rgba(28,32,30,.40); }
-/* Date-range / period button matches the filter-chip border (was the heavier --c-line-2) */
-html[data-theme="light"] .period-btn { border-color:var(--c-line); }
+/* Chips + search: outline style in light — no fill, darker stroke */
+html[data-theme="light"] .filt,
+html[data-theme="light"] .period-btn,
+html[data-theme="light"] .search { background:transparent; border-color:rgba(20,32,27,.22); }
+html[data-theme="light"] .filt:hover,
+html[data-theme="light"] .period-btn:hover { border-color:rgba(20,32,27,.38); }
 /* KPI icon badges back to their original warm recessed look */
 html[data-theme="light"] .kpi-card .ic { background:#f0eadf; border-color:rgba(28,32,30,.12); }
 /* Data marks (sparklines, KPI dots, connection dots + legend) read as ink in
