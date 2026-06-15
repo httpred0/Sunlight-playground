@@ -672,11 +672,18 @@ body { background: var(--c-bg); background-image: radial-gradient(140% 90% at 50
   /* universe: stack the scatter + selected-matter card (overrides inline widths) */
   .uni-row { flex-direction:column; }
   .uni-row .floatcard { flex:1 1 auto !important; width:auto !important; }
-  /* hot-board: stack the header, wrap the legend, scroll the wide matrix */
+  /* hot-board: stack the header, wrap the legend. The matrix keeps its concept —
+     the theory column pins to the left while the company columns swipe past as
+     chips, with the scrollbar hidden (finger-scroll). */
   .hb-head { flex-direction:column; gap:12px; }
   .hb-legendwrap { align-items:flex-start; }
   .hb-legend { flex-wrap:wrap; gap:10px 16px; }
-  .hb-matrix { grid-template-columns:150px repeat(5,minmax(108px,1fr)); }
+  .hb-matrix { grid-template-columns:204px repeat(5,minmax(124px,1fr)); scrollbar-width:none; }
+  .hb-matrix::-webkit-scrollbar { display:none; }
+  /* pin the theory column (the 3 left items) so it stays put while companies swipe */
+  .hm-rowlabel, .hm-theory { position:sticky; left:0; z-index:2; background:var(--c-surface); box-shadow:1px 0 0 var(--c-line); }
+  /* company headers read as compact chips */
+  .hm-ent { gap:9px; padding:12px 12px 14px; }
   /* trim the largest display headings so they don't overflow */
   .op-h { font-size:30px; }
   .ex-band { font-size:36px; }
