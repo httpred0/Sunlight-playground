@@ -276,6 +276,8 @@ html[data-theme="light"] .bk-gauge .arc { stroke:#e6c074; }
 html[data-theme="light"] .bar.case-os, html[data-theme="light"] .sw.case-os,
 html[data-theme="light"] .bar.case-st, html[data-theme="light"] .sw.case-st,
 html[data-theme="light"] .bar.case-pc, html[data-theme="light"] .sw.case-pc { background:#e6c074; }
+/* Book recovery-band mini bar: solid bright gold (was a viz-2 -> accent gradient) */
+html[data-theme="light"] .meta-bar i { background:#e6c074; }
 /* its gauges were baked dark (track #18221d, ivory text) — theme for light */
 html[data-theme="light"] .dial path[stroke="#18221d"],
 html[data-theme="light"] .dial circle[stroke="#18221d"] { stroke:var(--c-surface-3); }

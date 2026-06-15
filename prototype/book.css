@@ -43,8 +43,9 @@
 .bk-val.r { align-items:flex-end; }
 .bk-val.r .line { justify-content:flex-end; }
 
-/* mini range/heat bar under the recovery band — same width on every row */
-.meta-bar { height:4px; border-radius:var(--r-pill); background:var(--c-surface-3); overflow:hidden; width:152px; max-width:100%; }
+/* mini range/heat bar under the recovery band — spans the full cell so it runs
+   out to the right edge of the row (past the Confirmed chip above it) */
+.meta-bar { height:4px; border-radius:var(--r-pill); background:var(--c-surface-3); overflow:hidden; width:100%; }
 .meta-bar i { display:block; height:100%; border-radius:var(--r-pill); background:linear-gradient(90deg, var(--viz-2), var(--c-accent)); }
 
 @media (max-width:1180px){
