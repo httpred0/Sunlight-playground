@@ -648,6 +648,9 @@ body { background: var(--c-bg); background-image: radial-gradient(140% 90% at 50
   .hb-legendwrap { align-items:flex-start; }
   .hb-legend { flex-wrap:wrap; gap:10px 16px; }
   .hb-matrix { overflow-x:auto; grid-template-columns:150px repeat(5,minmax(108px,1fr)); }
+  /* wide data tables scroll horizontally instead of overflowing the page */
+  .tbl-wrap { overflow-x:auto; }
+  .tbl-wrap .evtable { min-width:520px; }
   /* trim the largest display headings so they don't overflow */
   .op-h { font-size:30px; }
   .ex-band { font-size:36px; }

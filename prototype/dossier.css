@@ -112,3 +112,8 @@
 
 /* responsive */
 @media (max-width:1180px){ .dos-grid { grid-template-columns:1fr; } .dos-aside { position:static; } .dos-mast { flex-direction:column; } .dos-expo { text-align:left; } .dos-expo .cf { justify-content:flex-start; } }
+@media (max-width:640px){
+  .dos-main, .dos-aside { min-width:0; grid-template-columns:minmax(0,1fr); }
+  .expo-parts { grid-template-columns:repeat(2,minmax(0,1fr)); }   /* 3-up exposure cells → 2-up, shrinkable */
+  .dos-sec .sh { flex-wrap:wrap; }
+}

@@ -48,3 +48,9 @@
   .rq-head .h-author, .rq-head .h-date, .rq-author, .rq-date { display:none; }
 }
 @media (max-width:760px){ .rf-hero h1 { font-size:38px; } }
+@media (max-width:640px){
+  /* history table scrolls horizontally instead of clipping its columns */
+  .rq-table { overflow-x:auto; }
+  .rq-row, .rq-head { min-width:560px; }
+  .rf-hero h1 { font-size:32px; }
+}

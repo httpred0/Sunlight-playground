@@ -202,6 +202,4 @@
   .op-hero .htop { gap:14px; }
   .op-hero .bk-gauge { width:100px; height:100px; }
   .op-subtabs { flex-wrap:wrap; }   /* tabs + action button stack instead of overflowing */
-  .tbl-wrap { overflow-x:auto; }    /* wide sources table scrolls horizontally */
-  .evtable { min-width:560px; }
 }
