@@ -38,7 +38,7 @@
 .rq-revert:hover { text-decoration:underline; }
 
 /* status chips — published (live) / superseded (replaced) / original (baseline) */
-.rq-st { display:inline-flex; align-items:center; height:22px; padding:0 9px; border-radius:var(--r-sm); font-size:var(--fs-caption); font-weight:var(--fw-medium); white-space:nowrap; }
+.rq-st { display:inline-flex; align-items:center; justify-content:center; height:22px; padding:1px 9px 0; line-height:1; border-radius:var(--r-sm); font-size:var(--fs-caption); font-weight:var(--fw-medium); white-space:nowrap; }
 .rq-st.published  { color:var(--s-low-fg);  background:var(--s-low-bg);  border:1px solid var(--s-low-bd); }
 .rq-st.superseded { color:var(--s-norm-fg); background:var(--s-norm-bg); border:1px solid var(--s-norm-bd); }
 .rq-st.original   { color:var(--c-faint);   background:transparent;      border:1px solid var(--c-line-2); }
