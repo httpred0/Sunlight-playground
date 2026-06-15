@@ -5,8 +5,6 @@
    book-row, heat-swatch, meta-bar (mini range). Zero hardcoded color/size.
    ═══════════════════════════════════════════════════════════════════════════ */
 
-.book-head { display:flex; align-items:flex-start; justify-content:space-between; gap:24px; padding:24px 0 14px; }
-.book-head .date { margin-top:6px; font-size:var(--fs-label); color:var(--c-faint); }
 
 /* the portfolio table -------------------------------------------------------- */
 .book-table { background:var(--c-surface); border:1px solid var(--c-line); border-radius:var(--r-card); box-shadow:var(--c-shadow); overflow:hidden; margin-bottom:48px; }
