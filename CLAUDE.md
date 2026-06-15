@@ -42,8 +42,9 @@ Rules (match these for any new light-mode work):
   (sparklines, dots, scatter grid/labels) are **ink**.
 - **Semantic color reads true:** positive delta = vivid green `#15803d` on a green-tinted pill;
   negative = ember `#b0413a`. Text is ink at three levels (`#14201b` / `.70` / `.52`).
-- **Dark islands:** the rail always stays dark; one focal surface per page may stay dark
-  (`.op-hero`, `.thesis`, `.explainer`) by re-declaring the dark palette. The topbar is **light**.
+- **Dark islands:** only the rail always stays dark (re-declares the dark palette). Focal
+  content cards are **light** — `.op-hero` (Opportunities) and `.explainer` (Research) were
+  converted; only dossier's `.thesis` remains dark for now. The topbar is **light** too.
 - **Quiet interaction:** hover wash `--c-hover rgba(20,32,27,.045)` (rows + dropdown items match);
   gentle scrollbar `--c-scroll-thumb .18 → --c-scroll-hover .30`; ink `::selection`.
 - **Baked SVG:** ivory (`#ece4d6`, `rgba(236,228,214,…)`) or dark (`#18221d`) `fill`/`stroke`
