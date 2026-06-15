@@ -1,0 +1,38 @@
+/* ─────────────────────────────────────────────────────────────────────────
+   Sunlight redesign — token entry.
+   Consumes the *actual* rethemed Agentic Design System tokens, then loads the
+   three brand fonts (variable woff2 mirrored from the production build).
+   ───────────────────────────────────────────────────────────────────────── */
+
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap');
+@import "../tokens/css/index.css";
+
+/* Brand fonts (variable). Latin subset mirrored from the Sunlight build. */
+@font-face {
+  font-family: "Sora";
+  src: url("./assets/fonts/Sora.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "EB Garamond";
+  src: url("./assets/fonts/EBGaramond.woff2") format("woff2");
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "EB Garamond";
+  src: url("./assets/fonts/EBGaramond-Italic.woff2") format("woff2");
+  font-weight: 400 800;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Geist Mono";
+  src: url("./assets/fonts/GeistMono.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}

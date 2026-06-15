@@ -1,0 +1,186 @@
+/* Generated from palette.json (light mode). */
+:root, [data-theme="light"] {
+  --color-action-active: rgba(0, 0, 0, 0.54);
+  --color-action-disabled: rgba(0, 0, 0, 0.26);
+  --color-action-disabled-background: rgba(0, 0, 0, 0.12);
+  --color-action-focus: rgba(0, 0, 0, 0.12);
+  --color-action-hover: rgba(0, 0, 0, 0.04);
+  --color-action-selected: rgba(0, 0, 0, 0.08);
+  --color-background-default: #fcf8f2; /* paper */
+  --color-background-paper: #ffffff;   /* card */
+  --color-common-black-focus: rgba(0, 0, 0, 0.12);
+  --color-common-black-focus-visible: rgba(0, 0, 0, 0.3);
+  --color-common-black-hover: rgba(0, 0, 0, 0.04);
+  --color-common-black-main: #000000;
+  --color-common-black-outlined-border: rgba(0, 0, 0, 0.5);
+  --color-common-black-selected: rgba(0, 0, 0, 0.08);
+  --color-common-white-focus: rgba(255, 255, 255, 0.12);
+  --color-common-white-focus-visible: rgba(255, 255, 255, 0.3);
+  --color-common-white-hover: rgba(255, 255, 255, 0.04);
+  --color-common-white-main: #ffffff;
+  --color-common-white-outlined-border: rgba(255, 255, 255, 0.5);
+  --color-common-white-selected: rgba(255, 255, 255, 0.08);
+  --color-divider: rgba(3, 13, 10, 0.12); /* ink hairline */
+  --color-error-contrast-text: #ffffff;
+  --color-error-dark: #c62828;
+  --color-error-focus-visible: rgba(211, 47, 47, 0.3);
+  --color-error-hover: rgba(211, 47, 47, 0.04);
+  --color-error-light: #ef5350;
+  --color-error-main: #d32f2f;
+  --color-error-outlined-border: rgba(211, 47, 47, 0.5);
+  --color-error-selected: rgba(211, 47, 47, 0.08);
+  --color-info-contrast-text: #ffffff;
+  --color-info-dark: #01579b;
+  --color-info-focus-visible: rgba(2, 136, 209, 0.3);
+  --color-info-hover: rgba(2, 136, 209, 0.04);
+  --color-info-light: #03a9f4;
+  --color-info-main: #0288d1;
+  --color-info-outlined-border: rgba(2, 136, 209, 0.5);
+  --color-info-selected: rgba(2, 136, 209, 0.08);
+  --color-primary-contrast-text: #030d0a; /* ink reads on gold */
+  --color-primary-dark: #cda24a;          /* ember-ish, for hover */
+  --color-primary-focus: rgba(227, 187, 103, 0.18);
+  --color-primary-focus-visible: rgba(227, 187, 103, 0.45);
+  --color-primary-hover: rgba(227, 187, 103, 0.10);
+  --color-primary-light: #efd29a;
+  --color-primary-main: #e3bb67;          /* gold — the signal color */
+  --color-primary-outlined-border: rgba(3, 13, 10, 0.28);
+  --color-primary-selected: rgba(227, 187, 103, 0.16);
+  --color-secondary-contrast-text: #e9dfd0; /* cream on ink */
+  --color-secondary-dark: #000000;
+  --color-secondary-focus: rgba(3, 13, 10, 0.12);
+  --color-secondary-focus-visible: rgba(3, 13, 10, 0.3);
+  --color-secondary-hover: rgba(3, 13, 10, 0.04);
+  --color-secondary-light: #2b3633;
+  --color-secondary-main: #030d0a;          /* ink — the structural dark */
+  --color-secondary-outlined-border: rgba(3, 13, 10, 0.28);
+  --color-secondary-selected: rgba(3, 13, 10, 0.08);
+  --color-success-contrast-text: #ffffff;
+  --color-success-dark: #6f8c6c;
+  --color-success-focus-visible: rgba(157, 184, 154, 0.4);
+  --color-success-hover: rgba(157, 184, 154, 0.10);
+  --color-success-light: #b6cbb3;
+  --color-success-main: #9db89a; /* sage */
+  --color-success-outlined-border: rgba(46, 125, 50, 0.5);
+  --color-success-selected: rgba(46, 125, 50, 0.08);
+  --color-text-disabled: rgba(3, 13, 10, 0.38);
+  --color-text-focus: rgba(3, 13, 10, 0.12);
+  --color-text-focus-visible: rgba(3, 13, 10, 0.3);
+  --color-text-hover: rgba(3, 13, 10, 0.04);
+  --color-text-primary: #030d0a;              /* ink */
+  --color-text-secondary: rgba(3, 13, 10, 0.62); /* stone */
+  --color-text-selected: rgba(0, 0, 0, 0.08);
+  --color-warning-contrast-text: #ffffff;
+  --color-warning-dark: #e65100;
+  --color-warning-focus-visible: rgba(239, 108, 0, 0.3);
+  --color-warning-hover: rgba(239, 108, 0, 0.04);
+  --color-warning-light: #ff9800;
+  --color-warning-main: #ef6c00;
+  --color-warning-outlined-border: rgba(239, 108, 0, 0.5);
+  --color-warning-selected: rgba(239, 108, 0, 0.08);
+  --component-components-alert-error-background: #fdeded;
+  --component-components-alert-error-color: #5f2120;
+  --component-components-alert-info-background: #e5f6fd;
+  --component-components-alert-info-color: #014361;
+  --component-components-alert-success-background: #edf7ed;
+  --component-components-alert-success-color: #1e4620;
+  --component-components-alert-warning-background: #fff4e5;
+  --component-components-alert-warning-color: #663c00;
+  --component-components-app-bar-default-fill: #f5f5f5;
+  --component-components-avatar-fill: #bdbdbd;
+  --component-components-backdrop-fill: rgba(0, 0, 0, 0.5);
+  --component-components-breadcrumbs-collapse-fill: #f5f5f5;
+  --component-components-chip-default-close-fill: #000000;
+  --component-components-chip-default-enabled-border: #bdbdbd;
+  --component-components-chip-default-focus-fill: rgba(0, 0, 0, 0.2);
+  --component-components-chip-default-hover-fill: rgba(0, 0, 0, 0.12);
+  --component-components-input-filled-enabled-fill: rgba(0, 0, 0, 0.06);
+  --component-components-input-filled-hover-fill: rgba(0, 0, 0, 0.09);
+  --component-components-input-outlined-enabled-border: rgba(0, 0, 0, 0.23);
+  --component-components-input-outlined-hover-border: #000000;
+  --component-components-input-standard-enabled-border: rgba(0, 0, 0, 0.42);
+  --component-components-input-standard-hover-border: #000000;
+  --component-components-paper-elevation-0: #ffffff;
+  --component-components-paper-elevation-1: #ffffff;
+  --component-components-paper-elevation-10: #ffffff;
+  --component-components-paper-elevation-11: #ffffff;
+  --component-components-paper-elevation-12: #ffffff;
+  --component-components-paper-elevation-13: #ffffff;
+  --component-components-paper-elevation-14: #ffffff;
+  --component-components-paper-elevation-15: #ffffff;
+  --component-components-paper-elevation-16: #ffffff;
+  --component-components-paper-elevation-17: #ffffff;
+  --component-components-paper-elevation-18: #ffffff;
+  --component-components-paper-elevation-19: #ffffff;
+  --component-components-paper-elevation-2: #ffffff;
+  --component-components-paper-elevation-20: #ffffff;
+  --component-components-paper-elevation-21: #ffffff;
+  --component-components-paper-elevation-22: #ffffff;
+  --component-components-paper-elevation-23: #ffffff;
+  --component-components-paper-elevation-24: #ffffff;
+  --component-components-paper-elevation-3: #ffffff;
+  --component-components-paper-elevation-4: #ffffff;
+  --component-components-paper-elevation-5: #ffffff;
+  --component-components-paper-elevation-6: #ffffff;
+  --component-components-paper-elevation-7: #ffffff;
+  --component-components-paper-elevation-8: #ffffff;
+  --component-components-paper-elevation-9: #ffffff;
+  --component-components-paper-outline-border: rgba(0, 0, 0, 0.12);
+  --component-components-rating-active-fill: #ffb400;
+  --component-components-rating-enabled-border: rgba(0, 0, 0, 0.23);
+  --component-components-snackbar-fill: #323232;
+  --component-components-stepper-connector: #bdbdbd;
+  --component-components-switch-knob-fill-enabled: #fafafa;
+  --component-components-switch-know-fill-disabled: #f5f5f5;
+  --component-components-switch-slide-fill: #000000;
+  --component-components-table-border: #e0e0e0;
+  --component-components-tooltip-fill: rgba(97, 97, 97, 0.9);
+  --native-scrollbar-bg: #efe7d8;
+
+  /* ── Sunlight semantic additions ───────────────────────────────────────── */
+  /* Surface tones */
+  --color-surface-sunken: #f6f0e6;        /* recessed areas inside paper */
+  --color-surface-muted: #efe7d8;         /* linen fill */
+  --color-surface-inverse: #030d0a;       /* the one dark elevated surface */
+  --color-surface-inverse-2: #0a1714;     /* dark panel, slightly lifted */
+  --color-on-inverse: #e9dfd0;            /* cream text on dark */
+  --color-on-inverse-secondary: rgba(233, 223, 208, 0.62);
+  --color-hairline: rgba(3, 13, 10, 0.12);
+  --color-hairline-strong: rgba(3, 13, 10, 0.22);
+  --color-hairline-inverse: rgba(233, 223, 208, 0.14);
+
+  /* Exposure / heat scale (cool → hot), used by range bars & the universe */
+  --viz-track: rgba(3, 13, 10, 0.08);
+  --viz-grid: rgba(3, 13, 10, 0.10);
+  --viz-1: color-mix(in srgb, #e3bb67 64%, #e9dfd0); /* faint */
+  --viz-2: #e3bb67;                                   /* gold */
+  --viz-3: color-mix(in srgb, #e3bb67 88%, #030d0a);  /* amber */
+  --viz-4: color-mix(in srgb, #e3bb67 74%, #030d0a);  /* ember (hottest) */
+  --viz-marker: #030d0a;
+
+  /* Confidence / finding-strength semantic */
+  --strength-strong: #e3bb67;
+  --strength-moderate: color-mix(in srgb, #e3bb67 60%, #e9dfd0);
+  --strength-weak: rgba(3, 13, 10, 0.22);
+
+  /* ── Terminal foundation (dark charcoal-green chrome that frames ivory) ── */
+  --canvas:          #0b1310;  /* deepest — the desk/terminal */
+  --canvas-raise:    #101a16;  /* lifted panels on dark */
+  --canvas-raise-2:  #162420;  /* hover / nested */
+  --on-canvas:       #ece4d6;  /* warm ivory text on dark */
+  --on-canvas-dim:   rgba(236, 228, 214, 0.60);
+  --on-canvas-faint: rgba(236, 228, 214, 0.34);
+  --canvas-hair:        rgba(236, 228, 214, 0.10);
+  --canvas-hair-strong: rgba(236, 228, 214, 0.18);
+  --gold-on-dark:    #e6c074;  /* a touch brighter so gold sings on charcoal */
+
+  /* The research "sheet" — warm ivory document floating on the canvas */
+  --sheet:        #f7f1e5;
+  --sheet-edge:   rgba(3, 13, 10, 0.08);
+  --sheet-ink:    #0d1714;
+  --sheet-dim:    rgba(13, 23, 20, 0.62);
+  --sheet-faint:  rgba(13, 23, 20, 0.40);
+  --sheet-hair:   rgba(13, 23, 20, 0.12);
+
+  --shadow-sheet: 0 40px 120px -40px rgba(0, 0, 0, 0.72), 0 2px 0 rgba(255,255,255,0.4) inset;
+}

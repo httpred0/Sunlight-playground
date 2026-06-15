@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "sunlight-ads": {
+      "command": "node",
+      "args": ["agent/mcp-server.cjs"]
+    }
+  }
+}

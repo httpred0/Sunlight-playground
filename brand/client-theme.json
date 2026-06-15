@@ -1,0 +1,32 @@
+{
+  "client": "Sunlight",
+  "palette": {
+    "primary":    "#E3BB67",
+    "secondary":  "#030D0A",
+    "error":      "#B0413A",
+    "warning":    "#C58A3C",
+    "info":       "#5B7C86",
+    "success":    "#9DB89A",
+    "background": "#FCF8F2",
+    "paper":      "#FFFFFF"
+  },
+  "typography": {
+    "fontFamily":        "\"Sora\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+    "fontUrl":           "",
+    "buttonTransform":   "none",
+    "headingWeight":     300
+  },
+  "shape": {
+    "borderRadius": 0
+  },
+  "overrides": {
+    "buttonElevation": false,
+    "cardVariant":     "outlined",
+    "inputVariant":    "outlined"
+  },
+  "brand": {
+    "ctaLabels":     ["Open full dossier", "Request a dossier", "Add to compare"],
+    "avoidPatterns": ["bright startup colors", "excessive borders", "AI-glow gradients", "rounded corners"],
+    "notes": "Premium institutional intelligence. Warm ivory paper (#FCF8F2) + ink (#030D0A) + gold signal (#E3BB67). Geist for structure/UI, Sora for display/editorial accents, Geist Mono for all data/numerals (tabular). NO serif. Gold is reserved for exposure/heat and the single primary action. Hairline ink/12% dividers, not boxes. Exactly one elevated surface per view."
+  }
+}

@@ -1,0 +1,309 @@
+/* Generated from typography.json and reconciled with MUI for Figma typography styles. */
+:root {
+  /* Sunlight brand type system: Geist (structure/UI), Sora (editorial / display accents),
+     Geist Mono (all data & numerals, tabular). No serif. */
+  --font-family-base: "Geist", "Sora", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-family-serif: "Sora", "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-family-monospace: "Geist Mono", ui-monospace, "SF Mono", Consolas, Monaco, "Courier New", monospace;
+  --font-size-0-625rem: 10px;
+  --font-size-0-75rem: 12px;
+  --font-size-0-8125rem: 13px;
+  --font-size-0-875rem: 14px;
+  --font-size-0-9375rem: 15px;
+  --font-size-1-125rem: 18px;
+  --font-size-1-25rem: 20px;
+  --font-size-1-5625rem: 25px;
+  --font-size-1-5rem: 24px;
+  --font-size-1rem: 16px;
+  --font-size-2-125rem: 34px;
+  --font-size-2-375rem: 38px;
+  --font-size-2rem: 32px;
+  --font-size-3-5rem: 56px;
+  --font-size-3-75rem: 60px;
+  --font-size-3rem: 48px;
+  --font-size-6rem: 96px;
+  --font-weight-bold: 700;
+  --font-weight-light: 300;
+  --font-weight-medium: 500;
+  --font-weight-regular: 400;
+  --font-weight-semi-bold: 600;
+  --font-size-h1: 96px;
+  --font-size-h2: 60px;
+  --font-size-h3: 48px;
+  --font-size-h4: 32px;
+  --font-size-h5: 24px;
+  --font-size-h6: 20px;
+  --font-size-body1: 16px;
+  --font-size-body2: 14px;
+  --font-size-button-large: 15px;
+  --font-size-button-medium: 14px;
+  --font-size-button-small: 13px;
+  --font-size-subtitle1: 16px;
+  --font-size-subtitle2: 14px;
+  --font-size-overline: 12px;
+  --font-size-caption: 12px;
+  --font-size-table-header: 14px;
+  --letter-spacing-normal: 0;
+  --letter-spacing-h1: -1.5px;
+  --letter-spacing-h2: -0.5px;
+  --letter-spacing-h3: 0;
+  --letter-spacing-h4: 0.25px;
+  --letter-spacing-h5: 0;
+  --letter-spacing-h6: 0.15px;
+  --letter-spacing-subtitle1: 0.15px;
+  --letter-spacing-subtitle2: 0.1px;
+  --letter-spacing-body1: 0.15px;
+  --letter-spacing-body2: 0.17px;
+  --letter-spacing-caption: 0.4px;
+  --letter-spacing-overline: 1px;
+  --letter-spacing-button-large: 0.46px;
+  --letter-spacing-button-medium: 0.4px;
+  --letter-spacing-button-small: 0.46px;
+  --letter-spacing-table-header: 0.17px;
+  --line-height-h1: 1.167;
+  --line-height-h2: 1.2;
+  --line-height-h3: 1.167;
+  --line-height-h4: 1.235;
+  --line-height-h5: 1.334;
+  --line-height-h6: 1.6;
+  --line-height-subtitle1: 1.75;
+  --line-height-subtitle2: 1.57;
+  --line-height-body1: 1.5;
+  --line-height-body2: 1.43;
+  --line-height-caption: 1.66;
+  --line-height-overline: 2.66;
+  --line-height-button-large: var(--font-size-button-large);
+  --line-height-button-medium: var(--font-size-button-medium);
+  --line-height-button-small: var(--font-size-button-small);
+  --line-height-table-header: 24px;
+  --line-height-heading: var(--line-height-h1);
+  --line-height-body: var(--line-height-body1);
+
+  --typography-h1-font-family: var(--font-family-base);
+  --typography-h1-font-size: var(--font-size-h1);
+  --typography-h1-font-weight: var(--font-weight-light);
+  --typography-h1-line-height: var(--line-height-h1);
+  --typography-h1-letter-spacing: var(--letter-spacing-h1);
+
+  --typography-h2-font-family: var(--font-family-base);
+  --typography-h2-font-size: var(--font-size-h2);
+  --typography-h2-font-weight: var(--font-weight-light);
+  --typography-h2-line-height: var(--line-height-h2);
+  --typography-h2-letter-spacing: var(--letter-spacing-h2);
+
+  --typography-h3-font-family: var(--font-family-base);
+  --typography-h3-font-size: var(--font-size-h3);
+  --typography-h3-font-weight: var(--font-weight-regular);
+  --typography-h3-line-height: var(--line-height-h3);
+  --typography-h3-letter-spacing: var(--letter-spacing-h3);
+
+  --typography-h4-font-family: var(--font-family-base);
+  --typography-h4-font-size: var(--font-size-h4);
+  --typography-h4-font-weight: var(--font-weight-regular);
+  --typography-h4-line-height: var(--line-height-h4);
+  --typography-h4-letter-spacing: var(--letter-spacing-h4);
+
+  --typography-h5-font-family: var(--font-family-base);
+  --typography-h5-font-size: var(--font-size-h5);
+  --typography-h5-font-weight: var(--font-weight-regular);
+  --typography-h5-line-height: var(--line-height-h5);
+  --typography-h5-letter-spacing: var(--letter-spacing-h5);
+
+  --typography-h6-font-family: var(--font-family-base);
+  --typography-h6-font-size: var(--font-size-h6);
+  --typography-h6-font-weight: var(--font-weight-medium);
+  --typography-h6-line-height: var(--line-height-h6);
+  --typography-h6-letter-spacing: var(--letter-spacing-h6);
+
+  --typography-subtitle1-font-family: var(--font-family-base);
+  --typography-subtitle1-font-size: var(--font-size-subtitle1);
+  --typography-subtitle1-font-weight: var(--font-weight-regular);
+  --typography-subtitle1-line-height: var(--line-height-subtitle1);
+  --typography-subtitle1-letter-spacing: var(--letter-spacing-subtitle1);
+
+  --typography-subtitle2-font-family: var(--font-family-base);
+  --typography-subtitle2-font-size: var(--font-size-subtitle2);
+  --typography-subtitle2-font-weight: var(--font-weight-medium);
+  --typography-subtitle2-line-height: var(--line-height-subtitle2);
+  --typography-subtitle2-letter-spacing: var(--letter-spacing-subtitle2);
+
+  --typography-body1-font-family: var(--font-family-base);
+  --typography-body1-font-size: var(--font-size-body1);
+  --typography-body1-font-weight: var(--font-weight-regular);
+  --typography-body1-line-height: var(--line-height-body1);
+  --typography-body1-letter-spacing: var(--letter-spacing-body1);
+  --typography-body1: var(--typography-body1-font-weight) var(--typography-body1-font-size) / var(--typography-body1-line-height) var(--typography-body1-font-family);
+
+  --typography-body2-font-family: var(--font-family-base);
+  --typography-body2-font-size: var(--font-size-body2);
+  --typography-body2-font-weight: var(--font-weight-regular);
+  --typography-body2-line-height: var(--line-height-body2);
+  --typography-body2-letter-spacing: var(--letter-spacing-body2);
+
+  --typography-caption-font-family: var(--font-family-base);
+  --typography-caption-font-size: var(--font-size-caption);
+  --typography-caption-font-weight: var(--font-weight-regular);
+  --typography-caption-line-height: var(--line-height-caption);
+  --typography-caption-letter-spacing: var(--letter-spacing-caption);
+  --typography-caption: var(--typography-caption-font-weight) var(--typography-caption-font-size) / var(--typography-caption-line-height) var(--typography-caption-font-family);
+
+  --typography-overline-font-family: var(--font-family-base);
+  --typography-overline-font-size: var(--font-size-overline);
+  --typography-overline-font-weight: var(--font-weight-regular);
+  --typography-overline-line-height: var(--line-height-overline);
+  --typography-overline-letter-spacing: var(--letter-spacing-overline);
+  --typography-overline-text-transform: uppercase;
+
+  --typography-button-large-font-family: var(--font-family-base);
+  --typography-button-large-font-size: var(--font-size-button-large);
+  --typography-button-large-font-weight: var(--font-weight-medium);
+  --typography-button-large-line-height: var(--line-height-button-large);
+  --typography-button-large-letter-spacing: var(--letter-spacing-button-large);
+  --typography-button-large-text-transform: none;
+
+  --typography-button-medium-font-family: var(--font-family-base);
+  --typography-button-medium-font-size: var(--font-size-button-medium);
+  --typography-button-medium-font-weight: var(--font-weight-medium);
+  --typography-button-medium-line-height: var(--line-height-button-medium);
+  --typography-button-medium-letter-spacing: var(--letter-spacing-button-medium);
+  --typography-button-medium-text-transform: none;
+
+  --typography-button-small-font-family: var(--font-family-base);
+  --typography-button-small-font-size: var(--font-size-button-small);
+  --typography-button-small-font-weight: var(--font-weight-medium);
+  --typography-button-small-line-height: var(--line-height-button-small);
+  --typography-button-small-letter-spacing: var(--letter-spacing-button-small);
+  --typography-button-small-text-transform: none;
+
+  --typography-table-header-font-family: var(--font-family-base);
+  --typography-table-header-font-size: var(--font-size-table-header);
+  --typography-table-header-font-weight: var(--font-weight-medium);
+  --typography-table-header-line-height: var(--line-height-table-header);
+  --typography-table-header-letter-spacing: var(--letter-spacing-table-header);
+}
+
+@media (max-width: 599px) {
+  :root {
+    --font-size-h1: 56px;
+    --font-size-h2: 38px;
+    --font-size-h3: 32px;
+    --font-size-h4: 25px;
+    --font-size-h5: 20px;
+    --font-size-h6: 18px;
+    --font-size-body1: 16px;
+    --font-size-body2: 14px;
+    --font-size-subtitle1: 16px;
+    --font-size-subtitle2: 14px;
+    --font-size-overline: 12px;
+    --font-size-caption: 12px;
+  }
+}
+
+.type-h1,
+.type-h2,
+.type-h3,
+.type-h4,
+.type-h5,
+.type-h6,
+.type-subtitle1,
+.type-subtitle2,
+.type-body1,
+.type-body2,
+.type-caption,
+.type-overline,
+.type-table-header {
+  font-family: var(--font-family-base), Arial, sans-serif;
+  margin: 0;
+}
+
+.type-h1 {
+  font-size: var(--typography-h1-font-size);
+  font-weight: var(--typography-h1-font-weight);
+  letter-spacing: var(--typography-h1-letter-spacing);
+  line-height: var(--typography-h1-line-height);
+}
+
+.type-h2 {
+  font-size: var(--typography-h2-font-size);
+  font-weight: var(--typography-h2-font-weight);
+  letter-spacing: var(--typography-h2-letter-spacing);
+  line-height: var(--typography-h2-line-height);
+}
+
+.type-h3 {
+  font-size: var(--typography-h3-font-size);
+  font-weight: var(--typography-h3-font-weight);
+  letter-spacing: var(--typography-h3-letter-spacing);
+  line-height: var(--typography-h3-line-height);
+}
+
+.type-h4 {
+  font-size: var(--typography-h4-font-size);
+  font-weight: var(--typography-h4-font-weight);
+  letter-spacing: var(--typography-h4-letter-spacing);
+  line-height: var(--typography-h4-line-height);
+}
+
+.type-h5 {
+  font-size: var(--typography-h5-font-size);
+  font-weight: var(--typography-h5-font-weight);
+  letter-spacing: var(--typography-h5-letter-spacing);
+  line-height: var(--typography-h5-line-height);
+}
+
+.type-h6 {
+  font-size: var(--typography-h6-font-size);
+  font-weight: var(--typography-h6-font-weight);
+  letter-spacing: var(--typography-h6-letter-spacing);
+  line-height: var(--typography-h6-line-height);
+}
+
+.type-subtitle1 {
+  font-size: var(--typography-subtitle1-font-size);
+  font-weight: var(--typography-subtitle1-font-weight);
+  letter-spacing: var(--typography-subtitle1-letter-spacing);
+  line-height: var(--typography-subtitle1-line-height);
+}
+
+.type-subtitle2 {
+  font-size: var(--typography-subtitle2-font-size);
+  font-weight: var(--typography-subtitle2-font-weight);
+  letter-spacing: var(--typography-subtitle2-letter-spacing);
+  line-height: var(--typography-subtitle2-line-height);
+}
+
+.type-body1 {
+  font-size: var(--typography-body1-font-size);
+  font-weight: var(--typography-body1-font-weight);
+  letter-spacing: var(--typography-body1-letter-spacing);
+  line-height: var(--typography-body1-line-height);
+}
+
+.type-body2 {
+  font-size: var(--typography-body2-font-size);
+  font-weight: var(--typography-body2-font-weight);
+  letter-spacing: var(--typography-body2-letter-spacing);
+  line-height: var(--typography-body2-line-height);
+}
+
+.type-caption {
+  font-size: var(--typography-caption-font-size);
+  font-weight: var(--typography-caption-font-weight);
+  letter-spacing: var(--typography-caption-letter-spacing);
+  line-height: var(--typography-caption-line-height);
+}
+
+.type-overline {
+  font-size: var(--typography-overline-font-size);
+  font-weight: var(--typography-overline-font-weight);
+  letter-spacing: var(--typography-overline-letter-spacing);
+  line-height: var(--typography-overline-line-height);
+  text-transform: var(--typography-overline-text-transform);
+}
+
+.type-table-header {
+  font-size: var(--typography-table-header-font-size);
+  font-weight: var(--typography-table-header-font-weight);
+  letter-spacing: var(--typography-table-header-letter-spacing);
+  line-height: var(--typography-table-header-line-height);
+}

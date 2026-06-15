@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sign in · Sunlight</title>
+  <link rel="stylesheet" href="./tokens.css" />
+  <link rel="stylesheet" href="./elite.css" />
+  <link rel="stylesheet" href="./console.css" />
+</head>
+<body class="con">
+  <div class="login">
+    <!-- Brand side -->
+    <div class="brandside">
+      <div class="bg" style="background-image:url('./assets/brand/img-clouds-sunset.png')"></div>
+      <div class="veil"></div>
+      <img class="wm" src="./assets/brand/logo-white.svg" alt="Sunlight" />
+      <div class="tag">Sunlight is the best disinfectant.</div>
+      <div class="ft">Institutional fiduciary-exposure intelligence · © Sunlight</div>
+    </div>
+
+    <!-- Form side -->
+    <div class="formside">
+      <div class="fcard">
+        <div class="eyebrow" style="margin-bottom:18px">Sunlight Intelligence</div>
+        <h2>Welcome back</h2>
+        <div class="hint">Enter the shared access password to continue.</div>
+
+        <form onsubmit="location.href='./discover.html';return false">
+          <div class="frow"><label class="flabel">Username</label><input class="finput" placeholder="Your name" autocomplete="username" /></div>
+          <div class="frow"><label class="flabel">Password</label><input class="finput" type="password" placeholder="••••••••••••" autocomplete="current-password" /></div>
+          <button class="btn btn--primary btn--block" type="submit" style="margin-top:6px">Sign in</button>
+        </form>
+
+        <div class="faint" style="font-size:11.5px;margin-top:22px;line-height:1.6">Access is shared and audited. By continuing you agree to Sunlight’s confidentiality terms.</div>
+      </div>
+    </div>
+  </div>
+  <script src="./nav.js"></script>
+</body>
+</html>

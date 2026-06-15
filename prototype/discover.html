@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dashboard · Sunlight</title>
+  <link rel="stylesheet" href="./tokens.css" />
+  <link rel="stylesheet" href="./elite.css" />
+  <link rel="stylesheet" href="./console.css" />
+</head>
+<body class="con">
+  <div class="shell">
+  <aside class="rail">
+    <div class="railtop">
+      <a class="mark" href="./discover.html" title="Sunlight"><img class="mk-icon" src="./assets/brand/app-icon.png" alt="Sunlight" /><img class="mk-word" src="./assets/brand/logo-white.svg" alt="Sunlight" /></a>
+    </div>
+    <nav class="rnav">
+      <a href="./discover.html" aria-current="true" title="The Universe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 2.5 15.3 0 18M12 3c-2.5 2.7-2.5 15.3 0 18"/></svg><span class="rl-label">The Universe</span></a>
+      <a href="./portfolio.html" title="The Book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg><span class="rl-label">The Book</span></a>
+      <a href="./research.html" title="Research"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3l1.7 4.8L18.5 9.5l-4.8 1.7L12 16l-1.7-4.8L5.5 9.5l4.8-1.7z"/></svg><span class="rl-label">Research</span></a>
+      <a href="./theories.html" title="Legal theories"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3v18M5 7h14M8 21h8M12 4 5 7l3 6a3 3 0 0 1-6 0M12 4l7 3-3 6a3 3 0 0 0 6 0"/></svg><span class="rl-label">Legal theories</span></a>
+      <a href="./compare.html" title="Compare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 5h6v14H4zM14 5h6v14h-6z"/></svg><span class="rl-label">Compare</span></a>
+      <a href="./evidence.html" title="Evidence"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/></svg><span class="rl-label">Evidence</span></a>
+    </nav>
+    <div class="rspace"></div>
+    <div class="profile">
+      <div class="ravatar" title="Profile"><span class="rav-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="3.3"/><path d="M5 20c1.2-3.3 4-4.8 7-4.8s5.8 1.5 7 4.8"/></svg></span><span class="rl-label">Profile</span></div>
+      <div class="profile-menu">
+        <button class="pm-item pm-theme" type="button"><span>Dark mode</span><span class="pm-switch"></span></button>
+        <div class="pm-sep"></div>
+        <button class="pm-item" type="button"><span>Log out</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l5-5-5-5M15 12H3"/></svg></button>
+      </div>
+    </div>
+  </aside>
+  <div class="shell-main">
+    <header class="masthead">
+      <div class="mast-row">
+        <button class="mast-toggle" aria-label="Toggle menu" onclick="this.closest('.shell').classList.toggle('nav-open')"><svg class="ic-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/><path d="M13.5 9.5 16 12l-2.5 2.5"/></svg><svg class="ic-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/><path d="M15.5 9.5 13 12l2.5 2.5"/></svg></button>
+        <div class="search">Ask Sunlight, or check a company…</div>
+        <div class="ticker">
+          <div class="track">
+            <span class="it"><b>Salesforce</b> <span class="th">Financial Domination</span> <span class="amt">$350M</span></span>
+            <span class="it"><b>US Bancorp</b> <span class="th">Financial Domination</span> <span class="amt">$269M</span></span>
+            <span class="it"><b>Visa</b> <span class="th">Financial Domination</span> <span class="amt">$168M</span></span>
+            <span class="it"><b>Abbott Laboratories</b> <span class="th">Financial Domination</span> <span class="amt">$253M</span></span>
+            <span class="it"><b>University of Chicago</b> <span class="th">Financial Domination</span> <span class="amt">$190M</span></span>
+            <span class="it"><b>Sony Pictures Entertainment</b> <span class="th">Financial Domination</span> <span class="amt">$77.0M</span></span>
+            <span class="it"><b>NVIDIA</b> <span class="th">Financial Domination</span> <span class="amt">$62.6M</span></span>
+            <span class="it"><b>Chapman University</b> <span class="th">Financial Domination</span> <span class="amt">$47.3M</span></span>
+            <span class="it"><b>Boeing</b> <span class="th">Financial Domination</span> <span class="amt">$36.0M</span></span>
+            <span class="it"><b>Stagwell</b> <span class="th">Financial Domination</span> <span class="amt">$31.9M</span></span>
+            <span class="it"><b>Smith College</b> <span class="th">Financial Domination</span> <span class="amt">$14.7M</span></span>
+            <span class="it"><b>Salesforce</b> <span class="th">Financial Domination</span> <span class="amt">$350M</span></span>
+            <span class="it"><b>US Bancorp</b> <span class="th">Financial Domination</span> <span class="amt">$269M</span></span>
+            <span class="it"><b>Visa</b> <span class="th">Financial Domination</span> <span class="amt">$168M</span></span>
+            <span class="it"><b>Abbott Laboratories</b> <span class="th">Financial Domination</span> <span class="amt">$253M</span></span>
+            <span class="it"><b>University of Chicago</b> <span class="th">Financial Domination</span> <span class="amt">$190M</span></span>
+            <span class="it"><b>Sony Pictures Entertainment</b> <span class="th">Financial Domination</span> <span class="amt">$77.0M</span></span>
+            <span class="it"><b>NVIDIA</b> <span class="th">Financial Domination</span> <span class="amt">$62.6M</span></span>
+            <span class="it"><b>Chapman University</b> <span class="th">Financial Domination</span> <span class="amt">$47.3M</span></span>
+            <span class="it"><b>Boeing</b> <span class="th">Financial Domination</span> <span class="amt">$36.0M</span></span>
+            <span class="it"><b>Stagwell</b> <span class="th">Financial Domination</span> <span class="amt">$31.9M</span></span>
+            <span class="it"><b>Smith College</b> <span class="th">Financial Domination</span> <span class="amt">$14.7M</span></span>
+          </div>
+        </div>
+        <button class="btn btn--primary btn--sm" data-href="./insert.html" style="flex:0 0 auto">Request a dossier</button>
+      </div>
+    </header>
+
+    <div class="wrap wrap-wide">
+      <!-- Title -->
+      <div class="con-head" style="padding-top:26px">
+        <div>
+          <h1>Intelligence Dashboard</h1>
+          <div class="date">Monday, 8 June 2026 · <span>Financial Domination · real-time universe</span></div>
+        </div>
+        <button class="btn btn--outline btn--sm period-btn"><svg class="cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg><span class="pv">Last 7 days</span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+      </div>
+
+      <!-- Headline instruments -->
+      <div class="kpi-cards">
+        <div class="kpi-card">
+          <div class="kc-top">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
+            <span class="delta up"><span class="dv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16.5l6-6 4 4 7.5-7.5"/><path d="M16 6.5h5v5"/></svg>+2</span><span class="wk">vs last wk</span></span>
+          </div>
+          <div class="val">40</div>
+          <div class="lab">Matters tracked</div>
+          <svg class="spark" viewBox="0 0 120 26" preserveAspectRatio="none"><polyline points="0,21 18,19 36,20 54,13 72,15 90,9 108,6 120,4" fill="none" stroke="#cda255" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kc-top">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3v18M5 7h14M8 21h8M12 4 5 7l3 6a3 3 0 0 1-6 0M12 4l7 3-3 6a3 3 0 0 0 6 0"/></svg></span>
+            <span class="delta flat"><span class="dv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg>0</span><span class="wk">vs last wk</span></span>
+          </div>
+          <div class="val">3</div>
+          <div class="lab">Legal theories</div>
+          <div class="sub">across 3 verticals</div>
+          <div class="dots"><b></b><b></b><b></b><b class="off"></b><b class="off"></b></div>
+        </div>
+
+        <div class="kpi-card hero">
+          <div class="glow"></div>
+          <div class="kc-top">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 17l6-6 4 4 8-8"/><path d="M21 7v5h-5"/></svg></span>
+            <span class="delta up"><span class="dv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16.5l6-6 4 4 7.5-7.5"/><path d="M16 6.5h5v5"/></svg>+$180M</span><span class="wk">vs last wk</span></span>
+          </div>
+          <div class="val"><span class="u">$</span>2.01<span class="u">B</span></div>
+          <div class="lab">Modeled exposure</div>
+          <div class="sub" style="margin-top:11px"><span class="mono" style="color:var(--c-dim)">32/40 sized</span><span class="prog"><i style="width:80%"></i></span></div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kc-top">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h6M9 17h4"/></svg></span>
+            <span class="delta up"><span class="dv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16.5l6-6 4 4 7.5-7.5"/><path d="M16 6.5h5v5"/></svg>+6</span><span class="wk">vs last wk</span></span>
+          </div>
+          <div class="val">54</div>
+          <div class="lab">Evidence artifacts</div>
+          <svg class="spark" viewBox="0 0 120 26" preserveAspectRatio="none"><polyline points="0,20 18,21 36,16 54,17 72,11 90,12 108,7 120,5" fill="none" stroke="#cda255" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+
+      <!-- Filters -->
+      <div class="filterrow">
+        <span class="filt"><span class="l">Vertical</span><span class="v">All verticals</span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></span>
+        <span class="filt"><span class="l">Legal theory</span><span class="v">All theories</span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></span>
+        <span class="filt"><span class="l">Stage</span><span class="v">All stages</span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></span>
+        <span class="filt sortf"><span class="l">Sort</span><span class="v">Exposure</span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></span>
+        <span class="toggle on" style="margin-left:6px"><span class="sw"></span> Show heat</span>
+      </div>
+
+      <!-- Dashboard columns -->
+      <div class="dash-cols" style="margin-bottom:40px">
+        <!-- 4-quadrant scatter -->
+        <div class="stage" style="min-height:0;padding:20px">
+          <div class="sec" style="position:relative;z-index:2;margin-bottom:16px"><h2 style="font-family:var(--font-family-base);font-size:15px;font-weight:600;margin:0">The universe</h2><span class="note">exposure × win-probability · 26 matters sized</span></div>
+          <div style="position:relative;z-index:1;display:flex;gap:20px;align-items:stretch">
+          <div style="flex:1;min-width:0;order:2;display:flex;align-items:stretch">
+          <svg class="scatter-plot" viewBox="0 0 900 840" preserveAspectRatio="xMidYMid meet" style="width:100%;height:100%;min-height:520px;display:block" role="img" aria-label="Matters by exposure and win-probability">
+            <defs>
+              <radialGradient id="gridfade" gradientUnits="userSpaceOnUse" cx="450" cy="420" r="448" gradientTransform="translate(450,420) scale(1.16,1) translate(-450,-420)">
+                <stop offset="0" stop-color="#fff"/>
+                <stop offset="50%" stop-color="#fff" stop-opacity="0.85"/>
+                <stop offset="100%" stop-color="#000"/>
+              </radialGradient>
+              <mask id="gridmask"><rect x="0" y="0" width="900" height="840" fill="url(#gridfade)"/></mask>
+            </defs>
+            <!-- grid:full-bleed lines (center lines coincide with the quadrant cross x=450, y=410); radial mask fades it toward every edge incl. top/bottom -->
+            <g mask="url(#gridmask)" stroke="rgba(236,228,214,0.09)" stroke-width="1">
+              <line x1="18"  y1="0" x2="18"  y2="840"/><line x1="126" y1="0" x2="126" y2="840"/><line x1="234" y1="0" x2="234" y2="840"/><line x1="342" y1="0" x2="342" y2="840"/><line x1="450" y1="0" x2="450" y2="840"/><line x1="558" y1="0" x2="558" y2="840"/><line x1="666" y1="0" x2="666" y2="840"/><line x1="774" y1="0" x2="774" y2="840"/><line x1="882" y1="0" x2="882" y2="840"/>
+              <line x1="0" y1="18"  x2="900" y2="18"/><line x1="0" y1="116" x2="900" y2="116"/><line x1="0" y1="214" x2="900" y2="214"/><line x1="0" y1="312" x2="900" y2="312"/><line x1="0" y1="410" x2="900" y2="410"/><line x1="0" y1="508" x2="900" y2="508"/><line x1="0" y1="606" x2="900" y2="606"/><line x1="0" y1="704" x2="900" y2="704"/><line x1="0" y1="802" x2="900" y2="802"/>
+            </g>
+            <!-- warm highlight on the 'pursue now' quadrant:rounded, inset 8 from the quadrant corners -->
+            <rect class="heat-fill" x="458" y="26" width="416" height="376" rx="14" fill="rgba(230,192,116,0.05)"/>
+            <!-- quadrant midlines (cross):emphasized -->
+            <line x1="450" y1="18" x2="450" y2="802" stroke="rgba(236,228,214,0.30)" stroke-width="1.4" stroke-dasharray="6 7"/>
+            <line x1="18" y1="410" x2="882" y2="410" stroke="rgba(236,228,214,0.30)" stroke-width="1.4" stroke-dasharray="6 7"/>
+            <circle cx="450" cy="410" r="3" fill="rgba(236,228,214,0.45)"/>
+            <!-- quadrant labels (centered watermarks) -->
+            <text x="234" y="202" text-anchor="middle" font-size="22" font-weight="600" letter-spacing="2.5" fill="rgba(236,228,214,0.30)" font-family="Geist, sans-serif">QUICK WINS</text>
+            <text x="234" y="232" text-anchor="middle" font-size="16" letter-spacing="0.5" fill="rgba(236,228,214,0.20)" font-family="Geist, sans-serif">high win · lower exposure</text>
+            <text x="666" y="202" text-anchor="middle" font-size="22" font-weight="600" letter-spacing="2.5" fill="rgba(230,192,116,0.52)" font-family="Geist, sans-serif">PURSUE NOW</text>
+            <text x="666" y="232" text-anchor="middle" font-size="16" letter-spacing="0.5" fill="rgba(230,192,116,0.34)" font-family="Geist, sans-serif">high win · high exposure</text>
+            <text x="234" y="594" text-anchor="middle" font-size="22" font-weight="600" letter-spacing="2.5" fill="rgba(236,228,214,0.26)" font-family="Geist, sans-serif">WATCH</text>
+            <text x="234" y="624" text-anchor="middle" font-size="16" letter-spacing="0.5" fill="rgba(236,228,214,0.18)" font-family="Geist, sans-serif">low win · lower exposure</text>
+            <text x="666" y="594" text-anchor="middle" font-size="22" font-weight="600" letter-spacing="2.5" fill="rgba(236,228,214,0.30)" font-family="Geist, sans-serif">BUILD THE CASE</text>
+            <text x="666" y="624" text-anchor="middle" font-size="16" letter-spacing="0.5" fill="rgba(236,228,214,0.20)" font-family="Geist, sans-serif">low win · high exposure</text>
+            <!-- Win-probability ticks on the vertical divider (top / bottom) -->
+            <text x="450" y="48" text-anchor="middle" font-size="20" fill="#8f897b" font-family="Geist Mono, monospace">50%</text>
+            <text x="450" y="792" text-anchor="middle" font-size="20" fill="#8f897b" font-family="Geist Mono, monospace">32%</text>
+            <!-- Exposure ticks on the horizontal divider (left / right) -->
+            <text x="30" y="410" dominant-baseline="middle" font-size="20" fill="#8f897b" font-family="Geist Mono, monospace">$19.2M</text>
+            <text x="874" y="410" dominant-baseline="middle" text-anchor="end" font-size="20" fill="#8f897b" font-family="Geist Mono, monospace">$558M</text>
+            <!-- Axis titles on the edges -->
+            <text x="13" y="410" text-anchor="middle" font-size="17" letter-spacing="1.5" fill="#a39d8e" font-family="Geist, sans-serif" transform="rotate(-90 13 410)">WIN PROBABILITY →</text>
+            <text x="450" y="828" text-anchor="middle" font-size="17" letter-spacing="1.5" fill="#a39d8e" font-family="Geist, sans-serif">EXPOSURE →</text>
+
+            <!-- nodes (x = exposure, y = win-probability) -->
+            <g class="node hot" data-co="us-bancorp" transform="translate(872,149)"><title>US Bancorp</title><circle class="glow" r="38"/><circle class="ring" r="34" fill="none" stroke="#e6c074" stroke-width="1.5"/><rect class="bg" x="-25" y="-25" width="50" height="50"/><image href="./assets/logos/us-bancorp.ico" x="-14" y="-14" width="28" height="28"/><text class="nlabel" x="-42" y="6" text-anchor="end" font-size="21" fill="#ece4d6" font-family="Geist, sans-serif">US Bancorp</text></g>
+            <g class="node hot sel" data-co="salesforce" transform="translate(701,105)"><title>Salesforce</title><circle class="glow" r="38"/><circle class="ring" r="34" fill="none" stroke="#e6c074" stroke-width="1.5"/><rect class="bg" x="-25" y="-25" width="50" height="50"/><image href="./assets/logos/salesforce.ico" x="-14" y="-14" width="28" height="28"/><text class="nlabel" x="42" y="6" font-size="21" fill="#ece4d6" font-family="Geist, sans-serif">Salesforce</text></g>
+            <g class="node hot" data-co="abbott" transform="translate(516,66)"><title>Abbott Laboratories</title><circle class="glow" r="38"/><circle class="ring" r="34" fill="none" stroke="#e6c074" stroke-width="1.5"/><rect class="bg" x="-25" y="-25" width="50" height="50"/><image href="./assets/logos/abbott.png" x="-14" y="-14" width="28" height="28"/><text class="nlabel" x="42" y="6" font-size="21" fill="#ece4d6" font-family="Geist, sans-serif">Abbott Labs</text></g>
+            <g class="node" data-co="visa" transform="translate(496,454)"><title>Visa</title><circle class="glow" r="34"/><circle class="ring" r="31" fill="none" stroke="#e6c074" stroke-width="1.5"/><rect class="bg" x="-23" y="-23" width="46" height="46"/><image href="./assets/logos/visa.ico" x="-13" y="-13" width="26" height="26"/><text class="nlabel" x="39" y="6" font-size="19" fill="#ece4d6" font-family="Geist, sans-serif">Visa</text></g>
+            <g class="node" data-co="uchicago" transform="translate(420,497)"><title>University of Chicago</title><circle class="glow" r="34"/><circle class="ring" r="31" fill="none" stroke="#e6c074" stroke-width="1.5"/><rect class="bg" x="-23" y="-23" width="46" height="46"/><image href="./assets/logos/uchicago.ico" x="-13" y="-13" width="26" height="26"/><text class="nlabel" x="39" y="6" font-size="19" fill="#ece4d6" font-family="Geist, sans-serif">U. of Chicago</text></g>
+            <g class="node" data-co="nvidia" transform="translate(196,323)"><title>NVIDIA</title><circle class="glow" r="34"/><circle class="ring" r="31" fill="none" stroke="#e6c074" stroke-width="1.5"/><rect class="bg" x="-23" y="-23" width="46" height="46"/><image href="./assets/logos/nvidia.ico" x="-13" y="-13" width="26" height="26"/><text class="nlabel" x="39" y="6" font-size="19" fill="#ece4d6" font-family="Geist, sans-serif">NVIDIA</text></g>
+            <g class="node" data-co="verizon" transform="translate(164,541)"><title>Verizon</title><circle class="glow" r="34"/><circle class="ring" r="31" fill="none" stroke="#e6c074" stroke-width="1.5"/><rect class="bg" x="-23" y="-23" width="46" height="46"/><image href="./assets/logos/verizon.ico" x="-13" y="-13" width="26" height="26"/><text class="nlabel" x="39" y="6" font-size="19" fill="#ece4d6" font-family="Geist, sans-serif">Verizon</text></g>
+            <g class="node" data-co="sony" transform="translate(217,584)"><title>Sony Pictures</title><circle class="glow" r="34"/><circle class="ring" r="31" fill="none" stroke="#e6c074" stroke-width="1.5"/><rect class="bg" x="-23" y="-23" width="46" height="46"/><image href="./assets/logos/sony.ico" x="-13" y="-13" width="26" height="26"/><text class="nlabel" x="39" y="6" font-size="19" fill="#ece4d6" font-family="Geist, sans-serif">Sony Pictures</text></g>
+            <g class="node" data-co="depaul" transform="translate(83,628)"><title>DePaul University</title><circle class="glow" r="33"/><circle class="ring" r="30" fill="none" stroke="#e6c074" stroke-width="1.5"/><rect class="bg" x="-22" y="-22" width="44" height="44"/><image href="./assets/logos/depaul-university.png" x="-12" y="-12" width="24" height="24"/><text class="nlabel" x="38" y="6" font-size="18" fill="#ece4d6" font-family="Geist, sans-serif">DePaul University</text></g>
+            <g class="node" data-co="lehigh" transform="translate(51,671)"><title>Lehigh University</title><circle class="glow" r="33"/><circle class="ring" r="30" fill="none" stroke="#e6c074" stroke-width="1.5"/><rect class="bg" x="-22" y="-22" width="44" height="44"/><image href="./assets/logos/lehigh.png" x="-12" y="-12" width="24" height="24"/><text class="nlabel" x="38" y="6" font-size="18" fill="#ece4d6" font-family="Geist, sans-serif">Lehigh University</text></g>
+            <g class="node" data-co="boeing" transform="translate(132,715)"><title>Boeing</title><circle class="glow" r="33"/><circle class="ring" r="30" fill="none" stroke="#e6c074" stroke-width="1.5"/><rect class="bg" x="-22" y="-22" width="44" height="44"/><image href="./assets/logos/boeing.ico" x="-12" y="-12" width="24" height="24"/><text class="nlabel" x="38" y="6" font-size="18" fill="#ece4d6" font-family="Geist, sans-serif">Boeing</text></g>
+            <g class="node" data-co="stagwell" transform="translate(64,758)"><title>Stagwell</title><circle class="glow" r="33"/><circle class="ring" r="30" fill="none" stroke="#e6c074" stroke-width="1.5"/><rect class="bg" x="-22" y="-22" width="44" height="44"/><image href="./assets/logos/stagwell.png" x="-12" y="-12" width="24" height="24"/><text class="nlabel" x="38" y="6" font-size="18" fill="#ece4d6" font-family="Geist, sans-serif">Stagwell</text></g>
+          </svg>
+          </div>
+          <!-- Selected-matter card column (left, beside the map) -->
+          <div class="floatcard" style="position:static;flex:0 0 312px;width:312px;order:1;top:auto;left:auto;display:flex;flex-direction:column">
+            <div class="fc-top">
+              <div class="lg"><img src="./assets/logos/salesforce.ico" alt=""></div>
+              <div>
+                <div class="nm">Salesforce <span class="tag-s high">Heaviest</span></div>
+                <div class="sub">Financial Domination · Investigation · CA</div>
+              </div>
+            </div>
+            <div class="fc-progress">
+              <div class="pl"><span>Modeled band</span><span class="mono">$350M – $540M</span></div>
+              <div class="bar"><i style="width:46%"></i></div>
+              <div class="fc-meta">
+                <div><span class="k">Midpoint</span><span class="v mono">$430M</span></div>
+                <div><span class="k">Filing window</span><span class="v">~14 months</span></div>
+              </div>
+            </div>
+            <div class="fc-instruments">
+              <div class="inst">
+                <div class="inst-lbl">Win probability</div>
+                <svg class="dial" viewBox="0 0 160 150">
+                  <defs><linearGradient id="gc" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5d6a5c"/><stop offset="1" stop-color="#e6c074"/></linearGradient></defs>
+                  <path d="M20 84 A60 60 0 0 1 140 84" fill="none" stroke="#18221d" stroke-width="9" stroke-linecap="round"/>
+                  <path class="g-prog" d="M20 84 A60 60 0 0 1 76.23 24.12" fill="none" stroke="url(#gc)" stroke-width="9" stroke-linecap="round"/>
+                  <line class="g-needle" x1="80" y1="84" x2="76.23" y2="24.12" stroke="#e6c074" stroke-width="2.5" stroke-linecap="round"/>
+                  <circle cx="80" cy="84" r="4.5" fill="#e6c074"/>
+                  <text class="g-pct" x="80" y="118" text-anchor="middle" font-family="Geist Mono, monospace" font-size="26" fill="#ece4d6">48%</text>
+                </svg>
+                <span class="tag-s high inst-chip">High</span>
+              </div>
+              <div class="inst">
+                <div class="inst-lbl">Evidence</div>
+                <svg class="dial" viewBox="0 0 160 150">
+                  <g transform="translate(80,72)">
+                    <circle r="60" fill="none" stroke="#18221d" stroke-width="9"/>
+                    <circle class="e-ring" r="60" fill="none" stroke="#e6c074" stroke-width="9" stroke-linecap="round" stroke-dasharray="75.4 377" transform="rotate(-90)"/>
+                    <text class="e-txt" x="0" y="9" text-anchor="middle" font-family="Geist Mono, monospace" font-size="26" fill="#ece4d6">1<tspan fill="#8b857a"> / 5</tspan></text>
+                  </g>
+                </svg>
+                <span class="tag-s norm inst-chip">On file</span>
+              </div>
+            </div>
+            <div class="fc-alert">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+              <div><b>Open scoping question</b>: resolve the revenue-sharing carve-out before committing partner time.</div>
+            </div>
+            <div style="margin-top:auto;padding-top:14px"><a class="btn btn--primary btn--block btn--sm" href="./dossier.html">Open full dossier</a></div>
+          </div>
+          </div>
+        </div>
+
+        <!-- Ranked index (right column) -->
+        <div class="side-index">
+            <div class="sh"><h3>Heaviest exposure</h3><span class="note">39 ranked</span></div>
+            <div class="side-rows">
+            <a class="row" href="./dossier.html"><span class="rk">01</span><span class="nm"><img src="./assets/logos/us-bancorp.ico" alt=""><span class="t">US Bancorp<s>Investigation · MN</s></span></span><span class="heatcell"><span class="heat"><i style="width:92%"></i></span></span><span class="bd">$269–900M</span></a>
+            <a class="row" href="./dossier.html"><span class="rk">02</span><span class="nm"><img src="./assets/logos/salesforce.ico" alt=""><span class="t">Salesforce<s>Investigation · CA</s></span></span><span class="heatcell"><span class="heat"><i style="width:80%"></i></span></span><span class="bd">$350–540M</span></a>
+            <a class="row" href="./dossier.html"><span class="rk">03</span><span class="nm"><img src="./assets/logos/abbott.png" alt=""><span class="t">Abbott Labs<s>Investigation · IL</s></span></span><span class="heatcell"><span class="heat"><i style="width:74%"></i></span></span><span class="bd">$253–327M</span></a>
+            <a class="row" href="./dossier.html"><span class="rk">04</span><span class="nm"><img src="./assets/logos/uchicago.ico" alt=""><span class="t">U. of Chicago<s>Investigation · IL</s></span></span><span class="heatcell"><span class="heat"><i style="width:58%"></i></span></span><span class="bd">$190–350M</span></a>
+            <a class="row" href="./dossier.html"><span class="rk">05</span><span class="nm"><img src="./assets/logos/visa.ico" alt=""><span class="t">Visa<s>Investigation · CA</s></span></span><span class="heatcell"><span class="heat"><i style="width:52%"></i></span></span><span class="bd">$168–466M</span></a>
+            <a class="row" href="./dossier.html"><span class="rk">06</span><span class="nm"><img src="./assets/logos/nvidia.ico" alt=""><span class="t">NVIDIA<s>Investigation · CA</s></span></span><span class="heatcell"><span class="heat"><i style="width:49%"></i></span></span><span class="bd">$150–290M</span></a>
+            <a class="row" href="./dossier.html"><span class="rk">07</span><span class="nm"><img src="./assets/logos/boeing.ico" alt=""><span class="t">Boeing<s>Investigation · IL</s></span></span><span class="heatcell"><span class="heat"><i style="width:46%"></i></span></span><span class="bd">$140–260M</span></a>
+            <a class="row" href="./dossier.html"><span class="rk">08</span><span class="nm"><img src="./assets/logos/verizon.ico" alt=""><span class="t">Verizon<s>Investigation · NY</s></span></span><span class="heatcell"><span class="heat"><i style="width:44%"></i></span></span><span class="bd">$132–240M</span></a>
+            <a class="row" href="./dossier.html"><span class="rk">09</span><span class="nm"><img src="./assets/logos/sony.ico" alt=""><span class="t">Sony Pictures<s>Investigation · CA</s></span></span><span class="heatcell"><span class="heat"><i style="width:41%"></i></span></span><span class="bd">$120–225M</span></a>
+            <a class="row" href="./dossier.html"><span class="rk">10</span><span class="nm"><img src="./assets/logos/abbvie.ico" alt=""><span class="t">AbbVie<s>Investigation · IL</s></span></span><span class="heatcell"><span class="heat"><i style="width:39%"></i></span></span><span class="bd">$112–210M</span></a>
+            <a class="row" href="./dossier.html"><span class="rk">11</span><span class="nm"><img src="./assets/logos/stagwell.png" alt=""><span class="t">Stagwell<s>Investigation · NY</s></span></span><span class="heatcell"><span class="heat"><i style="width:36%"></i></span></span><span class="bd">$104–198M</span></a>
+            <a class="row" href="./dossier.html"><span class="rk">12</span><span class="nm"><img src="./assets/logos/depaul-university.png" alt=""><span class="t">DePaul University<s>Investigation · IL</s></span></span><span class="heatcell"><span class="heat"><i style="width:34%"></i></span></span><span class="bd">$96–182M</span></a>
+            </div>
+            <div class="side-pager">
+              <span class="meta">Showing <span class="mono">1–12</span> of <span class="mono">39</span></span>
+              <div class="pages">
+                <button class="pg nav" title="Previous">‹</button>
+                <button class="pg" aria-current="true">1</button>
+                <button class="pg">2</button>
+                <button class="pg">3</button>
+                <button class="pg nav" title="Next">›</button>
+              </div>
+            </div>
+          </div>
+      </div>
+
+      <!-- Hot board — theory × entity connection matrix -->
+      <div class="hotboard" style="margin-bottom:44px">
+        <div class="hb-head">
+          <div class="hb-title">
+            <div class="hb-titlerow"><h2>Hottest legal theories</h2></div>
+            <div class="hb-sub">Connections across top entities, ranked by pleaded matters. <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></div>
+          </div>
+          <div class="hb-legendwrap">
+            <div class="hb-legend">
+              <span class="lg"><span class="dot s2"></span>Strong connection</span>
+              <span class="lg"><span class="dot s1"></span>Moderate connection</span>
+              <span class="lg"><span class="dot s0"></span>Limited or no connection</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hb-matrix">
+          <div class="hm-cell hm-rowlabel"></div>
+          <div class="hm-cell hm-ent" data-c="0"><span class="lg"><img src="./assets/logos/us-bancorp.ico" alt=""></span><div><div class="en">US Bancorp</div><div class="eb">$269M – $900M</div></div></div>
+          <div class="hm-cell hm-ent" data-c="1"><span class="lg"><img src="./assets/logos/boeing.ico" alt=""></span><div><div class="en">Boeing</div><div class="eb">$36.0M – $608M</div></div></div>
+          <div class="hm-cell hm-ent" data-c="2"><span class="lg"><img src="./assets/logos/salesforce.ico" alt=""></span><div><div class="en">Salesforce</div><div class="eb">$350M – $540M</div></div></div>
+          <div class="hm-cell hm-ent" data-c="3"><span class="lg"><img src="./assets/logos/visa.ico" alt=""></span><div><div class="en">Visa</div><div class="eb">$168M – $466M</div></div></div>
+          <div class="hm-cell hm-ent" data-c="4"><span class="lg"><img src="./assets/logos/uchicago.ico" alt=""></span><div><div class="en">University of Chicago</div><div class="eb">$190M – $350M</div></div></div>
+
+          <div class="hm-cell hm-theory" data-r="0"><div class="ti"><div class="th"><span class="tn"><span class="tnum">1.</span> Dominated PPO tier</span><span class="tag-s high">Emerging</span></div><div class="amt">$1.85B – $4.38B</div><div class="meta">20 matters · 18 sized</div></div></div>
+          <div class="hm-cell hm-dot" data-r="0" data-c="0"><span class="dot s2"></span></div>
+          <div class="hm-cell hm-dot" data-r="0" data-c="1"><span class="dot s2"></span></div>
+          <div class="hm-cell hm-dot" data-r="0" data-c="2"><span class="dot s2"></span></div>
+          <div class="hm-cell hm-dot" data-r="0" data-c="3"><span class="dot s2"></span></div>
+          <div class="hm-cell hm-dot" data-r="0" data-c="4"><span class="dot s2"></span></div>
+
+          <div class="hm-cell hm-theory" data-r="1"><div class="ti"><div class="th"><span class="tn"><span class="tnum">2.</span> Excessive voluntary-benefit commissions</span><span class="tag-s high">Surging</span></div><div class="amt">$116M – $145M</div><div class="meta">14 matters · 13 sized</div></div></div>
+          <div class="hm-cell hm-dot" data-r="1" data-c="0"><span class="dot s1"></span></div>
+          <div class="hm-cell hm-dot" data-r="1" data-c="1"><span class="dot s2"></span></div>
+          <div class="hm-cell hm-dot" data-r="1" data-c="2"><span class="dot s1"></span></div>
+          <div class="hm-cell hm-dot" data-r="1" data-c="3"><span class="dot s1"></span></div>
+          <div class="hm-cell hm-dot" data-r="1" data-c="4"><span class="dot s1"></span></div>
+
+          <div class="hm-cell hm-theory hm-lastrow" data-r="2"><div class="ti"><div class="th"><span class="tn"><span class="tnum">3.</span> Negligence (operational / accessory)</span></div><div class="amt unsized">Unsized</div><div class="meta">6 matters · 0 sized</div></div></div>
+          <div class="hm-cell hm-dot hm-lastrow" data-r="2" data-c="0"><span class="dot s2"></span></div>
+          <div class="hm-cell hm-dot hm-lastrow" data-r="2" data-c="1"><span class="dot s1"></span></div>
+          <div class="hm-cell hm-dot hm-lastrow" data-r="2" data-c="2"><span class="dot s0"></span></div>
+          <div class="hm-cell hm-dot hm-lastrow" data-r="2" data-c="3"><span class="dot s2"></span></div>
+          <div class="hm-cell hm-dot hm-lastrow" data-r="2" data-c="4"><span class="dot s0"></span></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+  </div>
+  <script>
+  /* Universe map:click a company marker to select it: swaps the matter card and moves the highlight. */
+  (function () {
+    var DATA = {
+      'us-bancorp': { logo:'us-bancorp.ico', name:'US Bancorp', sub:'Financial Domination · Investigation · MN', band:'$269M – $900M', bar:62, mid:'$585M', filing:'~5 months', win:58, winTag:'High', ev:[1,4], tag:'Heaviest', tagClass:'high', alert:'Widest modeled band in the book:tighten the recovery range before sizing the matter.' },
+      'salesforce': { logo:'salesforce.ico', name:'Salesforce', sub:'Financial Domination · Investigation · CA', band:'$350M – $540M', bar:46, mid:'$430M', filing:'~14 months', win:48, winTag:'Mid', ev:[1,5], tag:'Top 5', tagClass:'norm', alert:'Open scoping question:resolve the revenue-sharing carve-out before committing partner time.' },
+      'abbott': { logo:'abbott.png', name:'Abbott Laboratories', sub:'Financial Domination · Investigation · IL', band:'$253M – $327M', bar:42, mid:'$290M', filing:'~20 months', win:71, winTag:'High', ev:[3,6], tag:'Top 5', tagClass:'norm', alert:'Strongest win-probability in the set:prioritise for an early filing.' },
+      'visa': { logo:'visa.ico', name:'Visa', sub:'Financial Domination · Investigation · CA', band:'$168M – $466M', bar:38, mid:'$317M', filing:'~9 months', win:44, winTag:'Mid', ev:[1,5], tag:'Top 5', tagClass:'norm', alert:'Evidence is thin relative to the band:pull the plan’s fee disclosures next.' },
+      'uchicago': { logo:'uchicago.ico', name:'University of Chicago', sub:'Financial Domination · Investigation · IL', band:'$190M – $350M', bar:40, mid:'$270M', filing:'~11 months', win:41, winTag:'Low', ev:[2,5], tag:'Top 5', tagClass:'norm', alert:'Partial-class exposure: confirm the participant subclass before modelling.' },
+      'nvidia': { logo:'nvidia.ico', name:'NVIDIA', sub:'Financial Domination · Investigation · CA', band:'$150M – $290M', bar:36, mid:'$220M', filing:'~16 months', win:49, winTag:'Mid', ev:[1,5], tag:'', tagClass:'', alert:'Benchmark market rate established:quantify the overcharge spread next.' },
+      'verizon': { logo:'verizon.ico', name:'Verizon', sub:'Financial Domination · Investigation · NY', band:'$132M – $240M', bar:33, mid:'$186M', filing:'~7 months', win:44, winTag:'Mid', ev:[1,4], tag:'', tagClass:'', alert:'Filing window is closing:decide within the quarter.' },
+      'sony': { logo:'sony.ico', name:'Sony Pictures', sub:'Financial Domination · Investigation · CA', band:'$120M – $225M', bar:31, mid:'$172M', filing:'~12 months', win:41, winTag:'Low', ev:[1,5], tag:'', tagClass:'', alert:'Mid-band matter:useful as a comparable for the lead positions.' },
+      'depaul': { logo:'depaul-university.png', name:'DePaul University', sub:'Financial Domination · Investigation · IL', band:'$96M – $182M', bar:26, mid:'$139M', filing:'~18 months', win:34, winTag:'Low', ev:[1,5], tag:'', tagClass:'', alert:'Lower win-probability:hold pending stronger evidence.' },
+      'lehigh': { logo:'lehigh.png', name:'Lehigh University', sub:'Financial Domination · Investigation · PA', band:'$84M – $158M', bar:24, mid:'$121M', filing:'~15 months', win:32, winTag:'Low', ev:[1,5], tag:'', tagClass:'', alert:'Emerging theory:monitor for precedent before committing.' },
+      'boeing': { logo:'boeing.ico', name:'Boeing', sub:'Financial Domination · Investigation · IL', band:'$140M – $260M', bar:28, mid:'$200M', filing:'~10 months', win:30, winTag:'Low', ev:[1,5], tag:'', tagClass:'', alert:'High exposure, low conviction:build the case before filing.' },
+      'stagwell': { logo:'stagwell.png', name:'Stagwell', sub:'Financial Domination · Investigation · NY', band:'$104M – $198M', bar:22, mid:'$151M', filing:'~13 months', win:33, winTag:'Low', ev:[1,5], tag:'', tagClass:'', alert:'Smaller matter:a candidate for the watch list.' }
+    };
+    var $ = function (s) { return document.querySelector(s); };
+
+    function select(key) {
+      var d = DATA[key]; if (!d) return;
+      document.querySelectorAll('.stage .node').forEach(function (n) { n.classList.remove('sel'); });
+      var node = document.querySelector('.stage .node[data-co="' + key + '"]'); if (node) node.classList.add('sel');
+
+      $('.floatcard .fc-top .lg img').setAttribute('src', './assets/logos/' + d.logo);
+      $('.floatcard .fc-top .nm').innerHTML = d.name + (d.tag ? ' <span class="tag-s ' + d.tagClass + '">' + d.tag + '</span>' : '');
+      $('.floatcard .fc-top .sub').textContent = d.sub;
+      $('.fc-progress .pl .mono').textContent = d.band;
+      $('.fc-progress .bar i').style.width = d.bar + '%';
+      $('.fc-meta > div:nth-child(1) .v').textContent = d.mid;
+      $('.fc-meta > div:nth-child(2) .v').textContent = d.filing;
+
+      // win-probability gauge
+      var f = d.win / 100, ang = (180 - f * 180) * Math.PI / 180;
+      var x = 80 + 60 * Math.cos(ang), y = 84 - 60 * Math.sin(ang);
+      $('.g-prog').setAttribute('d', 'M20 84 A60 60 0 0 1 ' + x.toFixed(2) + ' ' + y.toFixed(2));
+      $('.g-needle').setAttribute('x2', x.toFixed(2)); $('.g-needle').setAttribute('y2', y.toFixed(2));
+      $('.g-pct').textContent = d.win + '%';
+      var wc = $('.fc-instruments .inst:nth-child(1) .inst-chip');
+      wc.textContent = d.winTag; wc.className = 'tag-s inst-chip ' + (d.winTag === 'High' ? 'high' : d.winTag === 'Mid' ? 'norm' : 'low');
+
+      // evidence ring
+      var dash = (d.ev[0] / d.ev[1]) * 377;
+      $('.e-ring').setAttribute('stroke-dasharray', dash.toFixed(1) + ' 377');
+      $('.e-txt').innerHTML = d.ev[0] + '<tspan fill="#8b857a"> / ' + d.ev[1] + '</tspan>';
+
+      // alert — bold the lead before the first ":" separator, normalising to "<b>lead</b>: body"
+      var ci = d.alert.indexOf(':');
+      if (ci >= 0) { $('.fc-alert div').innerHTML = '<b>' + d.alert.slice(0, ci).trim() + '</b>: ' + d.alert.slice(ci + 1).trim(); }
+      else { $('.fc-alert div').textContent = d.alert; }
+    }
+
+    document.addEventListener('click', function (e) {
+      var node = e.target.closest('.stage .node');
+      if (node && node.getAttribute('data-co')) { e.stopImmediatePropagation(); e.preventDefault(); select(node.getAttribute('data-co')); }
+    }, false);
+  })();
+
+  /* Filter dropdowns + "Show heat" toggle */
+  (function () {
+    var OPTS = {
+      'Vertical': ['All verticals', 'Financial services', 'Healthcare', 'Higher education', 'Technology', 'Media'],
+      'Legal theory': ['All theories', 'Financial Domination', 'Dominated PPO tier', 'Recordkeeping & admin fees', 'Share-class imprudence'],
+      'Stage': ['All stages', 'Investigation', 'Filed', 'In discovery', 'Settled', 'Watchlist'],
+      'Sort': ['Exposure', 'Win probability', 'Evidence on file', 'Recently added']
+    };
+    function closeAll() { document.querySelectorAll('.filt.open, .period-btn.open, .profile.open').forEach(function (f) { f.classList.remove('open'); }); }
+
+    document.querySelectorAll('.filterrow .filt').forEach(function (filt) {
+      var lEl = filt.querySelector('.l'); if (!lEl) return;
+      var opts = OPTS[lEl.textContent.trim()]; if (!opts) return;
+      var val = filt.querySelector('.v');
+      var menu = document.createElement('div'); menu.className = 'filt-menu';
+      opts.forEach(function (o) {
+        var b = document.createElement('button'); b.type = 'button'; b.textContent = o;
+        if (o === val.textContent.trim()) b.setAttribute('aria-selected', 'true');
+        b.addEventListener('click', function (e) {
+          e.stopPropagation();
+          val.textContent = o;
+          menu.querySelectorAll('button').forEach(function (x) { x.removeAttribute('aria-selected'); });
+          b.setAttribute('aria-selected', 'true');
+          filt.classList.remove('open');
+        });
+        menu.appendChild(b);
+      });
+      filt.appendChild(menu);
+      filt.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var wasOpen = filt.classList.contains('open');
+        closeAll();
+        if (!wasOpen) filt.classList.add('open');
+      });
+    });
+    // Period selector ("Last 7 days")
+    var pb = document.querySelector('.period-btn');
+    if (pb) {
+      var pv = pb.querySelector('.pv');
+      var pmenu = document.createElement('div'); pmenu.className = 'filt-menu';
+      ['Last 7 days', 'Last 30 days', 'Last 90 days', 'Year to date', 'All time'].forEach(function (o) {
+        var b = document.createElement('button'); b.type = 'button'; b.textContent = o;
+        if (pv && o === pv.textContent.trim()) b.setAttribute('aria-selected', 'true');
+        b.addEventListener('click', function (e) {
+          e.stopPropagation();
+          if (pv) pv.textContent = o;
+          pmenu.querySelectorAll('button').forEach(function (x) { x.removeAttribute('aria-selected'); });
+          b.setAttribute('aria-selected', 'true');
+          pb.classList.remove('open');
+        });
+        pmenu.appendChild(b);
+      });
+      pb.appendChild(pmenu);
+      pb.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var wasOpen = pb.classList.contains('open');
+        closeAll();
+        if (!wasOpen) pb.classList.add('open');
+      });
+    }
+
+    document.addEventListener('click', closeAll);
+
+    var toggle = document.querySelector('.filterrow .toggle');
+    var stage = document.querySelector('.stage');
+    if (toggle && stage) {
+      toggle.addEventListener('click', function () {
+        toggle.classList.toggle('on');
+        stage.classList.toggle('no-heat', !toggle.classList.contains('on'));
+      });
+    }
+
+    // Profile menu (opens above the avatar): theme switch + log out
+    var profile = document.querySelector('.rail .profile');
+    if (profile) {
+      var av = profile.querySelector('.ravatar');
+      av.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var wasOpen = profile.classList.contains('open');
+        closeAll();
+        if (!wasOpen) profile.classList.add('open');
+      });
+      profile.querySelector('.profile-menu').addEventListener('click', function (e) { e.stopPropagation(); });
+      var theme = profile.querySelector('.pm-theme');
+      if (theme) theme.addEventListener('click', function () {
+        profile.classList.toggle('light');
+        theme.querySelector('span').textContent = profile.classList.contains('light') ? 'Light mode' : 'Dark mode';
+      });
+      var logout = profile.querySelectorAll('.pm-item')[1];
+      if (logout) logout.addEventListener('click', function () { profile.classList.remove('open'); });
+    }
+  })();
+
+  /* Map reflow — keep markers a constant pixel size; spread the plot to fill width without distortion.
+     The SVG height is fixed by the layout, so the vertical scale is constant; we widen the viewBox to
+     match the container aspect and re-map every x-coordinate from the data, so nothing scales down. */
+  (function () {
+    var svg = document.querySelector('.scatter-plot');
+    if (!svg) return;
+    var PAD = 18, BASE_W = 900, PLOT = BASE_W - 2 * PAD;
+    function num(el, a) { var v = el.getAttribute(a); return v == null ? NaN : parseFloat(v); }
+
+    var lines = [].map.call(svg.querySelectorAll('line'), function (el) { return { el: el, x1: num(el, 'x1'), x2: num(el, 'x2') }; });
+    var texts = [].filter.call(svg.querySelectorAll('text'), function (el) { return !el.closest('.node'); }).map(function (el) {
+      var o = { el: el, x: num(el, 'x') }, tr = el.getAttribute('transform') || '';
+      var m = tr.match(/rotate\(\s*([-\d.]+)\s+([-\d.]+)\s+([-\d.]+)\s*\)/);
+      if (m) o.rot = [m[1], parseFloat(m[2]), m[3]];
+      return o;
+    });
+    var circles = [].filter.call(svg.querySelectorAll('circle'), function (el) { return !el.closest('.node') && el.hasAttribute('cx'); }).map(function (el) { return { el: el, cx: num(el, 'cx') }; });
+    var nodes = [].map.call(svg.querySelectorAll('.node'), function (g) { var m = (g.getAttribute('transform') || '').match(/translate\(\s*([-\d.]+)[ ,]+([-\d.]+)\s*\)/); return { el: g, x: parseFloat(m[1]), y: m[2] }; });
+    var heat = svg.querySelector('.heat-fill');
+
+    var vbW = BASE_W;
+    function mx(x) { if (x <= 0) return 0; if (x >= BASE_W) return vbW; return PAD + ((x - PAD) / PLOT) * (vbW - 2 * PAD); }
+
+    function layout() {
+      var W = svg.clientWidth, H = svg.clientHeight; if (!W || !H) return;
+      vbW = 840 * W / H; if (vbW < 460) vbW = 460;
+      svg.setAttribute('viewBox', '0 0 ' + vbW.toFixed(1) + ' 840');
+      lines.forEach(function (o) { if (!isNaN(o.x1)) o.el.setAttribute('x1', mx(o.x1).toFixed(1)); if (!isNaN(o.x2)) o.el.setAttribute('x2', mx(o.x2).toFixed(1)); });
+      texts.forEach(function (o) { if (!isNaN(o.x)) o.el.setAttribute('x', mx(o.x).toFixed(1)); if (o.rot) o.el.setAttribute('transform', 'rotate(' + o.rot[0] + ' ' + mx(o.rot[1]).toFixed(1) + ' ' + o.rot[2] + ')'); });
+      circles.forEach(function (o) { o.el.setAttribute('cx', mx(o.cx).toFixed(1)); });
+      nodes.forEach(function (o) { o.el.setAttribute('transform', 'translate(' + mx(o.x).toFixed(1) + ',' + o.y + ')'); });
+      if (heat) { var l = mx(450) + 8, r = mx(882) - 8; heat.setAttribute('x', l.toFixed(1)); heat.setAttribute('width', Math.max(0, r - l).toFixed(1)); }
+    }
+
+    layout();
+    if (window.ResizeObserver) { new ResizeObserver(layout).observe(svg); }
+    else { window.addEventListener('resize', layout); }
+  })();
+
+  /* Hot board — click a theory row or entity column to focus its connections */
+  (function () {
+    var board = document.querySelector('.hotboard'); if (!board) return;
+    var active = null; // {type:'r'|'c', key}
+
+    function apply() {
+      board.classList.toggle('has-sel', !!active);
+      board.classList.toggle('sel-row', !!active && active.type === 'r');
+      board.classList.toggle('sel-col', !!active && active.type === 'c');
+      board.querySelectorAll('.hm-theory, .hm-ent, .hm-dot').forEach(function (el) { el.classList.remove('on'); });
+      if (!active) return;
+      var attr = active.type === 'r' ? 'data-r' : 'data-c';
+      var headSel = active.type === 'r' ? '.hm-theory' : '.hm-ent';
+      var head = board.querySelector(headSel + '[' + attr + '="' + active.key + '"]'); if (head) head.classList.add('on');
+      board.querySelectorAll('.hm-dot[' + attr + '="' + active.key + '"]').forEach(function (d) { d.classList.add('on'); });
+    }
+    function setActive(type, key) { active = (key == null) ? null : { type: type, key: key }; apply(); }
+    board.querySelectorAll('.hm-theory').forEach(function (el) {
+      el.addEventListener('mouseenter', function () { setActive('r', el.getAttribute('data-r')); });
+      el.addEventListener('mouseleave', function () { setActive(null); });
+    });
+    board.querySelectorAll('.hm-ent').forEach(function (el) {
+      el.addEventListener('mouseenter', function () { setActive('c', el.getAttribute('data-c')); });
+      el.addEventListener('mouseleave', function () { setActive(null); });
+    });
+  })();
+  </script>
+  <script src="./nav.js"></script>
+</body>
+</html>

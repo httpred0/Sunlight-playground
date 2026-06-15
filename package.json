@@ -1,0 +1,11 @@
+{
+  "name": "sunlight-ads",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Sunlight Agentic Design System — tokens, component catalog, brand rules, an MCP query server, and the live token-driven prototype.",
+  "scripts": {
+    "serve": "node scripts/serve.cjs",
+    "start": "node scripts/serve.cjs",
+    "mcp": "node agent/mcp-server.cjs"
+  }
+}

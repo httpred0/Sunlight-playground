@@ -1,0 +1,181 @@
+{
+  "$meta": {
+    "name": "Sunlight Design System — Component Catalog",
+    "description": "Bespoke product components built for the Sunlight intelligence prototype (the 'console tier' that sits on top of the MUI Agentic Design System). Source of truth for what was assembled across the 9 redesign pages. Each entry: anatomy (key classes), variants, states/interactions, tokens consumed, and where it's used. Pair with tokens.json.",
+    "stylesheets": ["redesign/tokens.css (imports src/tokens/*)", "redesign/elite.css (editorial layer)", "redesign/console.css (console tier — primary)"],
+    "pages": ["discover (dashboard)", "dossier", "portfolio (the book)", "research", "theories", "compare", "evidence", "insert", "login"],
+    "scripts": ["redesign/nav.js (delegated navigation)", "discover.html inline (node-select, filters, period & profile dropdowns, map reflow, hot-board hover)"]
+  },
+
+  "components": [
+    {
+      "id": "shell",
+      "name": "App Shell",
+      "role": "Top-level layout: collapsible rail + main column.",
+      "anatomy": [".shell", ".shell.nav-open (expanded)", ".shell-main"],
+      "tokens": ["--c-bg", "radial bg gradient"],
+      "pages": "all"
+    },
+    {
+      "id": "rail",
+      "name": "Collapsible Navigation Rail",
+      "role": "Icon rail (68px) expanding to labelled rail (230px).",
+      "anatomy": [".rail", ".railtop > .mark (.mk-icon / .mk-word brand)", ".rnav > a > svg + .rl-label", ".rspace", ".profile > .ravatar (.rav-ic) + .profile-menu (.pm-item, .pm-switch)"],
+      "variants": ["collapsed (default)", "expanded (.shell.nav-open)"],
+      "states": ["nav item aria-current (gold active)", "hover", "profile menu open (.profile.open)", "theme switch (.profile.light)"],
+      "interactions": ["toggle via .mast-toggle", "profile click opens menu above avatar (dark/light switch + log out)"],
+      "tokens": ["#060a09 rail bg", "--c-accent active", "--r-md item radius", "--r-pill avatar", "0.26s expand"],
+      "notes": "Icons, brand, and avatar are pinned to a constant x (24 / 24 / center-34) in both states so nothing shifts during the width animation — only the rail widens and labels fade in.",
+      "pages": "all"
+    },
+    {
+      "id": "masthead",
+      "name": "Masthead / Top Bar",
+      "role": "Toggle + ask-bar + live ticker + primary action, all 38px tall.",
+      "anatomy": [".masthead > .mast-row", ".mast-toggle (.ic-open / .ic-close panel icons)", ".search (ask-bar pill)", ".ticker > .track > .it (b + .th + .amt) — marquee", ".btn--primary action"],
+      "interactions": ["search -> research.html", "marquee scrolls seamlessly (no hover pause)"],
+      "tokens": ["--c-surface", "--c-line-2", "--r-pill", "ticker divider rgba(236,228,214,.20)", "mask fade edges"],
+      "pages": "all"
+    },
+    {
+      "id": "kpi-card",
+      "name": "KPI / Instrument Card",
+      "role": "Headline metric card with icon, WoW delta pill, value, label, sparkline / dots / progress.",
+      "anatomy": [".kpi-card (+ .hero)", ".kc-top (.ic icon, .delta)", ".delta (.up/.down/.flat, .dv icon+value, .wk caption)", ".val (mono)", ".lab", ".sub", ".spark (svg)", ".dots", ".prog"],
+      "variants": ["default", "hero (gold-tinted, glow)"],
+      "states": ["hover lift (-3px, gold border + shadow)", "hero hover (stronger gold border + amber glow)"],
+      "tokens": ["--c-surface", "--r-card", "status.high glow", "sage delta up rgba(169,195,164,*)", "amber down", "Geist Mono val"],
+      "notes": "Delta pill = single-line pill: trend icon + value + uppercase 'vs last wk' caption.",
+      "pages": "discover"
+    },
+    {
+      "id": "filter-bar",
+      "name": "Filter Chips + Toggle",
+      "role": "Faceted filters with dropdown menus, sort, and a heat toggle.",
+      "anatomy": [".filterrow", ".filt (.l label, .v value, .cv chevron) + .filt-menu (button list)", ".filt.sortf", ".toggle (.sw switch) 'Show heat'"],
+      "interactions": ["click .filt -> opens .filt-menu, select sets value & closes", "toggle .on shows/hides the universe heat fill (.stage.no-heat)"],
+      "states": [".filt.open (gold border, chevron flipped)", "menu item aria-selected (gold + check)"],
+      "tokens": ["--r-pill chip", "--c-surface-2 menu", "--c-accent selected", "gold switch when on"],
+      "pages": "discover"
+    },
+    {
+      "id": "period-dropdown",
+      "name": "Date-Range Button",
+      "role": "Calendar button that opens a period menu (Last 7/30/90 days, YTD, All time).",
+      "anatomy": [".period-btn (.cal icon, .pv label, .cv chevron) + .filt-menu"],
+      "tokens": ["btn--outline btn--sm base", "--c-accent open"],
+      "pages": "discover, portfolio"
+    },
+    {
+      "id": "universe-scatter",
+      "name": "The Universe (4-Quadrant Scatter)",
+      "role": "Exposure x win-probability map of matters, logo-marker bubbles, quadrant cross, faded grid, heat fill.",
+      "anatomy": [".stage (+ .no-heat)", "svg.scatter-plot", "radial-masked grid <g>", "quadrant cross + watermark labels (QUICK WINS / PURSUE NOW / WATCH / BUILD THE CASE)", "axis ticks (50% / 32% / $19.2M / $558M) + titles", ".heat-fill (rounded, inset 8)", ".node (.hot / .sel): .glow .ring rect.bg image .nlabel + <title> tooltip"],
+      "interactions": ["hover marker -> native name tooltip", "click marker -> selects: swaps the floatcard data + moves ring/label/glow highlight (12-company data map)"],
+      "behavior": "Responsive reflow keeps markers a constant pixel size while the plot fills width (no distortion): viewBox width tracks container aspect at fixed height; all x-coords remapped from data; ResizeObserver-driven.",
+      "tokens": ["viz.scatterNode", "viz grid mask", "status.high warm quadrant", "Geist Mono ticks"],
+      "pages": "discover"
+    },
+    {
+      "id": "floatcard",
+      "name": "Selected-Matter Card",
+      "role": "The one elevated dark surface — selected entity dossier-at-a-glance beside the map.",
+      "anatomy": [".floatcard", ".fc-top (.lg logo, .nm name + .tag-s, .sub)", ".fc-progress (.pl modeled band, .bar, .fc-meta: Midpoint + Filing window right-aligned)", ".fc-instruments (.inst: .inst-lbl, svg .dial gauge 48% + ring 1/5 equal-size, .inst-chip full-width)", ".fc-alert (info-icon + bold lead : body)", ".btn--primary pinned bottom (margin-top:auto)"],
+      "tokens": ["card-surface #0C140F (card + inner panels match)", "floatcard gold-glow shadow", "--r-card / 8px inner", "--c-accent gauges"],
+      "notes": "No stroke; elevation is purely the gold-tinted glow shadow + lit top edge. Win-prob gauge & evidence ring share one 160x150 viewBox at r=60.",
+      "pages": "discover"
+    },
+    {
+      "id": "side-index",
+      "name": "Ranked Index (Heaviest Exposure)",
+      "role": "Scrollable ranked list of matters with heat bars + exposure bands + pager.",
+      "anatomy": [".side-index (.sh header)", ".side-rows (abs-positioned, internal scroll, scrollbar at edge)", ".row (.nm logo|.mark monogram + .t name/sub, .heatcell > .heat bar, .bd band)", ".side-pager (.meta, .pages > .pg)"],
+      "notes": "Height matches the universe widget; rows/pager are absolutely positioned so the card conforms to the map height. Rank numbers (.rk) removed/hidden.",
+      "tokens": ["--c-surface", "--r-card", "heat bar gradient viz-2->accent"],
+      "pages": "discover"
+    },
+    {
+      "id": "hotboard-matrix",
+      "name": "Hot Board (Theory x Entity Matrix)",
+      "role": "Connection-strength matrix: theories (rows) x top entities (cols), dots = strong/moderate/limited.",
+      "anatomy": [".hotboard", ".hb-head (.hb-titlerow h2, .hb-sub + info icon, .hb-legend dot s0/s1/s2)", ".hb-matrix (grid 300px + 5fr): empty corner, .hm-ent column headers (logo+name+band), .hm-theory rows ('1.' .tnum inline + .tn + .tag-s chip), .hm-dot cells (.dot s0/s1/s2)"],
+      "interactions": ["hover a theory row or entity column -> focuses its dots, dims the rest (.sel-row / .sel-col)"],
+      "tokens": ["status.high chip (tag-s)", "viz.connectionDot", "--c-line dividers", "Sora numbers"],
+      "notes": "Replaced an earlier ribbon-sankey. Theory tags use the same .tag-s chip as 'High'/'On file'; chip flows inline after the (wrapping) title.",
+      "pages": "discover"
+    },
+    {
+      "id": "button",
+      "name": "Button",
+      "role": "Action button family.",
+      "anatomy": [".btn + .btn--primary | .btn--outline | .btn--ghost", "sizes: .btn--sm", "layout: .btn--block"],
+      "tokens": ["--r-pill", "--c-accent primary (gold bg, ink text)", "outline = hairline border"],
+      "pages": "all"
+    },
+    {
+      "id": "tag-chip",
+      "name": "Status Tag / Chip",
+      "role": "Compact status pill.",
+      "anatomy": [".tag-s + .crit | .high | .norm | .low", ".chip (+ .chip--gold)", ".pill / .pillbar (with .dot, .mono)"],
+      "tokens": ["status.*", "--r-pill"],
+      "pages": "all"
+    },
+    {
+      "id": "section-header",
+      "name": "Section Header / Context",
+      "role": "Page + section framing.",
+      "anatomy": [".con-head (h1 + .date + control)", ".sec (h2 + .note)", ".eyebrow", ".contextbar / .crumbs (.sep, .here)", ".lede-band", ".footline"],
+      "tokens": ["Sora display for headings/eyebrows", "--c-faint notes"],
+      "pages": "all"
+    },
+    {
+      "id": "evidence-table",
+      "name": "Evidence Table",
+      "role": "Browsable artifact ledger with strength meters + source inspector.",
+      "anatomy": [".evt (thead/tbody, .art, .id, .sup, .sbar strength)", ".ev-tools (.seg segmented)", ".ev-detail source inspector (.doc, .afacts, .astack)"],
+      "pages": "evidence"
+    },
+    {
+      "id": "compare-grid",
+      "name": "Compare Matrix",
+      "role": "Side-by-side matter comparison.",
+      "anatomy": [".cmp > .cmprow (--cols), .cmphead (.e entity, .tp, .rm)", ".cmpv (lead = gold), .cmpsub, .winbar, .chip"],
+      "pages": "compare"
+    },
+    {
+      "id": "theory-catalog",
+      "name": "Legal Theories Catalog + Detail",
+      "role": "Theory list + expanded theory anatomy.",
+      "anatomy": [".th-grid", ".catalog (.cat-group, .cat-row .ix/.nm/.tag-s)", ".theory (.th-hd, .th-meta, .test-grid .lt, .feeds .feed, .pleaders .pleader)"],
+      "pages": "theories"
+    },
+    {
+      "id": "dossier-detail",
+      "name": "Entity Dossier",
+      "role": "Full dossier surface (detail register).",
+      "anatomy": [".det-head (.ttl, .sub, .det-actions)", ".det-grid", ".valuation (range bar / confidence)", ".lead, .crow, .pullquote, .step, .mini, .prov"],
+      "pages": "dossier"
+    },
+    {
+      "id": "research-answer",
+      "name": "Research Answer",
+      "role": "Ask-Sunlight answer sheet.",
+      "anatomy": [".research-wrap (h1, .rl)", ".answer > .ab prose", ".provline provenance", ".suggest chips"],
+      "pages": "research"
+    },
+    {
+      "id": "insert-form",
+      "name": "Insert / Request Form",
+      "role": "Add-a-matter form.",
+      "anatomy": [".insert-grid", ".frow, .flabel, .finput, .fselect, .fhint, .ficon"],
+      "pages": "insert"
+    },
+    {
+      "id": "login",
+      "name": "Login",
+      "role": "Auth split screen.",
+      "anatomy": [".login (.brandside .tag, .fcard h2, .finput)"],
+      "pages": "login"
+    }
+  ]
+}
