@@ -190,3 +190,18 @@
   .op-metrics .m + .m, .conv-cols { border-left:0; }
   .deploy-row { grid-template-columns:1fr; }
 }
+@media (max-width:640px){
+  /* let the stacked sidebar shrink to the viewport (1fr grew to content min-width) */
+  .desk-grid { grid-template-columns:minmax(0,1fr) !important; }
+  .desk-side { min-width:0; }
+  .desk-side .op-card, .rank-row > div { min-width:0; }
+  .rank-row .nm { overflow:hidden; text-overflow:ellipsis; }
+  .fgrid { grid-template-columns:1fr; }
+  .op-h { font-size:28px; }
+  /* shrink the op-hero conviction gauge so the masthead row fits the viewport */
+  .op-hero .htop { gap:14px; }
+  .op-hero .bk-gauge { width:100px; height:100px; }
+  .op-subtabs { flex-wrap:wrap; }   /* tabs + action button stack instead of overflowing */
+  .tbl-wrap { overflow-x:auto; }    /* wide sources table scrolls horizontally */
+  .evtable { min-width:560px; }
+}
