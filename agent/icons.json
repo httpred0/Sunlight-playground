@@ -9,7 +9,7 @@
   },
 
   "navigation": [
-    { "name": "scatter_plot", "use": "The Universe (active)", "on": "discover · rail" },
+    { "name": "public",       "use": "The Universe",          "on": "rail · discover" },
     { "name": "menu_book",    "use": "The Book",              "on": "discover · rail" },
     { "name": "manage_search","use": "Research",              "on": "discover · rail" },
     { "name": "target",       "use": "Opportunities",         "on": "rail · command center" },
