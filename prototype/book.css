@@ -40,6 +40,9 @@
 .bk-val .amt.dim { color:var(--c-faint); }
 /* recovery cell: fixed-width $ range so the Confirmed chip lines up across every row */
 .bk-val:not(.r) .amt { display:inline-block; width:118px; }
+/* shrink the recovery cell to its line (value + chip) so the bar under it ends at
+   the chip's right edge instead of running the full column width */
+.bk-val:not(.r) { width:max-content; max-width:100%; }
 .bk-val.r { align-items:flex-end; }
 .bk-val.r .line { justify-content:flex-end; }
 /* right-aligned data cols: fixed-width value + equal-size chip so the chips line
