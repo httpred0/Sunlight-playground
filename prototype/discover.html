@@ -1,12 +1,14 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Dashboard · Sunlight</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
   <link rel="stylesheet" href="./tokens.css" />
   <link rel="stylesheet" href="./elite.css" />
   <link rel="stylesheet" href="./console.css" />
+  <link rel="stylesheet" href="./foundations.css" />
 </head>
 <body class="con">
   <div class="shell">
@@ -15,7 +17,12 @@
       <a class="mark" href="./discover.html" title="Sunlight"><img class="mk-icon" src="./assets/brand/app-icon.png" alt="Sunlight" /><img class="mk-word" src="./assets/brand/logo-white.svg" alt="Sunlight" /></a>
     </div>
     <nav class="rnav">
-      <a href="./discover.html" aria-current="true" title="The Universe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 2.5 15.3 0 18M12 3c-2.5 2.7-2.5 15.3 0 18"/></svg><span class="rl-label">The Universe</span></a>
+      <a href="./discover.html" aria-current="true" title="The Universe"><span class="mi">scatter_plot</span><span class="rl-label">The Universe</span></a>
+      <a href="#" title="The Book"><span class="mi">menu_book</span><span class="rl-label">The Book</span></a>
+      <a href="#" title="Research"><span class="mi">manage_search</span><span class="rl-label">Research</span></a>
+      <a href="#" title="Legal theories"><span class="mi">balance</span><span class="rl-label">Legal theories</span></a>
+      <a href="#" title="Compare"><span class="mi">compare</span><span class="rl-label">Compare</span></a>
+      <a href="#" title="Evidence"><span class="mi">description</span><span class="rl-label">Evidence</span></a>
     </nav>
     <div class="rspace"></div>
     <div class="profile">
@@ -66,7 +73,7 @@
       <!-- Title -->
       <div class="con-head" style="padding-top:26px">
         <div>
-          <h1>Intelligence Dashboard</h1>
+          <h1 class="t-h1">Intelligence Dashboard</h1>
           <div class="date">Monday, 8 June 2026 · <span>Financial Domination · real-time universe</span></div>
         </div>
         <button class="btn btn--outline btn--sm period-btn"><svg class="cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg><span class="pv">Last 7 days</span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
@@ -462,7 +469,9 @@
       var theme = profile.querySelector('.pm-theme');
       if (theme) theme.addEventListener('click', function () {
         profile.classList.toggle('light');
-        theme.querySelector('span').textContent = profile.classList.contains('light') ? 'Light mode' : 'Dark mode';
+        var light = profile.classList.contains('light');
+        document.documentElement.setAttribute('data-theme', light ? 'light' : 'dark');
+        theme.querySelector('span').textContent = light ? 'Light mode' : 'Dark mode';
       });
       var logout = profile.querySelectorAll('.pm-item')[1];
       if (logout) logout.addEventListener('click', function () { window.location.href = './login.html'; });

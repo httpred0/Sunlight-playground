@@ -1,0 +1,32 @@
+{
+  "$meta": {
+    "set": "Material Symbols Outlined",
+    "source": "Google Fonts (variable) — same family used in ADS-core",
+    "usage": "<span class=\"mi\">name</span> — the name is a Material Symbols ligature. Sizing: .mi (20) · .mi-sm (18) · .mi-xs (15). Filled: add .fill. Color inherits currentColor (token-driven).",
+    "axes": { "FILL": "0 | 1", "wght": 400, "GRAD": 0, "opsz": 24 },
+    "rule": "Icons are referenced by NAME as a set property — never paste inline SVG paths. One stroke weight, currentColor only.",
+    "pages": ["discover (dashboard)", "login"]
+  },
+
+  "navigation": [
+    { "name": "scatter_plot", "use": "The Universe (active)", "on": "discover · rail" },
+    { "name": "menu_book",    "use": "The Book",              "on": "discover · rail" },
+    { "name": "manage_search","use": "Research",              "on": "discover · rail" },
+    { "name": "balance",      "use": "Legal theories",        "on": "discover · rail" },
+    { "name": "compare",      "use": "Compare",               "on": "discover · rail" },
+    { "name": "description",  "use": "Evidence",              "on": "discover · rail" }
+  ],
+
+  "ui": [
+    { "name": "menu",            "use": "rail collapse / brand" },
+    { "name": "search",          "use": "command search" },
+    { "name": "calendar_today",  "use": "period dropdown" },
+    { "name": "expand_more",     "use": "dropdown / sort caret" },
+    { "name": "trending_up",     "use": "delta · vs last wk" },
+    { "name": "info",            "use": "info affordance (single color, currentColor)" },
+    { "name": "account_circle",  "use": "profile menu" },
+    { "name": "logout",          "use": "sign out → login" }
+  ],
+
+  "notes": "Material Symbols renders as ligature text if the web font is blocked (e.g. a sandboxed preview without network). In a real browser it shows the glyph. The set is intentionally small — add a name here before using it on a page."
+}
