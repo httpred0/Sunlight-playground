@@ -188,6 +188,16 @@
       "tokens": ["--c-surface-3 track", "--viz-2 → --c-accent fill", "--r-pill"],
       "composedBy": ["book-row"], "pages": "book" },
 
+    { "id": "ring-gauge", "name": "Ring Gauge", "tier": "atom",
+      "role": "Donut gauge — gold arc on a faint track with a centered %/caption. Stroke is token-driven via CSS (not a literal SVG attr).",
+      "anatomy": [".bk-gauge > svg(.trk + .arc[stroke-dasharray]) + .cap(.pct/.sub)"],
+      "variants": [
+        { "name": "58%", "html": "<div class=\"bk-gauge\"><svg viewBox=\"0 0 120 120\"><circle class=\"trk\" cx=\"60\" cy=\"60\" r=\"54\"/><circle class=\"arc\" cx=\"60\" cy=\"60\" r=\"54\" stroke-dasharray=\"196.8 339.3\"/></svg><div class=\"cap\"><span class=\"pct\">58%</span><span class=\"sub\">of book</span></div></div>" },
+        { "name": "30%", "html": "<div class=\"bk-gauge\"><svg viewBox=\"0 0 120 120\"><circle class=\"trk\" cx=\"60\" cy=\"60\" r=\"54\"/><circle class=\"arc\" cx=\"60\" cy=\"60\" r=\"54\" stroke-dasharray=\"101.8 339.3\"/></svg><div class=\"cap\"><span class=\"pct\">30%</span><span class=\"sub\">of book</span></div></div>" }
+      ],
+      "tokens": ["--c-accent arc (stroke:var)", "--c-line-2 track", "mono % center"],
+      "composedBy": ["book-summary"], "pages": "book" },
+
     { "id": "range-bar", "name": "Range Bar", "tier": "atom",
       "role": "Low–modeled–high band with midpoint marker.",
       "anatomy": [".range > .track > .fill + .mid", ".range .scale (.mv)"],
@@ -289,6 +299,13 @@
       "notes": "Exactly one elevated surface per view — --elev-float, no border.",
       "tokens": ["--c-panel", "--elev-float", "--c-prose", "Sora italic eyebrow"], "pages": "dossier" },
 
+    { "id": "exposure-chart", "name": "Exposure Bar Chart", "tier": "molecule",
+      "role": "'The book, by exposure' — descending value bars colored by case (gold ramp / grey), value labels, truncated entity ticks, legend.",
+      "anatomy": [".bk-chart > .ch-head(.ch-eyebrow + .ch-legend) + .bk-bars > .bar-col(.bv + .bar.case-* + .bx)"],
+      "composes": ["section-header"],
+      "notes": "Case→shade: open-and-shut (gold), strong (.78), partial class (.52), no case (grey); no-exposure entries render as dashes.",
+      "tokens": ["--c-accent ramp (opacity-stepped)", "--c-line-2 no-case", "mono labels"], "pages": "book" },
+
     { "id": "book-row", "name": "Book Row", "tier": "molecule",
       "role": "One portfolio line — heat swatch + entity, case, recovery band (Confirmed) + meta-bar, win-probability, modeled exposure; each value carries a confidence chip.",
       "anatomy": [".bk-row (grid) > .bk-ent(.bk-swatch + .nm) + .bk-case + .bk-val(.amt + tag-s + .meta-bar) ×3"],
@@ -347,6 +364,12 @@
       "anatomy": [".dos-mast > .dos-id(.lg + h1 + .dos-chips) + .dos-expo(.v + .cf + .note)"],
       "composes": ["avatar", "chip", "confidence-meter", "section-header"],
       "tokens": ["--fs-h1 name", "--fs-stat-lg hero $", "--c-accent exposure"], "pages": "dossier" },
+
+    { "id": "book-summary", "name": "Book Summary Banner", "tier": "organism",
+      "role": "The Book's hero — recoverable band + risk-adjusted value beside a ring gauge and matters/risk-adjusted/unassessed stats, over the brand sunset, with the exposure chart below.",
+      "anatomy": [".book-banner (.bg + .veil + .inner) > .bh-top(summary + .bh-right(ring-gauge + .bh-stats)) + .bk-chart"],
+      "composes": ["ring-gauge", "exposure-chart", "section-header", "chip"],
+      "tokens": ["brand sunset bg + veil", "--fs-stat-lg band", "--c-accent gauge", "mono numerals"], "pages": "book" },
 
     { "id": "portfolio-table", "name": "Portfolio Table (The Book)", "tier": "organism",
       "role": "The Book — full ranked portfolio: entity · case · recovery (confirmed) · win-probability · modeled exposure, with a column header and confidence chips per cell.",
