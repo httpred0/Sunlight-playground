@@ -50,8 +50,7 @@
 .desk-side { display:grid; gap:14px; position:sticky; top:84px; }
 .seg { display:grid; grid-auto-flow:column; grid-auto-columns:1fr; gap:4px; background:var(--c-surface-2); border:1px solid var(--c-line); border-radius:var(--r-pill); padding:3px; }
 .seg button { height:30px; border:0; border-radius:var(--r-pill); background:none; color:var(--c-dim); font:inherit; font-size:var(--fs-caption); font-weight:var(--fw-medium); cursor:pointer; }
-.seg button.on { background:var(--c-node-bg-sel,var(--c-text)); color:var(--c-accent-ink); }
-.seg.dark button.on { background:#000; color:#fff; }
+.seg button.on, .seg.dark button.on { background:var(--node-bg-sel); color:var(--c-accent-ink); }
 .side-stat .n { font-family:var(--font-family-monospace); font-size:30px; color:var(--c-text); }
 .side-stat .l { font-size:var(--fs-caption); color:var(--c-faint); }
 .side-3 { display:flex; gap:16px; padding-top:6px; border-top:1px solid var(--c-line); }
@@ -77,7 +76,7 @@
 .scatter .ax { position:absolute; font-size:9px; letter-spacing:.1em; text-transform:uppercase; color:var(--c-faint); }
 
 /* desk hero (dark) */
-.op-hero { position:relative; overflow:hidden; background:linear-gradient(120deg, var(--c-ink-deep), #14120b 70%); border:1px solid var(--c-line); border-radius:var(--r-card); box-shadow:var(--elev-float); padding:24px 26px; }
+.op-hero { position:relative; overflow:hidden; background:linear-gradient(120deg, var(--c-ink-deep), var(--c-hero-2) 70%); border:1px solid var(--c-line); border-radius:var(--r-card); box-shadow:var(--elev-float); padding:24px 26px; }
 .op-hero .badge { width:30px; height:30px; border-radius:var(--r-sm); background:var(--c-surface-2); border:1px solid var(--c-line-2); display:grid; place-items:center; font-family:var(--font-family-monospace); font-size:var(--fs-caption); color:var(--c-accent); }
 .op-hero .hmeta { font-family:var(--font-family-serif); font-style:normal; font-size:var(--fs-body-sm); color:var(--c-faint); }
 .op-hero h1 { margin:8px 0 0; font-family:var(--font-family-serif); font-weight:var(--fw-bold); font-size:34px; line-height:1.12; letter-spacing:var(--tracking-tight); color:var(--c-text); max-width:640px; }

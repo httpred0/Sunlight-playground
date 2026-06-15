@@ -25,7 +25,7 @@
 .rq-row { min-height:60px; border-bottom:1px solid var(--c-line); transition:background .14s; }
 .rq-row:last-child { border-bottom:0; }
 .rq-row:hover { background:var(--c-surface-2); }
-.rq-row.snapshot { background:rgba(236,228,214,.025); }
+.rq-row.snapshot { background:var(--c-hover); }
 
 .rq-matter .m { font-size:var(--fs-body-sm); font-weight:var(--fw-medium); color:var(--c-text); }
 .rq-matter .sc { font-family:var(--font-family-monospace); font-size:var(--fs-caption); color:var(--c-faint); margin-top:3px; }

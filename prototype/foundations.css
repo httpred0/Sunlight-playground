@@ -23,6 +23,16 @@
   --elev-2: 0 1px 0 rgba(255,255,255,.03) inset, 0 10px 26px -16px rgba(0,0,0,.7);
   --elev-3: 0 1px 0 rgba(255,255,255,.04) inset, 0 24px 60px -34px rgba(0,0,0,.8);
   --elev-float: 0 22px 50px -26px rgba(227,187,103,.23), 0 5px 18px -9px rgba(227,187,103,.13), inset 0 1px 0 rgba(255,255,255,.06);
+
+  /* ── Theme-adaptive helpers (flip in light mode) ──────────────────────── */
+  --c-hover:        rgba(236,228,214,.05);   /* row / nav / button hover wash */
+  --c-hover-strong: rgba(236,228,214,.09);
+  --shadow-pop:     0 18px 44px -18px rgba(0,0,0,.7);    /* menus, dropdowns, dial */
+  --shadow-hover:   0 18px 40px -22px rgba(0,0,0,.85);   /* card hover lift */
+  --c-hero-2:       #14120b;                 /* second stop of the dark hero gradient */
+  --node-stroke:        rgba(236,228,214,.26);
+  --node-stroke-hot:    rgba(236,228,214,.38);
+  --node-stroke-hover:  #ffffff;
 }
 
 /* ── Type tokens (single source for the scale) ───────────────────────────────
@@ -71,6 +81,10 @@
 .t-stat     { font-family:var(--font-family-monospace); font-variant-numeric:tabular-nums; font-size:var(--fs-stat); letter-spacing:var(--tracking-snug); color:var(--c-text); }
 
 /* ── Material icon set (referenced by name) ─────────────────────────────── */
+/* Base text color follows the theme token (was inheriting the DS ivory, which
+   left uncolored text invisible in light mode). */
+body.con { color: var(--c-text); }
+
 /* ── Themed scrollbars — consistent thin gold-on-dark across the interface ── */
 .con { scrollbar-width: thin; scrollbar-color: var(--c-line-2) transparent; }
 .con ::-webkit-scrollbar { width:8px; height:8px; }
@@ -89,31 +103,48 @@
 
 /* ── LIGHT MODE — warm-paper register. Flip the console tokens. ──────────── */
 html[data-theme="light"] {
-  --c-bg:        #efe7d8;
-  --c-surface:   #fcf8f2;
-  --c-surface-2: #f6f0e6;
-  --c-surface-3: #efe7d8;
-  --c-line:      rgba(3,13,10,.10);
-  --c-line-2:    rgba(3,13,10,.18);
-  --c-text:      #0d1714;
-  --c-dim:       rgba(13,23,20,.64);
-  --c-faint:     rgba(13,23,20,.44);
-  --c-accent-ink:#fcf8f2;   /* --c-accent follows --sem-primary (below) */
-  --c-accent-hover:#9a6c12;
-  --c-rail:      #f0e9dc;
-  --c-ink-deep:  #ece4d6;
-  --c-panel:     #ffffff;
-  --c-stage-1:   #f6f0e6;
-  --c-stage-2:   #efe7d8;
-  --c-bg-glow:   #fbf4e6;
+  /* surfaces: ivory paper, with real separation between bg / card / inset */
+  --c-bg:        #eee6d6;   /* page */
+  --c-surface:   #ffffff;   /* cards (cleaner white reads better than the warm) */
+  --c-surface-2: #f7f1e7;   /* inner panels / hover fields */
+  --c-surface-3: #ebe3d4;   /* tracks / insets (darker than card) */
+  --c-line:      rgba(3,13,10,.12);
+  --c-line-2:    rgba(3,13,10,.20);
+  /* text: stronger contrast than before */
+  --c-text:      #14201b;
+  --c-dim:       rgba(20,32,27,.70);
+  --c-faint:     rgba(20,32,27,.52);
   --c-prose:     #20302b;
-  /* --c-shadow follows --elev-3 (re-tinted below) */
-  --node-bg:     #efe7d8; --node-bg-hot:#e6dcc9; --node-bg-sel:#0d1714;
-  --sem-primary:#b07d1a; --sem-error:#b0413a; --sem-warning:#b8862f; --sem-info:#5b7c86; --sem-success:#6f8c6c;
-  /* elevations re-tinted to ink */
-  --elev-1: 0 2px 6px -3px rgba(3,13,10,.14);
-  --elev-2: 0 10px 26px -16px rgba(3,13,10,.18);
-  --elev-3: 0 24px 60px -34px rgba(3,13,10,.24);
-  --elev-float: 0 22px 50px -26px rgba(176,125,26,.20), 0 5px 18px -9px rgba(176,125,26,.14), inset 0 1px 0 rgba(255,255,255,.5);
+  --c-accent-ink:#fffaf0;   /* ink on the gold button (--c-accent follows --sem-primary) */
+  --c-accent-hover:#946812;
+  --c-rail:      #ece3d2;    /* rail slightly darker than page for definition */
+  --c-ink-deep:  #e7decd;    /* masthead / ticker chrome */
+  --c-panel:     #ffffff;
+  --c-stage-1:   #f3ece0;
+  --c-stage-2:   #e9e0d0;
+  --c-bg-glow:   #fcf6ea;
+  --node-bg:     #ece3d2; --node-bg-hot:#e3d8c2; --node-bg-sel:#14201b;
+  /* semantics — deeper, AA-contrast on paper */
+  --sem-primary:#a06d12; --sem-error:#b0413a; --sem-warning:#9a6e1c; --sem-info:#436b78; --sem-success:#5c7d58;
+  /* tints re-mixed on light so chips read on white, not on dark */
+  --sem-primary-bg:rgba(176,125,26,.12);  --sem-primary-bd:rgba(176,125,26,.34);
+  --sem-success-bg:rgba(92,125,88,.13);   --sem-success-bd:rgba(92,125,88,.34);
+  --sem-warning-bg:rgba(154,110,28,.13);  --sem-warning-bd:rgba(154,110,28,.34);
+  --sem-error-bg:rgba(176,65,58,.11);     --sem-error-bd:rgba(176,65,58,.32);
+  --sem-info-bg:rgba(67,107,120,.12);     --sem-info-bd:rgba(67,107,120,.30);
+  /* elevation — soft ink shadows */
+  --elev-1: 0 1px 2px rgba(3,13,10,.06), 0 2px 6px -3px rgba(3,13,10,.10);
+  --elev-2: 0 2px 4px rgba(3,13,10,.05), 0 10px 26px -14px rgba(3,13,10,.16);
+  --elev-3: 0 1px 2px rgba(3,13,10,.05), 0 18px 44px -22px rgba(3,13,10,.20);
+  --elev-float: 0 1px 2px rgba(3,13,10,.06), 0 22px 50px -26px rgba(160,109,18,.26), 0 6px 18px -10px rgba(160,109,18,.18);
+  /* adaptive helpers */
+  --c-hover:        rgba(20,32,27,.045);
+  --c-hover-strong: rgba(20,32,27,.08);
+  --shadow-pop:     0 14px 36px -16px rgba(3,13,10,.22), 0 2px 6px -3px rgba(3,13,10,.10);
+  --shadow-hover:   0 16px 36px -20px rgba(3,13,10,.24), 0 2px 6px -3px rgba(3,13,10,.10);
+  --c-hero-2:       #f4ecdd;
+  --node-stroke:        rgba(3,13,10,.20);
+  --node-stroke-hot:    rgba(3,13,10,.34);
+  --node-stroke-hover:  #14201b;
 }
-html[data-theme="light"] body { background:var(--c-bg); background-image:radial-gradient(140% 90% at 50% -20%, var(--c-bg-glow) 0%, var(--c-bg) 55%); }
+html[data-theme="light"] body { background:var(--c-bg); background-image:radial-gradient(140% 90% at 50% -20%, var(--c-bg-glow) 0%, var(--c-bg) 60%); }
