@@ -42,6 +42,11 @@
 .bk-val:not(.r) .amt { display:inline-block; width:118px; }
 .bk-val.r { align-items:flex-end; }
 .bk-val.r .line { justify-content:flex-end; }
+/* right-aligned data cols: fixed-width value + equal-size chip so the chips line
+   up in a column, equally distant from the value on every row */
+.bk-val.r.c5 .amt { display:inline-block; width:116px; text-align:right; }
+.bk-val.r.c4 .amt { display:inline-block; width:42px; text-align:right; }
+.bk-val.r .tag-s { min-width:82px; justify-content:center; }
 
 /* mini range/heat bar under the recovery band — spans the full cell so it runs
    out to the right edge of the row (past the Confirmed chip above it) */

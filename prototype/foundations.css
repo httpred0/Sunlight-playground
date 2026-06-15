@@ -278,6 +278,13 @@ html[data-theme="light"] .bar.case-st, html[data-theme="light"] .sw.case-st,
 html[data-theme="light"] .bar.case-pc, html[data-theme="light"] .sw.case-pc { background:#e6c074; }
 /* Book recovery-band mini bar: solid bright gold (was a viz-2 -> accent gradient) */
 html[data-theme="light"] .meta-bar i { background:#e6c074; }
+/* Book hero eyebrow ("Recoverable across the book") reads ink, not gold */
+html[data-theme="light"] .ex-eyebrow { color:var(--c-text); }
+/* Entity strength swatches use the same bright gold as the "by exposure" bars */
+html[data-theme="light"] .bk-swatch { background:#e6c074; }
+html[data-theme="light"] .bk-swatch.none { background:var(--c-line-2); }
+/* "Confirmed" status chip (.tag-s.low) uses the same green as the +delta chip */
+html[data-theme="light"] .tag-s.low { color:#15803d; background:rgba(22,163,74,.15); border-color:rgba(22,163,74,.48); }
 /* its gauges were baked dark (track #18221d, ivory text) — theme for light */
 html[data-theme="light"] .dial path[stroke="#18221d"],
 html[data-theme="light"] .dial circle[stroke="#18221d"] { stroke:var(--c-surface-3); }
