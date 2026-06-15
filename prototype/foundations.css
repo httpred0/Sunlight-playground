@@ -165,8 +165,10 @@ html[data-theme="light"] .side-index .row:hover { background:var(--c-hover); }
 html[data-theme="light"] .kpi-card.hero .val { color:var(--c-text); }
 /* Delta chips: neutral recessed pill, trend value carries the color, label is quiet */
 html[data-theme="light"] .kpi-card .delta { background:var(--c-surface-2); border-color:var(--c-line); color:var(--c-dim); }
-html[data-theme="light"] .kpi-card .delta.up .dv { color:var(--sem-success); }
-html[data-theme="light"] .kpi-card .delta.down .dv { color:var(--sem-error); }
+html[data-theme="light"] .kpi-card .delta.up { background:rgba(31,138,84,.10); border-color:rgba(31,138,84,.30); }
+html[data-theme="light"] .kpi-card .delta.up .dv { color:#1f8a54; }
+html[data-theme="light"] .kpi-card .delta.down { background:rgba(184,64,56,.09); border-color:rgba(184,64,56,.28); }
+html[data-theme="light"] .kpi-card .delta.down .dv { color:#b0413a; }
 html[data-theme="light"] .kpi-card .delta.flat .dv { color:var(--c-dim); }
 html[data-theme="light"] .kpi-card .delta .wk { color:var(--c-faint); opacity:1; }
 /* Universe map: the SVG labels are baked ivory (dark-mode) — re-fill for light */
