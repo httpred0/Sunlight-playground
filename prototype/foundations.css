@@ -281,6 +281,10 @@ html[data-theme="light"] .bk-swatch { background:#e6c074; }
 html[data-theme="light"] .bk-swatch.none { background:var(--c-line-2); }
 /* "Confirmed" status chip (.tag-s.low) uses the same green as the +delta chip */
 html[data-theme="light"] .tag-s.low { color:#15803d; background:rgba(22,163,74,.15); border-color:rgba(22,163,74,.48); }
+/* Opportunities gold meters: solid bright gold (were viz-2 -> accent gradient /
+   deep accent): conviction bars + the risk-adjusted deploy bar. */
+html[data-theme="light"] .gbar .gt i { background:#e6c074; }
+html[data-theme="light"] .deploy-bars .b .track i.adj { background:#e6c074; }
 /* its gauges were baked dark (track #18221d, ivory text) — theme for light */
 html[data-theme="light"] .dial path[stroke="#18221d"],
 html[data-theme="light"] .dial circle[stroke="#18221d"] { stroke:var(--c-surface-3); }
