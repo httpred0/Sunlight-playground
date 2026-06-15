@@ -113,3 +113,9 @@
 .bar.dash { background:var(--c-line-2); height:3px; opacity:.6; }
 
 @media (max-width:1180px){ .bk-exec { grid-template-columns:1fr; } }
+/* mobile: the 40-bar exposure chart scrolls horizontally at a readable bar width
+   instead of squashing into an illegible cluster */
+@media (max-width:640px){
+  .bk-bars { overflow-x:auto; overflow-y:hidden; }
+  .bk-bars .bar-col { flex:0 0 42px; }
+}
