@@ -252,7 +252,7 @@ function renderTokens(group){
     m.appendChild(el('div','x-sub','Material Symbols Outlined, referenced by name as a set. <span class="mono">&lt;span class="mi"&gt;name&lt;/span&gt;</span> · inherits currentColor.'));
     const wrap=el('div','x-tok');
     const I=DATA.icons||{navigation:[],ui:[]};
-    const sets=[['Navigation',I.navigation||[]],['UI',I.ui||[]]];
+    const sets=[['Navigation',I.navigation||[]],['UI',I.ui||[]],['Metric / KPI',I.metric||[]]];
     sets.forEach(([title,arr])=>{
       if(!arr.length) return;
       const sec=el('div','x-sec'); sec.appendChild(el('h2',null,title));

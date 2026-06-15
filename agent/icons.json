@@ -18,15 +18,23 @@
   ],
 
   "ui": [
-    { "name": "menu",            "use": "rail collapse / brand" },
-    { "name": "search",          "use": "command search" },
-    { "name": "calendar_today",  "use": "period dropdown" },
-    { "name": "expand_more",     "use": "dropdown / sort caret" },
-    { "name": "trending_up",     "use": "delta · vs last wk" },
-    { "name": "info",            "use": "info affordance (single color, currentColor)" },
-    { "name": "account_circle",  "use": "profile menu" },
-    { "name": "logout",          "use": "sign out → login" }
+    { "name": "menu",           "use": "masthead toggle — nav closed",    "on": "discover · .mast-toggle .ic-open" },
+    { "name": "menu_open",      "use": "masthead toggle — nav open",      "on": "discover · .mast-toggle .ic-close" },
+    { "name": "calendar_today", "use": "period dropdown",                 "on": "discover · .period-btn .cal" },
+    { "name": "expand_more",    "use": "dropdown / sort caret (rotates open)", "on": "discover · .period-btn .cv, .filt .cv" },
+    { "name": "info",           "use": "info affordance (currentColor, single color)", "on": "discover · .fc-alert, .hb-sub" },
+    { "name": "person",         "use": "profile avatar (in bordered badge)", "on": "discover · .rail .ravatar" },
+    { "name": "logout",         "use": "sign out → login",                "on": "discover · profile menu" }
   ],
 
-  "notes": "Material Symbols renders as ligature text if the web font is blocked (e.g. a sandboxed preview without network). In a real browser it shows the glyph. The set is intentionally small — add a name here before using it on a page."
+  "metric": [
+    { "name": "grid_view",     "use": "KPI · Matters tracked",   "on": "discover · .kpi-card .ic" },
+    { "name": "balance",       "use": "KPI · Legal theories",    "on": "discover · .kpi-card .ic" },
+    { "name": "payments",      "use": "KPI · Modeled exposure",  "on": "discover · .kpi-card .ic" },
+    { "name": "description",   "use": "KPI · Evidence artifacts","on": "discover · .kpi-card .ic" },
+    { "name": "trending_up",   "use": "delta · positive change", "on": "discover · .kpi-card .delta.up .dv" },
+    { "name": "trending_flat", "use": "delta · no change",       "on": "discover · .kpi-card .delta.flat .dv" }
+  ],
+
+  "notes": "All discover icons are now Material Symbols; only data-viz (sparklines, the universe scatter, the dial gauges) and brand/company logos remain SVG/img — a font glyph can't draw a chart. Material Symbols renders as ligature text if the web font is blocked (sandboxed preview without network); in a real browser it shows the glyph. The set is intentionally small — add a name here before using it on a page."
 }
