@@ -37,13 +37,20 @@
     var menu = profile.querySelector('.profile-menu');
     if (menu) menu.addEventListener('click', function (e) { e.stopPropagation(); });
     document.addEventListener('click', function () { profile.classList.remove('open'); });
+    // theme: reflect the persisted choice on load, persist it on toggle
+    var isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    if (isLight) profile.classList.add('light');
     var theme = profile.querySelector('.pm-theme');
-    if (theme) theme.addEventListener('click', function () {
-      profile.classList.toggle('light');
-      var light = profile.classList.contains('light');
-      document.documentElement.setAttribute('data-theme', light ? 'light' : 'dark');
-      var lbl = theme.querySelector('span'); if (lbl) lbl.textContent = light ? 'Light mode' : 'Dark mode';
-    });
+    if (theme) {
+      var lbl0 = theme.querySelector('span'); if (lbl0) lbl0.textContent = isLight ? 'Light mode' : 'Dark mode';
+      theme.addEventListener('click', function () {
+        profile.classList.toggle('light');
+        var light = profile.classList.contains('light');
+        document.documentElement.setAttribute('data-theme', light ? 'light' : 'dark');
+        var lbl = theme.querySelector('span'); if (lbl) lbl.textContent = light ? 'Light mode' : 'Dark mode';
+        try { localStorage.setItem('sunlight-theme', light ? 'light' : 'dark'); } catch (e) {}
+      });
+    }
     var items = profile.querySelectorAll('.pm-item');
     var logout = items[items.length - 1];
     if (logout && /log\s?out/i.test(logout.textContent)) logout.addEventListener('click', function () { window.location.href = './login.html'; });
