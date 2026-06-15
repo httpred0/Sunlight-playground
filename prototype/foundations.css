@@ -110,7 +110,7 @@ body.con { color: var(--c-text); }
 html[data-theme="light"] {
   /* surfaces: ivory paper, with real separation between bg / card / inset */
   --c-bg:        #fffdfa;   /* page — warm ivory paper */
-  --c-surface:   #fefcf8;   /* cards — warm off-white (not pure white), float above the page */
+  --c-surface:   #fffefc;   /* cards — warm off-white (not pure white), float above the page */
   --c-surface-2: #f7f6f3;   /* recessed panels / fields / icon badges (soft neutral) */
   --c-surface-3: #ebe7df;   /* tracks / insets (deepest tone) */
   --c-line:      #ebe8e1;   /* card + element strokes (soft warm-grey) */
@@ -124,7 +124,7 @@ html[data-theme="light"] {
   --c-accent-hover:#946812;
   --c-rail:      #ece3d2;    /* rail slightly darker than page for definition */
   --c-ink-deep:  #fffdfa;    /* masthead / ticker — light topbar */
-  --c-panel:     #fefcf8;
+  --c-panel:     #fffefc;
   --c-stage-1:   #f3ece0;
   --c-stage-2:   #e9e0d0;
   --c-bg-glow:   #fffdf7;
@@ -252,8 +252,8 @@ html[data-theme="light"] .explainer {
    panels carry the (slightly darker) stroke so they read as contained. Lift is
    kept subtle. */
 html[data-theme="light"] .floatcard {
-  --c-panel:#fefcfa;   /* this card + its inner panels sit a touch lighter than the page cards */
-  background:#fefcfa;
+  --c-panel:#fffefe;   /* this card + its inner panels sit a touch lighter than the page cards */
+  background:#fffefe;
   border:1px solid var(--c-line);
   box-shadow:0 1px 2px rgba(28,32,38,.05), 0 6px 16px -8px rgba(28,32,38,.09), 0 16px 32px -22px rgba(28,32,38,.11);
 }
