@@ -108,7 +108,7 @@ body.con { color: var(--c-text); }
 html[data-theme="light"] {
   /* surfaces: ivory paper, with real separation between bg / card / inset */
   --c-bg:        #fcf8f2;   /* page — warm ivory paper */
-  --c-surface:   #fefdfa;   /* cards — warm off-white (not pure white), float above the page */
+  --c-surface:   #fefcfa;   /* cards — warm off-white (not pure white), float above the page */
   --c-surface-2: #f7f6f3;   /* recessed panels / fields / icon badges (soft neutral) */
   --c-surface-3: #ebe7df;   /* tracks / insets (deepest tone) */
   --c-line:      #f3f2ee;   /* card + element strokes (soft warm-grey) */
@@ -122,7 +122,7 @@ html[data-theme="light"] {
   --c-accent-hover:#946812;
   --c-rail:      #ece3d2;    /* rail slightly darker than page for definition */
   --c-ink-deep:  #fdf9f3;    /* masthead / ticker — light topbar */
-  --c-panel:     #fefdfa;
+  --c-panel:     #fefcfa;
   --c-stage-1:   #f3ece0;
   --c-stage-2:   #e9e0d0;
   --c-bg-glow:   #fffdf7;
