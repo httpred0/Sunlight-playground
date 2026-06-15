@@ -9,6 +9,20 @@
     if (el) { e.preventDefault(); return go(el.getAttribute('data-href')); }
   });
 
+  // Marquee: constant scroll speed regardless of page content. The CSS animates
+  // the track translateX(0 -> -50%) over a fixed time, so a wider track (more
+  // items) would scroll faster. Set the duration from the measured width instead.
+  var TICKER_PX_PER_SEC = 55;
+  function syncTickers() {
+    document.querySelectorAll('.ticker .track').forEach(function (tr) {
+      var oneCopy = tr.scrollWidth / 2; // content is duplicated; the loop = one copy (-50%)
+      if (oneCopy > 0) tr.style.animationDuration = (oneCopy / TICKER_PX_PER_SEC) + 's';
+    });
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(syncTickers);
+  syncTickers();
+  window.addEventListener('resize', syncTickers);
+
   // Affordances
   ['.stage .node', '[data-href]'].forEach(function (sel) {
     document.querySelectorAll(sel).forEach(function (n) { n.style.cursor = 'pointer'; });
