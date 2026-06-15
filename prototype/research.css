@@ -65,3 +65,11 @@
 
 @media (max-width:1180px){ .theory-grid { grid-template-columns:1fr; } .ex-cols { grid-template-columns:1fr; gap:30px; } }
 @media (max-width:760px){ .cat-hero h1 { font-size:42px; } }
+@media (max-width:640px){
+  .explainer { padding:22px 20px; }
+  .ex-cols { gap:24px; }
+  .ex-col h2 { font-size:25px; }
+  .ex-row { grid-template-columns:1fr; gap:5px; }   /* label above value */
+  .ex-stats { flex-wrap:wrap; gap:14px 28px; }
+  .cat-hero h1 { font-size:34px; }
+}
