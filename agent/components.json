@@ -3,8 +3,8 @@
     "name": "Sunlight Design System — Component Catalog",
     "description": "Tiered catalog for the Sunlight intelligence prototype (the 'console tier' on the token layer). Three tiers — atom (a single primitive shown with ALL its variants), molecule (a few atoms composed), organism (a full composed block / page region). Atoms carry a `variants` array of real-markup snippets the explorer renders as a gallery. Molecules/organisms carry `composes` (atom/molecule ids they're built from). Pair with tokens.json.",
     "tiers": { "atom": "indivisible primitive + all variants", "molecule": "small composition of atoms", "organism": "full block / region" },
-    "stylesheets": ["prototype/tokens.css", "prototype/elite.css", "prototype/console.css (console tier — primary)", "prototype/foundations.css (type/elevation/semantic/icons/light)", "prototype/dossier.css (entity dossier)", "prototype/book.css (the book — portfolio)", "prototype/research.css (research — theory catalog)", "prototype/opportunities.css (opportunities — command center)"],
-    "pages": ["discover (dashboard)", "login", "dossier (entity dossier)", "book (the book — full portfolio table)", "research (the theory catalog)", "opportunities (command center — Desk/Intake/Market/Sources)"],
+    "stylesheets": ["prototype/tokens.css", "prototype/elite.css", "prototype/console.css (console tier — primary)", "prototype/foundations.css (type/elevation/semantic/icons/light)", "prototype/dossier.css (entity dossier)", "prototype/book.css (the book — portfolio)", "prototype/research.css (research — theory catalog)", "prototype/opportunities.css (opportunities — command center)", "prototype/refinery.css (refinery — review queue)"],
+    "pages": ["discover (dashboard)", "login", "dossier (entity dossier)", "book (the book — full portfolio table)", "research (the theory catalog)", "opportunities (command center — Desk/Intake/Market/Sources)", "refinery (review queue — refinement pipeline)"],
     "scripts": ["prototype/nav.js ([data-href])", "discover.html inline (node-select, filters, dropdowns, hot-board hover)"]
   },
 
@@ -483,6 +483,19 @@
       "states": ["tab active (.cc-tab.on / .cc-panel.on)"],
       "interactions": ["tab switch (inline JS toggles panels)"],
       "tokens": ["--c-accent active tab", "--c-surface cards"], "pages": "opportunities" },
+
+    { "id": "revision-row", "name": "Revision Row", "tier": "molecule",
+      "role": "One append-only history entry — status chip · matter/scope · what changed · author · date, with a revert action on prior snapshots.",
+      "anatomy": [".rq-row(.snapshot) > .rq-st(.published/.superseded/.original) + .rq-matter(.m/.sc) + .rq-change + .rq-author + .rq-date + .rq-act(.rq-revert)"],
+      "composes": ["chip"],
+      "notes": "Status chips: published (--s-low sage), superseded (--s-norm slate), Original state (ghost outline). Snapshot rows get a faint tint + Revert to this.",
+      "tokens": ["--s-low/--s-norm status", "mono scope/author/date", "--c-accent revert"], "pages": "refinery" },
+
+    { "id": "review-queue", "name": "Review Queue (Refinery)", "tier": "organism",
+      "role": "The Refinery page — refinement-pipeline review queue: editorial hero, pending-drafts state, and the append-only revision history table with revert.",
+      "anatomy": [".rf-hero(.eye/h1/.intro/.note) + .rf-empty (pending) + .rq-table(.rq-head + .rq-row…)"],
+      "composes": ["revision-row", "chip", "section-header"],
+      "tokens": ["Sora display hero", "--c-surface table", "tag-s status chips"], "pages": "refinery" },
 
     { "id": "login", "name": "Login", "tier": "organism",
       "role": "Auth split screen — brand panel + sign-in card.",

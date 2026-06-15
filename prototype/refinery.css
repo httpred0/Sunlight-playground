@@ -1,0 +1,50 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   SUNLIGHT · Refinery — the refinement pipeline / review queue. Editorial hero,
+   pending-drafts empty state, and an append-only revision history table with
+   status chips + revert. Token-driven; reuses tag-s chips.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* editorial hero */
+.rf-hero { padding:30px 0 22px; max-width:760px; }
+.rf-hero .eye { font-family:var(--font-family-serif); font-style:italic; font-size:var(--fs-h3); color:var(--c-faint); }
+.rf-hero h1 { margin:6px 0 0; font-family:var(--font-family-serif); font-weight:var(--fw-bold); font-size:52px; line-height:1.04; letter-spacing:var(--tracking-tight); color:var(--c-text); }
+.rf-hero .intro { margin-top:16px; font-size:var(--fs-body); line-height:1.65; color:var(--c-dim); }
+.rf-hero .note { margin-top:12px; font-family:var(--font-family-serif); font-style:italic; font-size:var(--fs-body-sm); color:var(--c-faint); }
+
+/* section eyebrow */
+.rf-eye { font-family:var(--font-family-serif); font-style:italic; font-size:var(--fs-title); color:var(--c-faint); margin:30px 0 14px; }
+
+/* pending drafts — empty state */
+.rf-empty { background:var(--c-surface); border:1px solid var(--c-line); border-radius:var(--r-card); box-shadow:var(--c-shadow); padding:26px 24px; color:var(--c-dim); font-size:var(--fs-body); }
+
+/* history table */
+.rq-table { background:var(--c-surface); border:1px solid var(--c-line); border-radius:var(--r-card); box-shadow:var(--c-shadow); overflow:hidden; margin-bottom:48px; }
+.rq-row, .rq-head { display:grid; grid-template-columns:118px minmax(170px,1fr) minmax(0,1.5fr) 170px 150px 96px; gap:16px; align-items:center; padding:0 22px; }
+.rq-head { height:42px; border-bottom:1px solid var(--c-line); }
+.rq-head span { font-family:var(--font-family-base); font-size:var(--fs-overline); font-weight:var(--fw-semibold); letter-spacing:var(--tracking-caps); text-transform:uppercase; color:var(--c-faint); }
+.rq-row { min-height:60px; border-bottom:1px solid var(--c-line); transition:background .14s; }
+.rq-row:last-child { border-bottom:0; }
+.rq-row:hover { background:var(--c-surface-2); }
+.rq-row.snapshot { background:rgba(236,228,214,.025); }
+
+.rq-matter .m { font-size:var(--fs-body-sm); font-weight:var(--fw-medium); color:var(--c-text); }
+.rq-matter .sc { font-family:var(--font-family-monospace); font-size:var(--fs-caption); color:var(--c-faint); margin-top:3px; }
+.rq-change { font-size:var(--fs-body-sm); color:var(--c-dim); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.rq-change.dim { color:var(--c-faint); }
+.rq-author { font-family:var(--font-family-monospace); font-size:var(--fs-caption); color:var(--c-dim); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.rq-date { font-family:var(--font-family-monospace); font-size:var(--fs-caption); color:var(--c-dim); white-space:nowrap; }
+.rq-act { text-align:right; }
+.rq-revert { font-size:var(--fs-caption); color:var(--c-accent); cursor:pointer; white-space:nowrap; }
+.rq-revert:hover { text-decoration:underline; }
+
+/* status chips — published (live) / superseded (replaced) / original (baseline) */
+.rq-st { display:inline-flex; align-items:center; height:22px; padding:0 9px; border-radius:var(--r-sm); font-size:var(--fs-caption); font-weight:var(--fw-medium); white-space:nowrap; }
+.rq-st.published  { color:var(--s-low-fg);  background:var(--s-low-bg);  border:1px solid var(--s-low-bd); }
+.rq-st.superseded { color:var(--s-norm-fg); background:var(--s-norm-bg); border:1px solid var(--s-norm-bd); }
+.rq-st.original   { color:var(--c-faint);   background:transparent;      border:1px solid var(--c-line-2); }
+
+@media (max-width:1180px){
+  .rq-row, .rq-head { grid-template-columns:110px minmax(150px,1fr) minmax(0,1.3fr) 90px; }
+  .rq-head .h-author, .rq-head .h-date, .rq-author, .rq-date { display:none; }
+}
+@media (max-width:760px){ .rf-hero h1 { font-size:38px; } }

@@ -81,7 +81,7 @@
 </div>
 
 <script>
-const PAGE = { discover:'discover.html', login:'login.html', dossier:'dossier.html', book:'book.html', research:'research.html', opportunities:'opportunities.html', all:'discover.html' };
+const PAGE = { discover:'discover.html', login:'login.html', dossier:'dossier.html', book:'book.html', research:'research.html', opportunities:'opportunities.html', refinery:'refinery.html', all:'discover.html' };
 function pageFor(p){ const w=String(p||'discover').toLowerCase().replace(/[^a-z ].*/,'').trim().split(' ')[0]; return PAGE[w]||'discover.html'; }
 // dashboard-embedded components -> isolate the real element by selector (specimen extractor);
 // standalone-page components fall through to a full-page preview.
@@ -94,7 +94,8 @@ const SPECIMEN={ rail:'.rail', masthead:'.masthead', 'universe-scatter':'.stage'
   'portfolio-table':'.book-table', 'book-row':'.bk-row',
   'book-summary':'.bk-exec', 'recoverable-summary':'.exec-a', 'assessment-summary':'.exec-b', 'exposure-chart':'.bk-chart-card',
   'catalog-hero':'.cat-hero', 'explainer-panel':'.explainer', 'theory-card':'.theory-card', 'catalog-footer':'.cat-foot',
-  'matter-hero':'.op-hero', 'conviction-panel':'.conv-cols', 'scorer':'.intake-grid', 'market-aggregate':'.mkt-stats', 'source-registry':'.signal-lane' };
+  'matter-hero':'.op-hero', 'conviction-panel':'.conv-cols', 'scorer':'.intake-grid', 'market-aggregate':'.mkt-stats', 'source-registry':'.signal-lane',
+  'revision-row':'.rq-row' };
 function hex(v){ const m=String(v).match(/#[0-9a-fA-F]{3,8}|rgba?\([^)]+\)/); return m?m[0]:'transparent'; }
 const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;};
 
@@ -202,7 +203,7 @@ function compLink(id){ const c=DATA.components.find(x=>x.id===id); return c
   : '<span class="x-pill">'+esc(id)+'</span>'; }
 function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 function galleryDoc(variants, theme){
-  const css=['../tokens/css/index.css','../prototype/elite.css','../prototype/console.css','../prototype/foundations.css','../prototype/dossier.css','../prototype/book.css','../prototype/research.css','../prototype/opportunities.css']
+  const css=['../tokens/css/index.css','../prototype/elite.css','../prototype/console.css','../prototype/foundations.css','../prototype/dossier.css','../prototype/book.css','../prototype/research.css','../prototype/opportunities.css','../prototype/refinery.css']
     .map(h=>'<link rel="stylesheet" href="'+h+'">').join('');
   const ms='<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">';
   const cells=variants.map(v=>'<div class="vcell"><span class="vlabel">'+esc(v.name)+'</span><div class="vbody">'+v.html+'</div></div>').join('');

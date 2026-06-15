@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Refinery · Review queue · Sunlight</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+  <link rel="stylesheet" href="./tokens.css" />
+  <link rel="stylesheet" href="./elite.css" />
+  <link rel="stylesheet" href="./console.css" />
+  <link rel="stylesheet" href="./foundations.css" />
+  <link rel="stylesheet" href="./refinery.css" />
+</head>
+<body class="con">
+  <div class="shell">
+  <aside class="rail">
+    <div class="railtop">
+      <a class="mark" href="./discover.html" title="Sunlight"><img class="mk-icon" src="./assets/brand/app-icon.png" alt="Sunlight" /><img class="mk-word" src="./assets/brand/logo-white.svg" alt="Sunlight" /></a>
+    </div>
+    <nav class="rnav">
+      <a href="./discover.html" title="The Universe"><span class="mi">scatter_plot</span><span class="rl-label">The Universe</span></a>
+      <a href="./book.html" title="The Book"><span class="mi">menu_book</span><span class="rl-label">The Book</span></a>
+      <a href="./research.html" title="Research"><span class="mi">manage_search</span><span class="rl-label">Research</span></a>
+      <a href="./opportunities.html" title="Opportunities"><span class="mi">target</span><span class="rl-label">Opportunities</span></a>
+      <a href="./refinery.html" aria-current="true" title="Refinery"><span class="mi">published_with_changes</span><span class="rl-label">Refinery</span></a>
+      <a href="#" title="Evidence"><span class="mi">description</span><span class="rl-label">Evidence</span></a>
+    </nav>
+    <div class="rspace"></div>
+    <div class="profile">
+      <div class="ravatar" title="Profile"><span class="rav-ic"><span class="mi">person</span></span><span class="rl-label">Profile</span></div>
+      <div class="profile-menu">
+        <button class="pm-item pm-theme" type="button"><span>Dark mode</span><span class="pm-switch"></span></button>
+        <div class="pm-sep"></div>
+        <button class="pm-item" type="button"><span>Log out</span><span class="mi" style="font-size:16px">logout</span></button>
+      </div>
+    </div>
+  </aside>
+  <div class="shell-main">
+    <header class="masthead">
+      <div class="mast-row">
+        <button class="mast-toggle" aria-label="Toggle menu" onclick="this.closest('.shell').classList.toggle('nav-open')"><span class="mi ic-open">menu</span><span class="mi ic-close">menu_open</span></button>
+        <div class="search">Ask Sunlight, or check a revision…</div>
+        <div class="ticker">
+          <div class="track">
+            <span class="it"><b>DePaul University</b> <span class="th">dominated-ppo</span> <span class="amt">published</span></span>
+            <span class="it"><b>NVIDIA</b> <span class="th">dominated-ppo</span> <span class="amt">published</span></span>
+            <span class="it"><b>Whole Foods Market</b> <span class="th">voluntary-commissions</span> <span class="amt">published</span></span>
+            <span class="it"><b>DePaul University</b> <span class="th">dominated-ppo</span> <span class="amt">published</span></span>
+            <span class="it"><b>NVIDIA</b> <span class="th">dominated-ppo</span> <span class="amt">published</span></span>
+            <span class="it"><b>Whole Foods Market</b> <span class="th">voluntary-commissions</span> <span class="amt">published</span></span>
+          </div>
+        </div>
+        <button class="btn btn--primary btn--sm" data-href="#" style="flex:0 0 auto">Run pipeline</button>
+      </div>
+    </header>
+
+    <div class="wrap wrap-wide">
+
+      <!-- editorial hero -->
+      <div class="rf-hero">
+        <div class="eye">Refinement pipeline</div>
+        <h1>Review queue</h1>
+        <p class="intro">Draft revisions composed by the pipeline await approval. Approving publishes the revision and projects it into the serving data; any prior state can be re-published from the history below.</p>
+        <p class="note">Visible to the whole team during beta — becomes admin-only when app grants go live.</p>
+      </div>
+
+      <!-- pending drafts -->
+      <div class="rf-eye">Pending drafts (0)</div>
+      <div class="rf-empty">No pending drafts.</div>
+
+      <!-- history -->
+      <div class="rf-eye">History (latest 20) — append-only; revert re-publishes a prior snapshot</div>
+      <div class="rq-table">
+        <div class="rq-head"><span>Status</span><span>Matter / scope</span><span>What changed</span><span class="h-author">Author</span><span class="h-date">Date</span><span></span></div>
+
+        <div class="rq-row"><div><span class="rq-st published">published</span></div><div class="rq-matter"><div class="m">DePaul University</div><div class="sc">theory:dominated-ppo</div></div><div class="rq-change">Modeled damages: +chart figures</div><div class="rq-author">team@sunlight.local</div><div class="rq-date">Jun 14, 2026, 04:08</div><div class="rq-act"></div></div>
+
+        <div class="rq-row"><div><span class="rq-st published">published</span></div><div class="rq-matter"><div class="m">NVIDIA</div><div class="sc">theory:dominated-ppo</div></div><div class="rq-change">Modeled damages: +chart figures</div><div class="rq-author">Pipeline · exhibit-backfill</div><div class="rq-date">Jun 12, 2026, 13:51</div><div class="rq-act"></div></div>
+
+        <div class="rq-row snapshot"><div><span class="rq-st original">Original state</span></div><div class="rq-matter"><div class="m">NVIDIA</div><div class="sc">theory:dominated-ppo</div></div><div class="rq-change dim">captured automatically before publish</div><div class="rq-author">System (baseline)</div><div class="rq-date">Jun 12, 2026, 13:51</div><div class="rq-act"><span class="rq-revert">Revert to this</span></div></div>
+
+        <div class="rq-row"><div><span class="rq-st published">published</span></div><div class="rq-matter"><div class="m">Whole Foods Market</div><div class="sc">theory:voluntary-commissions</div></div><div class="rq-change">Modeled damages: +chart figures</div><div class="rq-author">Pipeline · exhibit-backfill</div><div class="rq-date">Jun 12, 2026, 13:50</div><div class="rq-act"></div></div>
+
+        <div class="rq-row snapshot"><div><span class="rq-st original">Original state</span></div><div class="rq-matter"><div class="m">Whole Foods Market</div><div class="sc">theory:voluntary-commissions</div></div><div class="rq-change dim">captured automatically before publish</div><div class="rq-author">System (baseline)</div><div class="rq-date">Jun 12, 2026, 13:50</div><div class="rq-act"><span class="rq-revert">Revert to this</span></div></div>
+
+        <div class="rq-row"><div><span class="rq-st published">published</span></div><div class="rq-matter"><div class="m">Verizon</div><div class="sc">theory:dominated-ppo</div></div><div class="rq-change">Domination scope: +chart figures · Modeled damages</div><div class="rq-author">Pipeline · exhibit-backfill</div><div class="rq-date">Jun 12, 2026, 13:49</div><div class="rq-act"></div></div>
+
+        <div class="rq-row snapshot"><div><span class="rq-st superseded">superseded</span></div><div class="rq-matter"><div class="m">DePaul University</div><div class="sc">theory:dominated-ppo</div></div><div class="rq-change dim">Modeled damages: +chart figures</div><div class="rq-author">Pipeline · exhibit-backfill</div><div class="rq-date">Jun 12, 2026, 13:49</div><div class="rq-act"><span class="rq-revert">Revert to this</span></div></div>
+
+        <div class="rq-row snapshot"><div><span class="rq-st original">Original state</span></div><div class="rq-matter"><div class="m">DePaul University</div><div class="sc">theory:dominated-ppo</div></div><div class="rq-change dim">captured automatically before publish</div><div class="rq-author">System (baseline)</div><div class="rq-date">Jun 12, 2026, 13:49</div><div class="rq-act"><span class="rq-revert">Revert to this</span></div></div>
+
+        <div class="rq-row"><div><span class="rq-st published">published</span></div><div class="rq-matter"><div class="m">Stagwell</div><div class="sc">theory:voluntary-commissions</div></div><div class="rq-change">Excess over benchmark: +chart figures</div><div class="rq-author">Pipeline · exhibit-backfill</div><div class="rq-date">Jun 12, 2026, 13:49</div><div class="rq-act"></div></div>
+
+        <div class="rq-row"><div><span class="rq-st published">published</span></div><div class="rq-matter"><div class="m">Salesforce</div><div class="sc">theory:dominated-ppo</div></div><div class="rq-change">Modeled damages: +chart figures</div><div class="rq-author">Pipeline · exhibit-backfill</div><div class="rq-date">Jun 12, 2026, 13:49</div><div class="rq-act"></div></div>
+
+        <div class="rq-row"><div><span class="rq-st published">published</span></div><div class="rq-matter"><div class="m">Sony</div><div class="sc">theory:dominated-ppo</div></div><div class="rq-change">Domination scope: +chart figures · Modeled damages</div><div class="rq-author">Pipeline · exhibit-backfill</div><div class="rq-date">Jun 12, 2026, 13:49</div><div class="rq-act"></div></div>
+
+        <div class="rq-row"><div><span class="rq-st published">published</span></div><div class="rq-matter"><div class="m">Visa</div><div class="sc">theory:dominated-ppo</div></div><div class="rq-change">Domination scope: +chart figures · Modeled damages</div><div class="rq-author">Pipeline · exhibit-backfill</div><div class="rq-date">Jun 12, 2026, 13:49</div><div class="rq-act"></div></div>
+
+        <div class="rq-row"><div><span class="rq-st published">published</span></div><div class="rq-matter"><div class="m">US Bancorp</div><div class="sc">theory:dominated-ppo</div></div><div class="rq-change">Modeled damages: +chart figures</div><div class="rq-author">Pipeline · exhibit-backfill</div><div class="rq-date">Jun 12, 2026, 13:49</div><div class="rq-act"></div></div>
+
+        <div class="rq-row"><div><span class="rq-st published">published</span></div><div class="rq-matter"><div class="m">Universal Health Services</div><div class="sc">theory:voluntary-commissions</div></div><div class="rq-change">Premium base: +chart figures · Commission rate</div><div class="rq-author">Pipeline · exhibit-backfill</div><div class="rq-date">Jun 12, 2026, 13:49</div><div class="rq-act"></div></div>
+
+        <div class="rq-row"><div><span class="rq-st published">published</span></div><div class="rq-matter"><div class="m">Allegis Group</div><div class="sc">theory:voluntary-commissions</div></div><div class="rq-change">Premium base: +chart figures · Commission rate</div><div class="rq-author">Pipeline · exhibit-backfill</div><div class="rq-date">Jun 12, 2026, 13:49</div><div class="rq-act"></div></div>
+
+        <div class="rq-row"><div><span class="rq-st published">published</span></div><div class="rq-matter"><div class="m">National Medical Care</div><div class="sc">theory:voluntary-commissions</div></div><div class="rq-change">Commission rate: +chart figures · Modeled damages</div><div class="rq-author">Pipeline · exhibit-backfill</div><div class="rq-date">Jun 12, 2026, 13:49</div><div class="rq-act"></div></div>
+
+        <div class="rq-row"><div><span class="rq-st published">published</span></div><div class="rq-matter"><div class="m">Amedisys</div><div class="sc">theory:voluntary-commissions</div></div><div class="rq-change">Commission rate: +chart figures · Modeled damages</div><div class="rq-author">Pipeline · exhibit-backfill</div><div class="rq-date">Jun 12, 2026, 13:49</div><div class="rq-act"></div></div>
+
+        <div class="rq-row"><div><span class="rq-st published">published</span></div><div class="rq-matter"><div class="m">Wayne Farms</div><div class="sc">theory:voluntary-commissions</div></div><div class="rq-change">Modeled damages: +chart figures</div><div class="rq-author">Pipeline · exhibit-backfill</div><div class="rq-date">Jun 12, 2026, 13:48</div><div class="rq-act"></div></div>
+
+        <div class="rq-row"><div><span class="rq-st published">published</span></div><div class="rq-matter"><div class="m">Steward Health Care</div><div class="sc">theory:voluntary-commissions</div></div><div class="rq-change">Commission rate: +chart figures · Modeled damages</div><div class="rq-author">Pipeline · exhibit-backfill</div><div class="rq-date">Jun 12, 2026, 13:48</div><div class="rq-act"></div></div>
+
+        <div class="rq-row"><div><span class="rq-st published">published</span></div><div class="rq-matter"><div class="m">Tata America International</div><div class="sc">theory:voluntary-commissions</div></div><div class="rq-change">Commission rate: +chart figures · Excess over benchmark</div><div class="rq-author">Pipeline · exhibit-backfill</div><div class="rq-date">Jun 12, 2026, 13:48</div><div class="rq-act"></div></div>
+
+      </div>
+    </div>
+  </div>
+  </div>
+  <script src="./nav.js"></script>
+</body>
+</html>
