@@ -301,7 +301,7 @@
 
     { "id": "exposure-chart", "name": "Exposure Bar Chart", "tier": "molecule",
       "role": "'The book, by exposure' — descending value bars colored by case (gold ramp / grey), value labels, truncated entity ticks, legend.",
-      "anatomy": [".bk-chart > .ch-head(.ch-eyebrow + .ch-legend) + .bk-bars > .bar-col(.bv + .bar.case-* + .bx)"],
+      "anatomy": [".bk-chart-card > .ch-head(.ch-title [matches the side-index .sh h3] + .ch-legend) + .bk-bars > .bar-col(.bv + .bar.case-* + .bx)"],
       "composes": ["section-header"],
       "notes": "Case→shade: open-and-shut (gold), strong (.78), partial class (.52), no case (grey); no-exposure entries render as dashes.",
       "tokens": ["--c-accent ramp (opacity-stepped)", "--c-line-2 no-case", "mono labels"], "pages": "book" },

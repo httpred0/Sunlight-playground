@@ -88,7 +88,7 @@
 /* Row 2 — exposure bar chart (full-width hero) */
 .bk-chart-card { background:var(--c-surface); border:1px solid var(--c-line); border-radius:var(--r-card); box-shadow:var(--c-shadow); padding:24px 30px 22px; margin-bottom:26px; }
 .ch-head { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:22px; }
-.ch-eyebrow { font-family:var(--font-family-serif); font-style:italic; font-size:var(--fs-h3); color:var(--c-faint); }
+.ch-title { font-family:var(--font-family-base); font-size:var(--fs-title); font-weight:var(--fw-semibold); color:var(--c-text); }
 .ch-legend { display:flex; align-items:center; gap:18px; flex-wrap:wrap; }
 .ch-legend .lg { display:inline-flex; align-items:center; gap:7px; font-size:var(--fs-caption); color:var(--c-dim); }
 .ch-legend .sw { width:11px; height:11px; border-radius:3px; }

@@ -455,27 +455,7 @@
       });
     }
 
-    // Profile menu (opens above the avatar): theme switch + log out
-    var profile = document.querySelector('.rail .profile');
-    if (profile) {
-      var av = profile.querySelector('.ravatar');
-      av.addEventListener('click', function (e) {
-        e.stopPropagation();
-        var wasOpen = profile.classList.contains('open');
-        closeAll();
-        if (!wasOpen) profile.classList.add('open');
-      });
-      profile.querySelector('.profile-menu').addEventListener('click', function (e) { e.stopPropagation(); });
-      var theme = profile.querySelector('.pm-theme');
-      if (theme) theme.addEventListener('click', function () {
-        profile.classList.toggle('light');
-        var light = profile.classList.contains('light');
-        document.documentElement.setAttribute('data-theme', light ? 'light' : 'dark');
-        theme.querySelector('span').textContent = light ? 'Light mode' : 'Dark mode';
-      });
-      var logout = profile.querySelectorAll('.pm-item')[1];
-      if (logout) logout.addEventListener('click', function () { window.location.href = './login.html'; });
-    }
+    // Profile menu (avatar open + dark/light switch + log out) is handled by nav.js (shared across pages).
   })();
 
   /* Map reflow — keep markers a constant pixel size; spread the plot to fill width without distortion.
