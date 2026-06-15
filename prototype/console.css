@@ -332,7 +332,7 @@ body { background: var(--c-bg); background-image: radial-gradient(140% 90% at 50
 .side-pager .meta .mono { font-family:var(--font-family-monospace); color:var(--c-dim); }
 .side-pager .pages { display:flex; gap:5px; align-items:center; }
 .side-pager .pg { min-width:27px; height:27px; padding:0 6px; border-radius:8px; display:grid; place-items:center; font-family:var(--font-family-monospace); font-size:var(--fs-micro); color:var(--c-dim); border:1px solid var(--c-line); cursor:pointer; background:none; }
-.side-pager .pg.nav { color:var(--c-faint); }
+.side-pager .pg.nav { color:var(--c-faint); width:27px; padding:0; }
 .side-pager .pg[aria-current="true"] { background:var(--c-accent); color:var(--c-accent-ink); border-color:var(--c-accent); }
 .side-pager .pg:hover:not([aria-current="true"]) { border-color:var(--c-line-2); color:var(--c-text); }
 

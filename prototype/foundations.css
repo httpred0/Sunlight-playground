@@ -159,6 +159,9 @@ html[data-theme="light"] .btn--primary { background:#060a09; color:#fdf9f3; bord
 html[data-theme="light"] .btn--primary:hover { background:#14201b; border-color:#33403a; }
 /* Selected pagination chip = dark, like the primary button */
 html[data-theme="light"] .side-pager .pg[aria-current="true"] { background:#060a09; color:#fdf9f3; border-color:#060a09; }
+/* Prev/next chevron buttons get a darker (ink) stroke in light */
+html[data-theme="light"] .side-pager .pg.nav { border-color:rgba(20,32,27,.22); }
+html[data-theme="light"] .side-pager .pg.nav:hover { border-color:rgba(20,32,27,.38); }
 /* Heaviest-exposure row hover: quiet neutral wash, not a strong tint */
 html[data-theme="light"] .side-index .row:hover { background:var(--c-hover); }
 /* Hero exposure number reads dark (gold tint background already carries the accent) */
