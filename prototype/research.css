@@ -33,9 +33,11 @@
 .tc-top { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:14px; }
 .tc-rank { font-family:var(--font-family-monospace); font-variant-numeric:tabular-nums; font-size:26px; color:var(--c-faint); }
 .tc-tagrow { display:flex; align-items:center; gap:10px; }
-.tc-title { font-family:var(--font-family-base); font-size:var(--fs-h2); font-weight:var(--fw-semibold); letter-spacing:var(--tracking-snug); color:var(--c-text); line-height:1.2; }
+/* title + desc get reserved heights (2 title lines / 3 desc lines) so the chip
+   row starts at the same y across all cards in the row */
+.tc-title { font-family:var(--font-family-base); font-size:var(--fs-h2); font-weight:var(--fw-semibold); letter-spacing:var(--tracking-snug); color:var(--c-text); line-height:1.2; min-height:2.4em; }
 .tc-sub { font-family:var(--font-family-serif); font-style:normal; font-size:var(--fs-body-sm); color:var(--c-faint); margin-top:8px; }
-.tc-desc { font-size:var(--fs-body-sm); line-height:1.6; color:var(--c-dim); margin-top:12px; }
+.tc-desc { font-size:var(--fs-body-sm); line-height:1.6; color:var(--c-dim); margin-top:12px; min-height:6.4em; }
 .tc-chips { display:flex; flex-wrap:wrap; gap:7px; margin-top:14px; }
 .tc-foot { margin-top:auto; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 0; border-top:1px solid var(--c-line); }
 .tc-logos { display:flex; align-items:center; gap:7px; }
