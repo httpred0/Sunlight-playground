@@ -53,7 +53,9 @@
 .seg button.on, .seg.dark button.on { background:var(--node-bg-sel); color:var(--c-accent-ink); }
 .side-stat .n { font-family:var(--font-family-monospace); font-size:30px; color:var(--c-text); }
 .side-stat .l { font-size:var(--fs-caption); color:var(--c-faint); }
-.side-3 { display:flex; gap:16px; padding-top:6px; border-top:1px solid var(--c-line); }
+.side-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; padding-top:6px; border-top:1px solid var(--c-line); }
+.side-3 .s:nth-child(2) { text-align:center; }
+.side-3 .s:nth-child(3) { text-align:right; }
 .side-3 .s .v { font-family:var(--font-family-monospace); font-size:var(--fs-body); color:var(--c-text); }
 .side-3 .s .v.gold { color:var(--c-accent); }
 .side-3 .s .k { font-size:var(--fs-caption); color:var(--c-faint); margin-top:2px; }
