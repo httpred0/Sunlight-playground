@@ -6,13 +6,13 @@
 
 /* editorial hero */
 .rf-hero { padding:30px 0 22px; max-width:760px; }
-.rf-hero .eye { font-family:var(--font-family-serif); font-style:italic; font-size:var(--fs-h3); color:var(--c-faint); }
+.rf-hero .eye { font-family:var(--font-family-serif); font-style:normal; font-size:var(--fs-h3); color:var(--c-faint); }
 .rf-hero h1 { margin:6px 0 0; font-family:var(--font-family-serif); font-weight:var(--fw-bold); font-size:52px; line-height:1.04; letter-spacing:var(--tracking-tight); color:var(--c-text); }
 .rf-hero .intro { margin-top:16px; font-size:var(--fs-body); line-height:1.65; color:var(--c-dim); }
-.rf-hero .note { margin-top:12px; font-family:var(--font-family-serif); font-style:italic; font-size:var(--fs-body-sm); color:var(--c-faint); }
+.rf-hero .note { margin-top:12px; font-family:var(--font-family-serif); font-style:normal; font-size:var(--fs-body-sm); color:var(--c-faint); }
 
 /* section eyebrow */
-.rf-eye { font-family:var(--font-family-serif); font-style:italic; font-size:var(--fs-title); color:var(--c-faint); margin:30px 0 14px; }
+.rf-eye { font-family:var(--font-family-serif); font-style:normal; font-size:var(--fs-title); color:var(--c-faint); margin:30px 0 14px; }
 
 /* pending drafts — empty state */
 .rf-empty { background:var(--c-surface); border:1px solid var(--c-line); border-radius:var(--r-card); box-shadow:var(--c-shadow); padding:26px 24px; color:var(--c-dim); font-size:var(--fs-body); }

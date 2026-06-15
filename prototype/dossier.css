@@ -63,7 +63,7 @@
 
 /* thesis callout — THE one elevated dark surface */
 .thesis { background:var(--c-panel); border:0; border-radius:var(--r-card); box-shadow:var(--elev-float); padding:20px 22px; position:relative; overflow:hidden; }
-.thesis .eyebrow { font-family:var(--font-family-serif); font-style:italic; font-size:var(--fs-title); color:var(--c-faint); }
+.thesis .eyebrow { font-family:var(--font-family-serif); font-style:normal; font-size:var(--fs-title); color:var(--c-faint); }
 .thesis p { margin:8px 0 0; font-family:var(--font-family-base); font-size:var(--fs-body); line-height:1.6; color:var(--c-prose); }
 .thesis p b { color:var(--c-text); font-weight:var(--fw-semibold); }
 .thesis .glow { position:absolute; right:-40px; top:-40px; width:140px; height:140px; border-radius:50%;

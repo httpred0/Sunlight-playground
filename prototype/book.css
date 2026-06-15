@@ -63,7 +63,7 @@
 /* Widget A — recoverable (big numbers, minimal UI, no chart) */
 .exec-a { display:flex; flex-direction:column; justify-content:center; padding:34px 36px; }
 .exec-a .glow { position:absolute; right:-70px; top:-70px; width:240px; height:240px; border-radius:50%; background:radial-gradient(circle, rgba(230,192,116,.12), transparent 70%); pointer-events:none; }
-.ex-eyebrow { font-family:var(--font-family-serif); font-style:italic; font-size:var(--fs-h3); color:var(--c-accent); }
+.ex-eyebrow { font-family:var(--font-family-serif); font-style:normal; font-size:var(--fs-h3); color:var(--c-accent); }
 .ex-band { font-family:var(--font-family-monospace); font-variant-numeric:tabular-nums; font-size:50px; letter-spacing:var(--tracking-tight); color:var(--c-text); margin-top:16px; line-height:1; }
 .ex-risk { margin-top:26px; }
 .ex-risk .k { font-size:var(--fs-body-sm); color:var(--c-dim); }

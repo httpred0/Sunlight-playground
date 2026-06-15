@@ -374,7 +374,7 @@ body { background: var(--c-bg); background-image: radial-gradient(140% 90% at 50
 .hotboard { background:var(--c-surface); border:1px solid var(--c-line); border-radius:var(--r-card); box-shadow:var(--c-shadow); padding:22px 24px 22px; }
 .hb-head { display:flex; align-items:flex-start; justify-content:space-between; gap:24px; padding-bottom:16px; margin-bottom:4px; }
 .hb-titlerow { display:flex; align-items:baseline; gap:12px; }
-.hb-eyebrow { font-family:var(--font-family-serif); font-style:italic; font-size:var(--fs-title); color:var(--c-faint); }
+.hb-eyebrow { font-family:var(--font-family-serif); font-style:normal; font-size:var(--fs-title); color:var(--c-faint); }
 .hb-head h2 { margin:0; font-family:var(--font-family-base); font-size:var(--fs-h2); font-weight:var(--fw-semibold); letter-spacing:var(--tracking-snug); }
 .hb-sub { display:flex; align-items:center; gap:6px; font-size:var(--fs-label); color:var(--c-faint); margin-top:6px; }
 .hb-sub svg { width:13px; height:13px; }
@@ -396,7 +396,7 @@ body { background: var(--c-bg); background-image: radial-gradient(140% 90% at 50
 .hm-topspace, .hm-topband { border-bottom:0; padding:14px 0 10px; }
 .hm-topband { grid-column:2 / -1; flex-direction:column; justify-content:center; padding-left:18px; border-left:1px solid var(--c-line); }
 .hm-eyebrow { font-family:var(--font-family-base); font-size:var(--fs-overline); font-weight:var(--fw-semibold); letter-spacing:var(--tracking-caps); text-transform:uppercase; color:var(--c-faint); }
-.hm-note { font-size:var(--fs-micro); color:var(--c-faint); margin-top:3px; font-family:var(--font-family-serif); font-style:italic; }
+.hm-note { font-size:var(--fs-micro); color:var(--c-faint); margin-top:3px; font-family:var(--font-family-serif); font-style:normal; }
 .hm-rowlabel { flex-direction:column; justify-content:flex-end; padding:0 0 16px; }
 .hm-ent { align-items:center; gap:11px; padding:12px 14px 16px; border-left:1px solid var(--c-line); }
 .hm-ent .lg { width:30px; height:30px; border-radius:7px; background:var(--c-surface-3); border:1px solid var(--c-line); display:grid; place-items:center; flex:0 0 auto; }
@@ -425,7 +425,7 @@ body { background: var(--c-bg); background-image: radial-gradient(140% 90% at 50
 
 /* footer */
 .hb-foot { padding-top:10px; margin-top:8px; }
-.hb-footnote { font-family:var(--font-family-serif); font-style:italic; font-size:var(--fs-label); color:var(--c-faint); }
+.hb-footnote { font-family:var(--font-family-serif); font-style:normal; font-size:var(--fs-label); color:var(--c-faint); }
 .hb-insight { display:flex; gap:14px; }
 .hb-insight .star { width:38px; height:38px; border-radius:9px; background:var(--s-high-bg); border:1px solid var(--s-high-bd); display:grid; place-items:center; color:var(--c-accent); flex:0 0 auto; }
 .hb-insight .star svg { width:20px; height:20px; }
@@ -556,7 +556,7 @@ body { background: var(--c-bg); background-image: radial-gradient(140% 90% at 50
 /* ── RESEARCH · Ask the book ─────────────────────────────────────────────── */
 .research-wrap { max-width:860px; margin:0 auto; padding:40px 0 80px; }
 .research-wrap h1 { font-family:var(--font-family-serif); font-weight:400; font-size:44px; letter-spacing:-0.01em; margin:0; text-align:center; }
-.research-wrap .rl { text-align:center; font-family:var(--font-family-serif); font-style:italic; font-size:16px; color:var(--c-dim); margin-top:12px; }
+.research-wrap .rl { text-align:center; font-family:var(--font-family-serif); font-style:normal; font-size:16px; color:var(--c-dim); margin-top:12px; }
 .askbox { margin:28px 0 14px; display:flex; align-items:center; gap:12px; background:var(--c-surface); border:1px solid var(--c-line-2); border-radius:var(--r-card); padding:16px 18px; box-shadow:var(--c-shadow); }
 .askbox svg { width:18px; height:18px; color:var(--c-accent); }
 .askbox input { flex:1; background:none; border:0; color:var(--c-text); font:inherit; font-size:15px; outline:none; }
@@ -578,7 +578,7 @@ body { background: var(--c-bg); background-image: radial-gradient(140% 90% at 50
 .src .n { font-family:var(--font-family-monospace); font-size:11px; color:var(--c-accent); }
 .src .t { font-size:13px; } .src .t s { display:block; text-decoration:none; font-size:11px; color:var(--c-faint); margin-top:2px; }
 .src .go { font-size:11px; color:var(--c-faint); }
-.provline { text-align:center; margin-top:22px; font-family:var(--font-family-serif); font-style:italic; font-size:12.5px; color:var(--c-faint); }
+.provline { text-align:center; margin-top:22px; font-family:var(--font-family-serif); font-style:normal; font-size:12.5px; color:var(--c-faint); }
 
 /* ── INSERT · Bring your own case ────────────────────────────────────────── */
 .insert-grid { display:grid; grid-template-columns:1.3fr 1fr; gap:18px; align-items:start; padding-bottom:64px; }
@@ -593,7 +593,7 @@ body { background: var(--c-bg); background-image: radial-gradient(140% 90% at 50
 .selfnote svg { width:16px; height:16px; color:var(--s-norm-fg); flex:0 0 auto; margin-top:1px; }
 .valuation { background:var(--c-surface); border:1px solid var(--c-line); border-radius:var(--r-card); box-shadow:var(--c-shadow); padding:22px; position:sticky; top:84px; }
 .valuation .vh { font-size:13px; font-weight:600; margin-bottom:4px; }
-.valuation .pending { text-align:center; padding:34px 16px; color:var(--c-faint); font-family:var(--font-family-serif); font-style:italic; font-size:14px; }
+.valuation .pending { text-align:center; padding:34px 16px; color:var(--c-faint); font-family:var(--font-family-serif); font-style:normal; font-size:14px; }
 .valuation .pending svg { width:34px; height:34px; color:var(--c-line-2); margin-bottom:12px; }
 
 /* ── LOGIN ──────────────────────────────────────────────────────────────── */
@@ -603,7 +603,7 @@ body { background: var(--c-bg); background-image: radial-gradient(140% 90% at 50
 .login .brandside .veil { position:absolute; inset:0; background:linear-gradient(180deg, rgba(8,13,11,.3), rgba(8,13,11,.92)); }
 .login .brandside > * { position:relative; }
 .login .brandside .wm { height:22px; }
-.login .brandside .tag { font-family:var(--font-family-serif); font-style:italic; font-size:var(--fs-display-sm); line-height:1.25; color:var(--c-text); max-width:14ch; }
+.login .brandside .tag { font-family:var(--font-family-serif); font-style:normal; font-size:var(--fs-display-sm); line-height:1.25; color:var(--c-text); max-width:14ch; }
 .login .brandside .ft { font-size:var(--fs-sm); color:var(--c-dim); }
 .login .formside { display:grid; place-items:center; padding:48px; background:var(--c-bg); }
 .login .fcard { width:100%; max-width:360px; }

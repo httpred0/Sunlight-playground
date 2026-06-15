@@ -66,11 +66,18 @@
 .t-body-sm  { font-family:var(--font-family-base); font-weight:var(--fw-regular); font-size:var(--fs-body-sm); line-height:var(--leading-normal); color:var(--c-dim); }
 .t-caption  { font-family:var(--font-family-base); font-weight:var(--fw-regular); font-size:var(--fs-caption); line-height:1.45; color:var(--c-faint); }
 .t-overline { font-family:var(--font-family-base); font-weight:var(--fw-semibold); font-size:var(--fs-overline); letter-spacing:var(--tracking-caps); text-transform:uppercase; color:var(--c-faint); }
-.t-eyebrow  { font-family:var(--font-family-serif); font-style:italic; font-size:var(--fs-title); color:var(--c-faint); }
+.t-eyebrow  { font-family:var(--font-family-serif); font-style:normal; font-size:var(--fs-title); color:var(--c-faint); }
 .t-mono     { font-family:var(--font-family-monospace); font-variant-numeric:tabular-nums; letter-spacing:var(--tracking-snug); color:var(--c-text); }
 .t-stat     { font-family:var(--font-family-monospace); font-variant-numeric:tabular-nums; font-size:var(--fs-stat); letter-spacing:var(--tracking-snug); color:var(--c-text); }
 
 /* ── Material icon set (referenced by name) ─────────────────────────────── */
+/* ── Themed scrollbars — consistent thin gold-on-dark across the interface ── */
+.con { scrollbar-width: thin; scrollbar-color: var(--c-line-2) transparent; }
+.con ::-webkit-scrollbar { width:8px; height:8px; }
+.con ::-webkit-scrollbar-track { background:transparent; }
+.con ::-webkit-scrollbar-thumb { background:var(--c-line-2); border-radius:8px; }
+.con ::-webkit-scrollbar-thumb:hover { background:var(--c-faint); }
+
 .mi { font-family:"Material Symbols Outlined"; font-weight:normal; font-style:normal; line-height:1;
   display:inline-flex; align-items:center; justify-content:center; vertical-align:middle;
   font-size:20px; -webkit-font-feature-settings:"liga"; font-feature-settings:"liga";
