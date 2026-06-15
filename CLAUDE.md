@@ -52,6 +52,28 @@ Rules (match these for any new light-mode work):
 
 Always verify a light-mode change in the browser at `data-theme="light"` before committing.
 
+## Responsive
+
+Two breakpoints, layered:
+- **Tablet `≤1180px`** (per-page CSS): multi-column page grids collapse toward one
+  column; KPI/stat strips drop to 2-col; sticky asides become static.
+- **Mobile `≤640px`** (shared block in `prototype/console.css`): single column
+  throughout, 16px gutters, slimmer rail (54px), lean topbar (search shrinks to one
+  line, ticker hidden), `.con-head` wraps, hero headings trimmed.
+
+Rules for new work:
+- Wide things that can't stack (the hot-board `.hb-matrix`, data tables via
+  `.tbl-wrap`) carry `overflow-x:auto` at **all** widths — they scroll when narrower
+  than their content and stay inert on desktop. Wrap any new wide `<table>` in
+  `<div class="tbl-wrap">`.
+- A `1fr` grid track grows to its content's min-width; use `minmax(0,1fr)` when a
+  stacked column must shrink below its content (and add `min-width:0` on flex/grid
+  children that hold long text).
+- Inline fixed widths (e.g. the discover floatcard's `width:312px`) need
+  `!important` overrides in the mobile block — see `.uni-row`.
+- Verify with the preview at **390 / 820 / 1440** and confirm
+  `document.documentElement.scrollWidth === clientWidth` (no horizontal overflow).
+
 ## Build rules
 
 - Consume tokens via the `--c-*` / `--s-*` / `--node-*` variables (defined once in `prototype/console.css :root`,
