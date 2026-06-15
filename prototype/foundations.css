@@ -113,7 +113,7 @@ html[data-theme="light"] {
   --c-surface:   #fefcf8;   /* cards — warm off-white (not pure white), float above the page */
   --c-surface-2: #f7f6f3;   /* recessed panels / fields / icon badges (soft neutral) */
   --c-surface-3: #ebe7df;   /* tracks / insets (deepest tone) */
-  --c-line:      #f3f2ee;   /* card + element strokes (soft warm-grey) */
+  --c-line:      #ebe8e1;   /* card + element strokes (soft warm-grey) */
   --c-line-2:    rgba(28,32,30,.15);
   /* text: stronger contrast than before */
   --c-text:      #14201b;
@@ -169,6 +169,10 @@ html[data-theme="light"] .side-pager .pg { border-color:rgba(20,32,27,.22); }
 html[data-theme="light"] .side-pager .pg:hover:not([aria-current="true"]) { border-color:rgba(20,32,27,.38); }
 /* Heaviest-exposure row hover: quiet neutral wash, not a strong tint */
 html[data-theme="light"] .side-index .row:hover { background:var(--c-hover); }
+/* Filter dropdowns: selected item reads ink (not gold), hover wash matches the
+   Heaviest-exposure rows (the quiet neutral --c-hover). */
+html[data-theme="light"] .filt-menu button[aria-selected="true"] { color:var(--c-text); }
+html[data-theme="light"] .filt-menu button:hover { background:var(--c-hover); }
 /* Hero exposure number reads dark (gold tint background already carries the accent) */
 html[data-theme="light"] .kpi-card.hero .val { color:var(--c-text); }
 /* Delta chips: neutral recessed pill, trend value carries the color, label is quiet */
