@@ -108,7 +108,7 @@ body.con { color: var(--c-text); }
 html[data-theme="light"] {
   /* surfaces: ivory paper, with real separation between bg / card / inset */
   --c-bg:        #fcf8f2;   /* page — warm ivory paper */
-  --c-surface:   #ffffff;   /* cards — crisp white, float above the page */
+  --c-surface:   #fefdfa;   /* cards — warm off-white (not pure white), float above the page */
   --c-surface-2: #f0eadf;   /* recessed inner panels / fields (clearly below the page) */
   --c-surface-3: #e7e0d0;   /* tracks / insets (deepest tone) */
   --c-line:      rgba(28,32,30,.11);   /* crisp hairline for containment */
@@ -121,8 +121,8 @@ html[data-theme="light"] {
   --c-accent-ink:#fffaf0;   /* ink on the gold button (--c-accent follows --sem-primary) */
   --c-accent-hover:#946812;
   --c-rail:      #ece3d2;    /* rail slightly darker than page for definition */
-  --c-ink-deep:  #e7decd;    /* masthead / ticker chrome */
-  --c-panel:     #ffffff;
+  --c-ink-deep:  #fdf9f3;    /* masthead / ticker — light topbar */
+  --c-panel:     #fefdfa;
   --c-stage-1:   #f3ece0;
   --c-stage-2:   #e9e0d0;
   --c-bg-glow:   #fffdf7;
@@ -152,6 +152,22 @@ html[data-theme="light"] {
   --node-stroke-hover:  #14201b;
 }
 html[data-theme="light"] body { background:var(--c-bg); background-image:radial-gradient(140% 90% at 50% -20%, var(--c-bg-glow) 0%, var(--c-bg) 60%); }
+
+/* ── Light-mode component refinements ─────────────────────────────────────── */
+/* Primary action = near-black ink (premium, frees gold for exposure/heat) */
+html[data-theme="light"] .btn--primary { background:#060a09; color:#fdf9f3; box-shadow:0 1px 2px rgba(28,32,38,.10), 0 6px 16px -6px rgba(28,32,38,.22); }
+html[data-theme="light"] .btn--primary:hover { background:#14201b; }
+/* Hero exposure number reads dark (gold tint background already carries the accent) */
+html[data-theme="light"] .kpi-card.hero .val { color:var(--c-text); }
+/* Delta chips: neutral recessed pill, trend value carries the color, label is quiet */
+html[data-theme="light"] .kpi-card .delta { background:var(--c-surface-2); border-color:var(--c-line); color:var(--c-dim); }
+html[data-theme="light"] .kpi-card .delta.up .dv { color:var(--sem-success); }
+html[data-theme="light"] .kpi-card .delta.down .dv { color:var(--sem-error); }
+html[data-theme="light"] .kpi-card .delta.flat .dv { color:var(--c-dim); }
+html[data-theme="light"] .kpi-card .delta .wk { color:var(--c-faint); opacity:1; }
+/* Universe map: the SVG labels are baked ivory (dark-mode) — re-fill for light */
+html[data-theme="light"] .scatter-plot text { fill:var(--c-faint); }
+html[data-theme="light"] .scatter-plot .nlabel { fill:var(--c-text); }
 
 /* Dark chrome in light mode — the rail + masthead stay dark while content flips.
    They become a "dark island": the dark token values are re-declared on them so
