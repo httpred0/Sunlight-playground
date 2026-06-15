@@ -273,6 +273,8 @@ html[data-theme="light"] .dial .g-pct,
 html[data-theme="light"] .dial .e-txt { fill:var(--c-text); }
 /* Topbar bottom edge: a touch darker so the light masthead separates from content */
 html[data-theme="light"] .masthead { border-bottom-color:rgba(20,32,27,.14); }
+/* "Show heat" toggle label reads as full ink in light (was dim) */
+html[data-theme="light"] .toggle { color:var(--c-text); }
 /* Masthead toggle: outline style like the filter chips (no fill, ink stroke) */
 html[data-theme="light"] .mast-toggle { background:transparent; border-color:rgba(20,32,27,.22); }
 html[data-theme="light"] .mast-toggle:hover { border-color:rgba(20,32,27,.38); }
