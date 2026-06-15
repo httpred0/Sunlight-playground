@@ -12,7 +12,7 @@
 .cat-hero .intro { margin-top:18px; font-size:var(--fs-body); line-height:1.65; color:var(--c-dim); }
 
 /* ── Explainer panel — THE one elevated dark surface ──────────────────────── */
-.explainer { position:relative; overflow:hidden; background:var(--c-ink-deep); border:1px solid var(--c-line); border-radius:var(--r-card); box-shadow:var(--elev-float); padding:30px 34px 26px; }
+.explainer { position:relative; overflow:hidden; background:linear-gradient(120deg, var(--c-ink-deep), var(--c-hero-2) 70%); border:1px solid var(--c-line); border-radius:var(--r-card); box-shadow:var(--elev-float); padding:30px 34px 26px; }
 .explainer .glow { position:absolute; right:-80px; top:-80px; width:280px; height:280px; border-radius:50%; background:radial-gradient(circle, rgba(230,192,116,.10), transparent 70%); pointer-events:none; }
 .ex-cols { position:relative; display:grid; grid-template-columns:1fr 1fr; gap:48px; }
 .ex-col .eye { font-family:var(--font-family-serif); font-style:normal; font-size:var(--fs-title); color:var(--c-faint); }
