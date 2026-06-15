@@ -18,7 +18,7 @@ sunlight-ads/
 │   └── client-theme.json  # palette / type / shape / CTA labels / avoid-patterns
 ├── explorer/index.html    # the showroom — data-driven from agent/*.json (sidebar · preview · spec / token swatches)
 ├── tokens/css/            # the token CSS the prototype consumes (core, typography, themes/, component-tokens, index)
-├── prototype/             # the live reference UI — 9 token-driven pages + assets (Geist / Sora / Geist Mono)
+├── prototype/             # the live reference UI — 2 token-driven pages (discover, login) + assets (Geist / Sora / Geist Mono)
 └── scripts/serve.cjs      # static server
 ```
 

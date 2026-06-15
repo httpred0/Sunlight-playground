@@ -81,8 +81,7 @@
 </div>
 
 <script>
-const PAGE = { discover:'discover.html', dossier:'dossier.html', portfolio:'portfolio.html', research:'research.html',
-  theories:'theories.html', compare:'compare.html', evidence:'evidence.html', insert:'insert.html', login:'login.html', all:'discover.html' };
+const PAGE = { discover:'discover.html', login:'login.html', all:'discover.html' };
 function pageFor(p){ const w=String(p||'discover').toLowerCase().replace(/[^a-z ].*/,'').trim().split(' ')[0]; return PAGE[w]||'discover.html'; }
 // dashboard-embedded components -> isolate the real element by selector (specimen extractor);
 // standalone-page components fall through to a full-page preview.

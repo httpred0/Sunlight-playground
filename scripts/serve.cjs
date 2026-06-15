@@ -17,7 +17,8 @@ const TYPES = {
 
 http.createServer((req, res) => {
   let url = decodeURIComponent(req.url.split('?')[0]);
-  if (url === '/' || url === '') { res.writeHead(302, { Location: '/prototype/discover.html' }); return res.end(); }
+  if (url === '/' || url === '') { res.writeHead(302, { Location: '/explorer/' }); return res.end(); }
+  if (url.endsWith('/')) url += 'index.html';
   const filePath = path.join(ROOT, path.normalize(url).replace(/^(\.\.[/\\])+/, ''));
   if (!filePath.startsWith(ROOT)) { res.writeHead(403); return res.end('Forbidden'); }
   fs.readFile(filePath, (err, data) => {
