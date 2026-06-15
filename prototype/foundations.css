@@ -161,7 +161,6 @@ html[data-theme="light"] body { background:var(--c-bg); background-image:radial-
    on the light page — a deliberate dark/light mix. They re-declare the full dark
    palette so every descendant renders dark-mode-correct. */
 html[data-theme="light"] .rail,
-html[data-theme="light"] .masthead,
 html[data-theme="light"] .floatcard,
 html[data-theme="light"] .op-hero,
 html[data-theme="light"] .thesis,
