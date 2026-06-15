@@ -377,6 +377,7 @@ body { background: var(--c-bg); background-image: radial-gradient(140% 90% at 50
 .hb-titlerow { display:flex; align-items:baseline; gap:12px; }
 .hb-eyebrow { font-family:var(--font-family-serif); font-style:normal; font-size:var(--fs-title); color:var(--c-faint); }
 .hb-head h2 { margin:0; font-family:var(--font-family-base); font-size:var(--fs-h2); font-weight:var(--fw-semibold); letter-spacing:var(--tracking-snug); }
+.hb-info { font-size:16px; color:var(--c-faint); vertical-align:middle; position:relative; top:-1px; margin-left:5px; cursor:help; }
 .hb-sub { display:flex; align-items:center; gap:6px; font-size:var(--fs-label); color:var(--c-faint); margin-top:6px; }
 .hb-sub svg { width:13px; height:13px; }
 .hb-sub .mi { font-size:15px; }
@@ -634,6 +635,28 @@ body { background: var(--c-bg); background-image: radial-gradient(140% 90% at 50
 /* Drawer scrim is desktop-inert; it only paints on mobile when the rail is open */
 .nav-scrim { display:none; }
 
+/* ── Mobile full-screen sheet (matter card / theory connections) ──────────── */
+.m-sheet { position:fixed; inset:0; z-index:300; background:var(--c-bg); display:none; flex-direction:column; }
+.m-sheet.open { display:flex; }
+.m-sheet-bar { display:flex; align-items:center; justify-content:space-between; gap:12px; height:56px; padding:0 12px 0 18px; flex:0 0 auto; border-bottom:1px solid var(--c-line); background:var(--c-ink-deep); }
+.m-sheet-title { font-family:var(--font-family-base); font-size:var(--fs-h3); font-weight:var(--fw-semibold); color:var(--c-text); }
+.m-sheet-x { width:38px; height:38px; border-radius:var(--r-md); border:1px solid rgba(20,32,27,.22); background:transparent; color:var(--c-text); display:grid; place-items:center; cursor:pointer; flex:0 0 auto; }
+.m-sheet-x .mi { font-size:22px; }
+.m-sheet-body { flex:1; overflow-y:auto; padding:16px; }
+.m-sheet-body .floatcard { width:auto !important; flex:none !important; box-shadow:none; }
+/* connections list (theory → companies, vertical) */
+.conn-list { display:flex; flex-direction:column; }
+.conn-row { display:flex; align-items:center; gap:12px; padding:14px 4px; border-bottom:1px solid var(--c-line); }
+.conn-row:last-child { border-bottom:0; }
+.conn-row .conn-img { width:22px; height:22px; object-fit:contain; flex:0 0 auto; }
+.conn-row .conn-co { flex:1; font-size:var(--fs-body); color:var(--c-text); }
+.conn-row .conn-lvl { font-size:var(--fs-body-sm); color:var(--c-dim); }
+/* "See connections" CTA — injected into each theory, shown on mobile only */
+.hb-see { display:none; align-items:center; gap:6px; margin-top:14px; height:36px; padding:0 15px;
+  border-radius:var(--r-pill); border:1px solid rgba(20,32,27,.22); background:transparent; color:var(--c-text);
+  font-family:var(--font-family-base); font-size:var(--fs-label); font-weight:500; cursor:pointer; }
+.hb-see .mi { font-size:17px; }
+
 /* ── Mobile (≤640px) — single column, tight gutters, lean topbar ──────────── */
 @media (max-width:640px){
   /* gutters + chrome */
@@ -659,31 +682,35 @@ body { background: var(--c-bg); background-image: radial-gradient(140% 90% at 50
   /* dense stat strips → two columns rather than a tall stack */
   .op-metrics, .mkt-stats, .book-kpis { grid-template-columns:repeat(2,1fr) !important; }
   .bk.hero { grid-column:span 2; }
-  /* KPI cards → horizontal swipe rail (no visible scrollbar, bleeds to edges) */
-  .kpi-cards { display:flex; overflow-x:auto; gap:12px; margin:6px -16px 30px; padding:2px 16px;
+  /* KPI cards → horizontal swipe rail: first card flush at the left gutter, with a
+     right margin (no edge-bleed), scrollbar hidden */
+  .kpi-cards { display:flex; overflow-x:auto; gap:12px; margin:6px 0 30px; padding:2px 0;
     scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; scrollbar-width:none; }
   .kpi-cards::-webkit-scrollbar { display:none; }
-  .kpi-cards > .kpi-card { flex:0 0 80%; scroll-snap-align:start; }
+  .kpi-cards > .kpi-card { flex:0 0 82%; scroll-snap-align:start; }
+  /* Heaviest exposure: show only the first 8 ranked rows on phones */
+  .side-index .side-rows .row:nth-child(n+9) { display:none; }
   /* filter row → horizontal swipe rail; the Show-heat toggle is dropped on phones */
   .filterrow { flex-wrap:nowrap; overflow-x:auto; margin:0 -16px; padding:0 16px 16px; scrollbar-width:none; }
   .filterrow::-webkit-scrollbar { display:none; }
   .filterrow > * { flex:0 0 auto; }
   .filterrow .toggle { display:none; }
-  /* universe: stack the scatter + selected-matter card (overrides inline widths) */
-  .uni-row { flex-direction:column; }
-  .uni-row .floatcard { flex:1 1 auto !important; width:auto !important; }
-  /* hot-board: stack the header, wrap the legend. The matrix keeps its concept —
-     the theory column pins to the left while the company columns swipe past as
-     chips, with the scrollbar hidden (finger-scroll). */
-  .hb-head { flex-direction:column; gap:12px; }
-  .hb-legendwrap { align-items:flex-start; }
-  .hb-legend { flex-wrap:wrap; gap:10px 16px; }
-  .hb-matrix { grid-template-columns:204px repeat(5,minmax(124px,1fr)); scrollbar-width:none; }
-  .hb-matrix::-webkit-scrollbar { display:none; }
-  /* pin the theory column (the 3 left items) so it stays put while companies swipe */
-  .hm-rowlabel, .hm-theory { position:sticky; left:0; z-index:2; background:var(--c-surface); box-shadow:1px 0 0 var(--c-line); }
-  /* company headers read as compact chips */
-  .hm-ent { gap:9px; padding:12px 12px 14px; }
+  /* universe: show only the map; the selected-matter card opens in a sheet on
+     node tap. "exposure × win-probability …" becomes a subtitle under the title. */
+  .uni-row .floatcard { display:none !important; }   /* inline display:flex on the element */
+  .stage .sec { flex-direction:column; align-items:flex-start; gap:4px; }
+  .stage .sec .note { font-size:var(--fs-body-sm); }
+  .scatter-plot { cursor:pointer; }
+  /* hot-board: drop the matrix; show theories as a list, each with a See-connections
+     CTA that opens the companies + connection levels in a full sheet. */
+  .hb-head { flex-direction:column; gap:8px; }
+  .hb-legendwrap { display:none; }
+  .hb-matrix { display:block; overflow:visible; }
+  .hb-matrix .hm-rowlabel, .hb-matrix .hm-ent, .hb-matrix .hm-dot,
+  .hb-matrix .hm-topspace, .hb-matrix .hm-topband { display:none; }
+  .hb-matrix .hm-theory { display:block; position:static; box-shadow:none; padding:18px 0; border-bottom:1px solid var(--c-line); }
+  .hb-matrix .hm-theory:last-child { border-bottom:0; }
+  .hb-see { display:inline-flex; }
   /* trim the largest display headings so they don't overflow */
   .op-h { font-size:30px; }
   .ex-band { font-size:36px; }

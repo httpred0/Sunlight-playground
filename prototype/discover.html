@@ -283,8 +283,8 @@
       <div class="hotboard" style="margin-bottom:44px">
         <div class="hb-head">
           <div class="hb-title">
-            <div class="hb-titlerow"><h2>Hottest legal theories</h2></div>
-            <div class="hb-sub">Connections across top entities, ranked by pleaded matters. <span class="mi">info</span></div>
+            <div class="hb-titlerow"><h2>Hottest legal theories <span class="mi hb-info">info</span></h2></div>
+            <div class="hb-sub">Connections across top entities, ranked by pleaded matters.</div>
           </div>
           <div class="hb-legendwrap">
             <div class="hb-legend">
@@ -329,6 +329,13 @@
     </div>
   </div>
   </div>
+
+  <!-- Mobile full-screen sheet (matter card / theory connections) -->
+  <div class="m-sheet" id="mSheet" aria-hidden="true">
+    <div class="m-sheet-bar"><span class="m-sheet-title"></span><button class="m-sheet-x" aria-label="Close"><span class="mi">close</span></button></div>
+    <div class="m-sheet-body"></div>
+  </div>
+
   <script>
   /* Universe map:click a company marker to select it: swaps the matter card and moves the highlight. */
   (function () {
@@ -526,6 +533,65 @@
       el.addEventListener('mouseenter', function () { setActive('c', el.getAttribute('data-c')); });
       el.addEventListener('mouseleave', function () { setActive(null); });
     });
+  })();
+
+  /* Mobile full-screen sheets: matter card (universe node) + theory connections (hot-board) */
+  (function () {
+    var isMobile = function () { return window.matchMedia('(max-width:640px)').matches; };
+    var sheet = document.getElementById('mSheet'); if (!sheet) return;
+    var body = sheet.querySelector('.m-sheet-body');
+    var titleEl = sheet.querySelector('.m-sheet-title');
+    function openSheet(title, html) {
+      titleEl.textContent = title || '';
+      body.innerHTML = html;
+      sheet.classList.add('open'); sheet.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      body.scrollTop = 0;
+    }
+    function closeSheet() {
+      sheet.classList.remove('open'); sheet.setAttribute('aria-hidden', 'true');
+      body.innerHTML = ''; document.body.style.overflow = '';
+    }
+    sheet.querySelector('.m-sheet-x').addEventListener('click', closeSheet);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeSheet(); });
+
+    // Universe: tap a company marker -> the selected-matter card, full screen
+    var fc = document.querySelector('.floatcard');
+    document.querySelectorAll('.scatter-plot .node').forEach(function (n) {
+      n.addEventListener('click', function () {
+        if (!isMobile() || !fc) return;
+        openSheet('Selected matter', fc.outerHTML);
+      });
+    });
+
+    // Hot-board: a "See connections" CTA per theory -> companies + connection level
+    var LV = { s2: 'Strong', s1: 'Moderate', s0: 'Limited' };
+    var board = document.querySelector('.hotboard');
+    if (board) {
+      var ents = [].map.call(board.querySelectorAll('.hm-ent'), function (e) {
+        var img = e.querySelector('img');
+        return { c: e.getAttribute('data-c'), name: ((e.querySelector('.en') || {}).textContent || '').trim(), img: img ? img.getAttribute('src') : '' };
+      });
+      board.querySelectorAll('.hm-theory').forEach(function (t) {
+        var r = t.getAttribute('data-r');
+        var btn = document.createElement('button');
+        btn.className = 'hb-see';
+        btn.innerHTML = 'See connections <span class="mi">arrow_forward</span>';
+        btn.addEventListener('click', function (ev) {
+          ev.stopPropagation();
+          var name = ((t.querySelector('.tn') || {}).textContent || 'Theory').replace(/^\s*\d+\.\s*/, '').trim();
+          var rows = ents.map(function (en) {
+            var d = board.querySelector('.hm-dot[data-r="' + r + '"][data-c="' + en.c + '"] .dot');
+            var cls = d && d.classList.contains('s2') ? 's2' : d && d.classList.contains('s1') ? 's1' : 's0';
+            return '<div class="conn-row"><span class="dot ' + cls + '"></span>' +
+              (en.img ? '<img class="conn-img" src="' + en.img + '" alt="">' : '') +
+              '<span class="conn-co">' + en.name + '</span><span class="conn-lvl">' + LV[cls] + '</span></div>';
+          }).join('');
+          openSheet(name, '<div class="conn-list">' + rows + '</div>');
+        });
+        t.appendChild(btn);
+      });
+    }
   })();
   </script>
   <script src="./nav.js"></script>
