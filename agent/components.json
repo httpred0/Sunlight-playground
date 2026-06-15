@@ -1,9 +1,9 @@
 {
   "$meta": {
     "name": "Sunlight Design System — Component Catalog",
-    "description": "Product components for the Sunlight intelligence prototype (the 'console tier' on top of the token layer). Scope: the two live pages — discover (dashboard) and login. Each entry: anatomy (key classes), variants, states/interactions, tokens consumed, and where it's used. Pair with tokens.json.",
-    "stylesheets": ["prototype/tokens.css (imports tokens/css/*)", "prototype/elite.css (editorial layer)", "prototype/console.css (console tier — primary)"],
-    "pages": ["discover (dashboard)", "login"],
+    "description": "Product components for the Sunlight intelligence prototype (the 'console tier' on top of the token layer). Scope: the live pages — discover (dashboard), login, dossier (entity dossier). Each entry: anatomy (key classes), variants, states/interactions, tokens consumed, and where it's used. Pair with tokens.json.",
+    "stylesheets": ["prototype/tokens.css (imports tokens/css/*)", "prototype/elite.css (editorial layer)", "prototype/console.css (console tier — primary)", "prototype/foundations.css (type/elevation/semantic/icons/light)", "prototype/dossier.css (entity-dossier page layer)"],
+    "pages": ["discover (dashboard)", "login", "dossier (entity dossier — built from the ADS)"],
     "scripts": ["prototype/nav.js ([data-href] navigation)", "discover.html inline (node-select, filters, period & profile dropdowns, map reflow, hot-board hover)"]
   },
 
@@ -136,6 +136,85 @@
       "interactions": ["Sign in -> discover (data-href via nav.js)"],
       "tokens": ["--c-ink-deep brandside", "--c-panel fcard", "--c-accent CTA", "Sora display"],
       "pages": "login"
+    },
+    {
+      "id": "entity-masthead",
+      "name": "Entity Masthead",
+      "role": "Dossier identity header: logo + name + theory/stage/jurisdiction chips beside the hero exposure number, confidence + provenance.",
+      "anatomy": [".dos-mast", ".dos-id (.lg logo, h1, .meta, .dos-chips > .tag-s)", ".dos-expo (.k label, .v hero $, .cf confidence, .note provenance)"],
+      "tokens": ["--fs-h1 name", "--fs-stat-lg hero $", "--c-accent exposure", "--fs-overline label", "tag-s chips"],
+      "notes": "The hero exposure is the only gold number; provenance ('as of', not risk-adjusted) sits inline for trust.",
+      "pages": "dossier"
+    },
+    {
+      "id": "range-bar",
+      "name": "Range Bar",
+      "role": "Low–modeled–high exposure band with a midpoint marker + component tiles.",
+      "anatomy": [".range > .track > .fill + .mid", ".range .scale (.mv midpoint)", ".expo-parts > .p (.pk/.pv)"],
+      "tokens": ["--viz-2 -> --c-accent gradient fill", "--c-surface-3 track", "--fs-caption scale", "mono numerals"],
+      "pages": "dossier"
+    },
+    {
+      "id": "confidence-meter",
+      "name": "Confidence Meter",
+      "role": "Four-dot strength indicator (n of 4) for a modeled finding.",
+      "anatomy": [".conf > i (.on filled)"],
+      "states": ["on (gold)", "off (track)"],
+      "tokens": ["--c-accent on", "--c-surface-3 / --c-line-2 off", "--r-pill"],
+      "pages": "dossier"
+    },
+    {
+      "id": "thesis-callout",
+      "name": "Thesis Callout",
+      "role": "The single elevated dark surface stating the modeled thesis in one restrained paragraph.",
+      "anatomy": [".thesis (.glow, .eyebrow serif, p with <b> emphasis)"],
+      "tokens": ["--c-panel", "--elev-float (the one elevated surface)", "--c-prose body", "Sora italic eyebrow"],
+      "notes": "Exactly one per view — uses --elev-float (gold-tinted glow), no border. Calm, not decorative.",
+      "pages": "dossier"
+    },
+    {
+      "id": "recommend-list",
+      "name": "Recommended-Next List",
+      "role": "Numbered, actionable next steps; the first is the highlighted primary.",
+      "anatomy": [".recs > .rec (.n number, .body > .t/.d/.who owner·effort)", ".rec.primary (gold-tinted)"],
+      "variants": ["default", "primary (first item)"],
+      "tokens": ["--s-high-bg/-bd primary", "--fs-body title", "mono .who", "--r-sm"],
+      "pages": "dossier"
+    },
+    {
+      "id": "evidence-table",
+      "name": "Evidence Table",
+      "role": "Browsable proof behind the exposure: artifact · type · supports · strength.",
+      "anatomy": [".evtable (th overline headers, td rows, .ty mono type, strength via tag-s)"],
+      "states": ["row hover"],
+      "tokens": ["--fs-overline headers", "--c-line hairlines", "tag-s strength chips", "mono type"],
+      "pages": "dossier"
+    },
+    {
+      "id": "fact-row",
+      "name": "Fact Row / Key Facts",
+      "role": "Label/value rows for entity facts; values in mono, hairline separated.",
+      "anatomy": [".facts > .fact (.k label, .v mono value)"],
+      "tokens": ["--fs-body-sm", "mono values", "--c-line dividers"],
+      "pages": "dossier"
+    },
+    {
+      "id": "comparable-row",
+      "name": "Comparable Matters",
+      "role": "Ranked peer matters with logo + recovery band.",
+      "anatomy": [".cmp > .row (.nm logo+name, .bd mono band)"],
+      "states": ["row hover"],
+      "tokens": ["--fs-body-sm", "mono band", "--r-sm"],
+      "pages": "dossier"
+    },
+    {
+      "id": "action-stack",
+      "name": "Action Stack",
+      "role": "Vertical action group with one gold primary and outline secondaries.",
+      "anatomy": [".actions > .btn--block (1 primary + outlines)"],
+      "tokens": ["--c-accent primary", "--c-line-2 outline", "btn pill"],
+      "notes": "One primary action per view (the gold rule) — 'Open full brief'.",
+      "pages": "dossier"
     }
   ]
 }

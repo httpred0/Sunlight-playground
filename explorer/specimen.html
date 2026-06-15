@@ -8,6 +8,8 @@
 <link rel="stylesheet" href="../tokens/css/index.css" />
 <link rel="stylesheet" href="../prototype/elite.css" />
 <link rel="stylesheet" href="../prototype/console.css" />
+<link rel="stylesheet" href="../prototype/foundations.css" />
+<link rel="stylesheet" href="../prototype/dossier.css" />
 <style>
   @font-face{font-family:"Sora";src:url("../prototype/assets/fonts/Sora.woff2") format("woff2");font-weight:100 800;font-display:swap}
   @font-face{font-family:"Geist Mono";src:url("../prototype/assets/fonts/GeistMono.woff2") format("woff2");font-weight:100 900;font-display:swap}
@@ -25,12 +27,19 @@
   #stage .side-index{width:360px}
   #stage .floatcard{position:static}
   #stage .stage{width:760px;max-width:94vw}
+  /* dossier specimens — frame width */
+  #stage .dos-mast,#stage .evtable,#stage .recs,#stage .thesis,#stage .range{width:680px;max-width:92vw}
+  #stage .facts,#stage .cmp,#stage .actions,#stage .dos-expo{width:340px;max-width:90vw}
   #miss{color:#e6c074;font-family:system-ui,sans-serif;font-size:14px}
 </style>
 </head>
 <body>
 <div id="stage"></div>
 <script>
+  /* load Material Symbols here (non-blocking) so .mi specimens show glyphs not ligatures */
+  (function(){ const l=document.createElement('link'); l.rel='stylesheet';
+    l.href='https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200';
+    document.head.appendChild(l); })();
   const q = new URLSearchParams(location.search);
   const page = q.get('page') || 'discover.html';
   const sel = q.get('sel');

@@ -81,13 +81,15 @@
 </div>
 
 <script>
-const PAGE = { discover:'discover.html', login:'login.html', all:'discover.html' };
+const PAGE = { discover:'discover.html', login:'login.html', dossier:'dossier.html', all:'discover.html' };
 function pageFor(p){ const w=String(p||'discover').toLowerCase().replace(/[^a-z ].*/,'').trim().split(' ')[0]; return PAGE[w]||'discover.html'; }
 // dashboard-embedded components -> isolate the real element by selector (specimen extractor);
 // standalone-page components fall through to a full-page preview.
 const SPECIMEN={ rail:'.rail', masthead:'.masthead', 'kpi-card':'.kpi-cards', 'filter-bar':'.filterrow',
   'period-dropdown':'.period-btn', 'universe-scatter':'.stage', floatcard:'.floatcard', 'side-index':'.side-index',
-  'hotboard-matrix':'.hotboard', button:'.btn--primary', 'tag-chip':'.tag-s', 'section-header':'.con-head' };
+  'hotboard-matrix':'.hotboard', button:'.btn--primary', 'tag-chip':'.tag-s', 'section-header':'.con-head',
+  /* dossier */ 'entity-masthead':'.dos-mast', 'range-bar':'.dos-sec', 'confidence-meter':'.dos-expo .cf', 'thesis-callout':'.thesis',
+  'recommend-list':'.recs', 'evidence-table':'.evtable', 'fact-row':'.facts', 'comparable-row':'.cmp', 'action-stack':'.actions' };
 function hex(v){ const m=String(v).match(/#[0-9a-fA-F]{3,8}|rgba?\([^)]+\)/); return m?m[0]:'transparent'; }
 const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;};
 
@@ -151,7 +153,7 @@ function renderComponent(id){
   const lay=el('div','x-layout');
   const prev=el('div','x-card');
   let src, label;
-  if(SPECIMEN[c.id]){ src='specimen.html?page=discover.html&sel='+encodeURIComponent(SPECIMEN[c.id]); label='<span>Isolated specimen</span><code>'+SPECIMEN[c.id]+'</code>'; }
+  if(SPECIMEN[c.id]){ const spage=pageFor(c.pages); src='specimen.html?page='+spage+'&sel='+encodeURIComponent(SPECIMEN[c.id]); label='<span>Isolated specimen</span><code>'+SPECIMEN[c.id]+'</code>'; }
   else { const page=pageFor(c.pages); src='../prototype/'+page; label='<span>Live page</span><code>prototype/'+page+'</code>'; }
   const bar=el('div','x-bar',label);
   const tog=el('button',null,'☾ dark'); tog.style.cssText='border:1px solid var(--line2);border-radius:999px;background:var(--panel);color:var(--dim);cursor:pointer;font:inherit;font-size:11px;padding:4px 11px';

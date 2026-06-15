@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Salesforce · Dossier · Sunlight</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+  <link rel="stylesheet" href="./tokens.css" />
+  <link rel="stylesheet" href="./elite.css" />
+  <link rel="stylesheet" href="./console.css" />
+  <link rel="stylesheet" href="./foundations.css" />
+  <link rel="stylesheet" href="./dossier.css" />
+</head>
+<body class="con">
+  <div class="shell">
+  <!-- ADS component: rail (reused verbatim) -->
+  <aside class="rail">
+    <div class="railtop">
+      <a class="mark" href="./discover.html" title="Sunlight"><img class="mk-icon" src="./assets/brand/app-icon.png" alt="Sunlight" /><img class="mk-word" src="./assets/brand/logo-white.svg" alt="Sunlight" /></a>
+    </div>
+    <nav class="rnav">
+      <a href="./discover.html" aria-current="true" title="The Universe"><span class="mi">scatter_plot</span><span class="rl-label">The Universe</span></a>
+      <a href="#" title="The Book"><span class="mi">menu_book</span><span class="rl-label">The Book</span></a>
+      <a href="#" title="Research"><span class="mi">manage_search</span><span class="rl-label">Research</span></a>
+      <a href="#" title="Legal theories"><span class="mi">balance</span><span class="rl-label">Legal theories</span></a>
+      <a href="#" title="Compare"><span class="mi">compare</span><span class="rl-label">Compare</span></a>
+      <a href="#" title="Evidence"><span class="mi">description</span><span class="rl-label">Evidence</span></a>
+    </nav>
+    <div class="rspace"></div>
+    <div class="profile">
+      <div class="ravatar" title="Profile"><span class="rav-ic"><span class="mi">person</span></span><span class="rl-label">Profile</span></div>
+      <div class="profile-menu">
+        <button class="pm-item pm-theme" type="button"><span>Dark mode</span><span class="pm-switch"></span></button>
+        <div class="pm-sep"></div>
+        <button class="pm-item" type="button"><span>Log out</span><span class="mi" style="font-size:16px">logout</span></button>
+      </div>
+    </div>
+  </aside>
+  <div class="shell-main">
+    <!-- ADS component: masthead (reused) -->
+    <header class="masthead">
+      <div class="mast-row">
+        <button class="mast-toggle" aria-label="Toggle menu" onclick="this.closest('.shell').classList.toggle('nav-open')"><span class="mi ic-open">menu</span><span class="mi ic-close">menu_open</span></button>
+        <div class="search">Ask Sunlight, or check a company…</div>
+        <div class="ticker">
+          <div class="track">
+            <span class="it"><b>Salesforce</b> <span class="th">Financial Domination</span> <span class="amt">$350M</span></span>
+            <span class="it"><b>US Bancorp</b> <span class="th">Financial Domination</span> <span class="amt">$269M</span></span>
+            <span class="it"><b>Visa</b> <span class="th">Financial Domination</span> <span class="amt">$168M</span></span>
+            <span class="it"><b>Abbott Laboratories</b> <span class="th">Financial Domination</span> <span class="amt">$253M</span></span>
+            <span class="it"><b>Salesforce</b> <span class="th">Financial Domination</span> <span class="amt">$350M</span></span>
+            <span class="it"><b>US Bancorp</b> <span class="th">Financial Domination</span> <span class="amt">$269M</span></span>
+            <span class="it"><b>Visa</b> <span class="th">Financial Domination</span> <span class="amt">$168M</span></span>
+            <span class="it"><b>Abbott Laboratories</b> <span class="th">Financial Domination</span> <span class="amt">$253M</span></span>
+          </div>
+        </div>
+        <button class="btn btn--primary btn--sm" data-href="#" style="flex:0 0 auto">Export brief</button>
+      </div>
+    </header>
+
+      <div class="wrap wrap-wide">
+
+        <!-- breadcrumb + matter stepper -->
+        <div class="dos-bar">
+          <span class="dos-crumb" data-href="./discover.html"><span class="mi">arrow_back</span> The universe</span>
+          <div class="dos-stepper">
+            <span class="step"><span class="mi">chevron_left</span> Prev matter</span>
+            <span class="step">Next matter <span class="mi">chevron_right</span></span>
+          </div>
+        </div>
+
+        <!-- NEW component: entity-masthead (identity + hero exposure) -->
+        <div class="dos-mast">
+          <div class="dos-id">
+            <span class="lg"><img src="./assets/logos/salesforce.ico" alt="Salesforce" /></span>
+            <div>
+              <h1>Salesforce</h1>
+              <div class="meta">Financial Domination · Investigation · California</div>
+              <div class="dos-chips">
+                <span class="tag-s high">Investigation</span>
+                <span class="tag-s norm">Financial Domination</span>
+                <span class="tag-s norm">CA · Federal</span>
+                <span class="tag-s high">Heaviest exposure</span>
+              </div>
+            </div>
+          </div>
+          <div class="dos-expo">
+            <div class="k">Modeled exposure</div>
+            <div class="v">$350M – $540M</div>
+            <div class="cf"><span class="conf"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span> Strong · 3 of 4</div>
+            <div class="note">modeled gross band · not risk-adjusted · as of Jun 2026</div>
+          </div>
+        </div>
+
+        <div class="dos-grid">
+          <!-- PRIMARY COLUMN -->
+          <div class="dos-main">
+
+            <!-- NEW component: range-bar -->
+            <section class="dos-sec">
+              <div class="sh"><h2>Exposure</h2><span class="note">low · modeled · high</span></div>
+              <div class="range">
+                <div class="track"><div class="fill" style="left:0;width:82%"></div><div class="mid" style="left:65%"></div></div>
+                <div class="scale"><span>$220M</span><span class="mv">midpoint $430M</span><span>$540M</span></div>
+              </div>
+              <div class="expo-parts">
+                <div class="p"><div class="pk">Pleaded matters</div><div class="pv">20 · 18 sized</div></div>
+                <div class="p"><div class="pk">Win probability</div><div class="pv">48%</div></div>
+                <div class="p"><div class="pk">Filing window</div><div class="pv">~14 months</div></div>
+              </div>
+            </section>
+
+            <!-- NEW component: thesis-callout (the ONE elevated surface) -->
+            <section class="thesis">
+              <div class="glow"></div>
+              <div class="eyebrow">The thesis</div>
+              <p>Modeled as a <b>strong finding</b> across the PPO-tier theory, with one carve-out:
+              the revenue-sharing arrangement narrows the gross band. <b>Firm up the carve-out</b>
+              before partner time is committed, and the modeled midpoint holds.</p>
+            </section>
+
+            <!-- NEW component: recommend-list -->
+            <section class="dos-sec">
+              <h2>Recommended next</h2>
+              <div class="recs">
+                <div class="rec primary">
+                  <span class="n">1</span>
+                  <div class="body">
+                    <div class="t">Resolve the revenue-sharing carve-out</div>
+                    <div class="d">Pull the master services agreement and confirm whether the carve-out is contractual or discretionary.</div>
+                    <div class="who"><span>Owner · Analyst</span><span>Effort · 2d</span></div>
+                  </div>
+                </div>
+                <div class="rec">
+                  <span class="n">2</span>
+                  <div class="body">
+                    <div class="t">Size the remaining 2 unsized matters</div>
+                    <div class="d">Two pleaded matters are unsized; sizing them tightens the band and the midpoint.</div>
+                    <div class="who"><span>Owner · Model</span><span>Effort · 1d</span></div>
+                  </div>
+                </div>
+                <div class="rec">
+                  <span class="n">3</span>
+                  <div class="body">
+                    <div class="t">Confirm jurisdiction posture</div>
+                    <div class="d">Validate federal vs. CA-state venue assumptions against the filing window.</div>
+                    <div class="who"><span>Owner · Counsel</span><span>Effort · 0.5d</span></div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- NEW component: evidence-table -->
+            <section class="dos-sec">
+              <div class="sh"><h2>Evidence</h2><span class="note">5 artifacts · 1 verified</span></div>
+              <table class="evtable">
+                <thead><tr><th>Artifact</th><th>Type</th><th>Supports</th><th class="r">Strength</th></tr></thead>
+                <tbody>
+                  <tr><td>Master services agreement (2023)</td><td class="ty">contract</td><td>Revenue-sharing carve-out</td><td class="r"><span class="tag-s high">High</span></td></tr>
+                  <tr><td>10-K segment disclosure</td><td class="ty">filing</td><td>Plan / vehicle scale</td><td class="r"><span class="tag-s norm">Medium</span></td></tr>
+                  <tr><td>Participant census extract</td><td class="ty">dataset</td><td>Affected participants</td><td class="r"><span class="tag-s norm">Medium</span></td></tr>
+                  <tr><td>Board minutes (Q2)</td><td class="ty">document</td><td>Discretion vs. duty</td><td class="r"><span class="tag-s low">Limited</span></td></tr>
+                  <tr><td>Comparable settlement (peer)</td><td class="ty">precedent</td><td>Recovery band</td><td class="r"><span class="tag-s norm">Medium</span></td></tr>
+                </tbody>
+              </table>
+            </section>
+          </div>
+
+          <!-- STICKY FACTS PANEL -->
+          <aside class="dos-aside">
+            <section class="dos-sec">
+              <h2>Key facts</h2>
+              <div class="facts">
+                <div class="fact"><span class="k">Plan / vehicle</span><span class="v">401(k) · PPO tier</span></div>
+                <div class="fact"><span class="k">Participants</span><span class="v">58,400</span></div>
+                <div class="fact"><span class="k">Plan assets</span><span class="v">$4.1B</span></div>
+                <div class="fact"><span class="k">Theory</span><span class="v">Financial Domination</span></div>
+                <div class="fact"><span class="k">Stage</span><span class="v">Investigation</span></div>
+                <div class="fact"><span class="k">Jurisdiction</span><span class="v">CA · Federal</span></div>
+              </div>
+            </section>
+
+            <section class="dos-sec">
+              <div class="sh"><h2>Comparable matters</h2></div>
+              <div class="cmp">
+                <div class="row"><span class="nm"><img src="./assets/logos/us-bancorp.ico" alt="" /> US Bancorp</span><span class="bd">$200M – $338M</span></div>
+                <div class="row"><span class="nm"><img src="./assets/logos/abbott.png" alt="" /> Abbott Laboratories</span><span class="bd">$190M – $316M</span></div>
+                <div class="row"><span class="nm"><img src="./assets/logos/visa.ico" alt="" /> Visa</span><span class="bd">$120M – $215M</span></div>
+              </div>
+            </section>
+
+            <!-- NEW component: action-stack (one primary, gold) -->
+            <section class="dos-sec">
+              <div class="actions">
+                <a class="btn btn--primary btn--block btn--sm" href="#">Open full brief</a>
+                <a class="btn btn--outline btn--block btn--sm" href="#">Add to compare</a>
+                <a class="btn btn--outline btn--block btn--sm" href="#">Request update</a>
+              </div>
+            </section>
+          </aside>
+        </div>
+
+      </div>
+  </div>
+  </div>
+  <script src="./nav.js"></script>
+</body>
+</html>

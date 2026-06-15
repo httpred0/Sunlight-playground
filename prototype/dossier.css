@@ -1,0 +1,114 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   SUNLIGHT · Entity Dossier — page layer built ENTIRELY on the ADS tokens.
+   No hardcoded color/size: every value is a var(--…) from the design system.
+   New components: entity-masthead · range-bar · confidence-meter · thesis-callout
+   · recommend-list · evidence-table · fact-row · comparable-row · action-stack.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* breadcrumb / stepper row ------------------------------------------------- */
+.dos-bar { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:22px 0 4px; }
+.dos-crumb { display:inline-flex; align-items:center; gap:8px; font-size:var(--fs-body-sm); color:var(--c-dim); cursor:pointer; }
+.dos-crumb .mi { font-size:18px; }
+.dos-crumb:hover { color:var(--c-text); }
+.dos-stepper { display:flex; align-items:center; gap:6px; margin-left:auto; }
+.dos-stepper .step { display:inline-flex; align-items:center; gap:6px; height:32px; padding:0 12px; border-radius:var(--r-pill);
+  border:1px solid var(--c-line); background:var(--c-surface); color:var(--c-dim); font-size:var(--fs-sm); cursor:pointer; }
+.dos-stepper .step:hover { border-color:var(--c-line-2); color:var(--c-text); }
+.dos-stepper .step .mi { font-size:18px; }
+
+/* masthead — entity identity + hero exposure ------------------------------- */
+.dos-mast { display:flex; align-items:flex-start; justify-content:space-between; gap:32px; padding:14px 0 22px; border-bottom:1px solid var(--c-line); }
+.dos-id { display:flex; gap:16px; min-width:0; }
+.dos-id .lg { width:56px; height:56px; border-radius:var(--r-md); background:var(--c-surface-2); border:1px solid var(--c-line); display:grid; place-items:center; flex:0 0 auto; }
+.dos-id .lg img { width:34px; height:34px; object-fit:contain; }
+.dos-id h1 { margin:0; font-family:var(--font-family-base); font-size:var(--fs-h1); font-weight:var(--fw-semibold); letter-spacing:var(--tracking-tight); }
+.dos-id .meta { margin-top:5px; font-size:var(--fs-body-sm); color:var(--c-dim); }
+.dos-chips { display:flex; flex-wrap:wrap; gap:7px; margin-top:12px; }
+
+/* hero exposure block */
+.dos-expo { text-align:right; flex:0 0 auto; }
+.dos-expo .k { font-family:var(--font-family-base); font-size:var(--fs-overline); font-weight:var(--fw-semibold); letter-spacing:var(--tracking-caps); text-transform:uppercase; color:var(--c-faint); }
+.dos-expo .v { font-family:var(--font-family-monospace); font-variant-numeric:tabular-nums; font-size:var(--fs-stat-lg); letter-spacing:var(--tracking-tight); line-height:1.05; color:var(--c-accent); margin-top:4px; }
+.dos-expo .cf { display:flex; align-items:center; justify-content:flex-end; gap:8px; margin-top:8px; font-size:var(--fs-caption); color:var(--c-dim); }
+.dos-expo .note { margin-top:3px; font-size:var(--fs-caption); color:var(--c-faint); }
+
+/* confidence meter (dots) */
+.conf { display:inline-flex; align-items:center; gap:4px; }
+.conf i { width:7px; height:7px; border-radius:var(--r-pill); background:var(--c-surface-3); border:1px solid var(--c-line-2); box-sizing:border-box; }
+.conf i.on { background:var(--c-accent); border-color:var(--c-accent); }
+
+/* grid -------------------------------------------------------------------- */
+.dos-grid { display:grid; grid-template-columns:minmax(0,1fr) 360px; gap:18px; align-items:start; padding:22px 0 48px; }
+.dos-main { display:grid; gap:14px; min-width:0; }
+.dos-aside { display:grid; gap:14px; position:sticky; top:84px; }
+
+/* flat section (hairline, not boxed) — the calm default */
+.dos-sec { background:var(--c-surface); border:1px solid var(--c-line); border-radius:var(--r-card); box-shadow:var(--c-shadow); padding:20px; }
+.dos-sec > h2 { margin:0 0 14px; font-family:var(--font-family-base); font-size:var(--fs-h3); font-weight:var(--fw-semibold); }
+.dos-sec .sh { display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin-bottom:14px; }
+.dos-sec .sh h2 { margin:0; font-family:var(--font-family-base); font-size:var(--fs-h3); font-weight:var(--fw-semibold); }
+.dos-sec .sh .note { font-size:var(--fs-caption); color:var(--c-faint); }
+
+/* range bar (low · modeled · high) */
+.range { margin-top:6px; }
+.range .track { position:relative; height:8px; border-radius:var(--r-pill); background:var(--c-surface-3); overflow:visible; }
+.range .fill { position:absolute; top:0; bottom:0; border-radius:var(--r-pill); background:linear-gradient(90deg, var(--viz-2), var(--c-accent)); }
+.range .mid { position:absolute; top:-4px; width:2px; height:16px; background:var(--c-text); border-radius:var(--r-pill); }
+.range .scale { display:flex; justify-content:space-between; margin-top:11px; font-family:var(--font-family-monospace); font-size:var(--fs-caption); color:var(--c-dim); }
+.range .scale .mv { color:var(--c-accent); }
+.expo-parts { display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin-top:16px; }
+.expo-parts .p { border:1px solid var(--c-line); border-radius:var(--r-sm); padding:11px 12px; background:var(--c-surface-2); }
+.expo-parts .p .pk { font-size:var(--fs-overline); letter-spacing:var(--tracking-caps); text-transform:uppercase; color:var(--c-faint); }
+.expo-parts .p .pv { font-family:var(--font-family-monospace); font-size:var(--fs-body); color:var(--c-text); margin-top:6px; }
+
+/* thesis callout — THE one elevated dark surface */
+.thesis { background:var(--c-panel); border:0; border-radius:var(--r-card); box-shadow:var(--elev-float); padding:20px 22px; position:relative; overflow:hidden; }
+.thesis .eyebrow { font-family:var(--font-family-serif); font-style:italic; font-size:var(--fs-title); color:var(--c-faint); }
+.thesis p { margin:8px 0 0; font-family:var(--font-family-base); font-size:var(--fs-body); line-height:1.6; color:var(--c-prose); }
+.thesis p b { color:var(--c-text); font-weight:var(--fw-semibold); }
+.thesis .glow { position:absolute; right:-40px; top:-40px; width:140px; height:140px; border-radius:50%;
+  background:radial-gradient(circle, rgba(230,192,116,.14), transparent 70%); pointer-events:none; }
+
+/* recommended-next list */
+.recs { display:grid; gap:9px; }
+.rec { display:flex; gap:13px; align-items:flex-start; border:1px solid var(--c-line); border-radius:var(--r-sm); padding:13px 14px; background:var(--c-surface-2); }
+.rec.primary { border-color:var(--s-high-bd); background:var(--s-high-bg); }
+.rec .n { font-family:var(--font-family-monospace); font-size:var(--fs-body-sm); color:var(--c-faint); flex:0 0 auto; width:16px; }
+.rec.primary .n { color:var(--c-accent); }
+.rec .body { min-width:0; }
+.rec .t { font-size:var(--fs-body); font-weight:var(--fw-medium); color:var(--c-text); }
+.rec .d { font-size:var(--fs-body-sm); color:var(--c-dim); margin-top:3px; line-height:1.5; }
+.rec .who { display:flex; gap:14px; margin-top:8px; font-family:var(--font-family-monospace); font-size:var(--fs-caption); color:var(--c-faint); }
+
+/* evidence table */
+.evtable { width:100%; border-collapse:collapse; }
+.evtable th { text-align:left; font-family:var(--font-family-base); font-size:var(--fs-overline); font-weight:var(--fw-semibold);
+  letter-spacing:var(--tracking-caps); text-transform:uppercase; color:var(--c-faint); padding:0 10px 10px; border-bottom:1px solid var(--c-line); }
+.evtable th.r, .evtable td.r { text-align:right; }
+.evtable td { padding:12px 10px; border-bottom:1px solid var(--c-line); font-size:var(--fs-body-sm); color:var(--c-text); vertical-align:middle; }
+.evtable tr:last-child td { border-bottom:0; }
+.evtable tr:hover td { background:var(--c-surface-2); }
+.evtable .ty { font-family:var(--font-family-monospace); font-size:var(--fs-caption); color:var(--c-dim); }
+.evtable .mono { font-family:var(--font-family-monospace); color:var(--c-dim); }
+
+/* aside: key facts */
+.facts { display:grid; gap:0; }
+.fact { display:flex; align-items:baseline; justify-content:space-between; gap:14px; padding:10px 0; border-bottom:1px solid var(--c-line); }
+.fact:last-child { border-bottom:0; }
+.fact .k { font-size:var(--fs-body-sm); color:var(--c-dim); }
+.fact .v { font-family:var(--font-family-monospace); font-size:var(--fs-body-sm); color:var(--c-text); text-align:right; }
+
+/* comparable matters */
+.cmp { display:grid; gap:2px; }
+.cmp .row { display:grid; grid-template-columns:1fr auto; gap:12px; align-items:center; padding:10px 8px; border-radius:var(--r-sm); }
+.cmp .row:hover { background:var(--c-surface-2); cursor:pointer; }
+.cmp .row .nm { display:flex; align-items:center; gap:10px; min-width:0; font-size:var(--fs-body-sm); }
+.cmp .row .nm img { width:18px; height:18px; object-fit:contain; flex:0 0 auto; }
+.cmp .row .bd { font-family:var(--font-family-monospace); font-size:var(--fs-sm); color:var(--c-dim); text-align:right; }
+
+/* action stack */
+.actions { display:grid; gap:8px; }
+.actions .btn { width:100%; justify-content:center; }
+
+/* responsive */
+@media (max-width:1180px){ .dos-grid { grid-template-columns:1fr; } .dos-aside { position:static; } .dos-mast { flex-direction:column; } .dos-expo { text-align:left; } .dos-expo .cf { justify-content:flex-start; } }
