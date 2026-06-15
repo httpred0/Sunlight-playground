@@ -3,8 +3,8 @@
     "name": "Sunlight Design System — Component Catalog",
     "description": "Tiered catalog for the Sunlight intelligence prototype (the 'console tier' on the token layer). Three tiers — atom (a single primitive shown with ALL its variants), molecule (a few atoms composed), organism (a full composed block / page region). Atoms carry a `variants` array of real-markup snippets the explorer renders as a gallery. Molecules/organisms carry `composes` (atom/molecule ids they're built from). Pair with tokens.json.",
     "tiers": { "atom": "indivisible primitive + all variants", "molecule": "small composition of atoms", "organism": "full block / region" },
-    "stylesheets": ["prototype/tokens.css", "prototype/elite.css", "prototype/console.css (console tier — primary)", "prototype/foundations.css (type/elevation/semantic/icons/light)", "prototype/dossier.css (entity dossier)", "prototype/book.css (the book — portfolio)", "prototype/research.css (research — theory catalog)"],
-    "pages": ["discover (dashboard)", "login", "dossier (entity dossier)", "book (the book — full portfolio table)", "research (the theory catalog)"],
+    "stylesheets": ["prototype/tokens.css", "prototype/elite.css", "prototype/console.css (console tier — primary)", "prototype/foundations.css (type/elevation/semantic/icons/light)", "prototype/dossier.css (entity dossier)", "prototype/book.css (the book — portfolio)", "prototype/research.css (research — theory catalog)", "prototype/opportunities.css (opportunities — command center)"],
+    "pages": ["discover (dashboard)", "login", "dossier (entity dossier)", "book (the book — full portfolio table)", "research (the theory catalog)", "opportunities (command center — Desk/Intake/Market/Sources)"],
     "scripts": ["prototype/nav.js ([data-href])", "discover.html inline (node-select, filters, dropdowns, hot-board hover)"]
   },
 
@@ -207,6 +207,27 @@
       ],
       "tokens": ["--c-accent on", "--c-line-2 off", "mono count"],
       "composedBy": ["theory-card"], "pages": "research" },
+
+    { "id": "labeled-bar", "name": "Labeled Bar", "tier": "atom",
+      "role": "Horizontal score bar — label + mono value over a gold-fill track. Conviction / scorer / market metrics.",
+      "anatomy": [".gbar > .top(.gl/.gv) + .gt > i[width%]"],
+      "variants": [
+        { "name": "high (99)", "html": "<div style=\"width:340px\"><div class=\"gbar\"><div class=\"top\"><span class=\"gl\">Harm severity / class size</span><span class=\"gv\">99</span></div><div class=\"gt\"><i style=\"width:99%\"></i></div></div></div>" },
+        { "name": "mid (58)", "html": "<div style=\"width:340px\"><div class=\"gbar\"><div class=\"top\"><span class=\"gl\">Cost-to-resolution favorability</span><span class=\"gv\">58</span></div><div class=\"gt\"><i style=\"width:58%\"></i></div></div></div>" }
+      ],
+      "tokens": ["--viz-2 → --c-accent fill", "--c-surface-3 track", "mono value"],
+      "composedBy": ["conviction-panel", "scorer-result", "market-aggregate"], "pages": "opportunities" },
+
+    { "id": "checklist-row", "name": "Checklist Row", "tier": "atom",
+      "role": "Status / nexus row — title + description with a met/not-indicated marker (or a checkbox in intake).",
+      "anatomy": [".chk-row(.box) > .body(.chk-mark? + .t/.d) + .st(.met)(.ln + .lbl)"],
+      "variants": [
+        { "name": "met", "html": "<div style=\"width:520px\"><div class=\"chk-row\"><div class=\"body\"><div><div class=\"t\">English anchor defendant</div><div class=\"d\">Parent domiciled in England.</div></div></div><div class=\"st met\"><span class=\"ln\"></span><span class=\"lbl\">Met</span></div></div></div>" },
+        { "name": "not indicated", "html": "<div style=\"width:520px\"><div class=\"chk-row\"><div class=\"body\"><div><div class=\"t\">Vedanta limb (ii): defective policies</div></div></div><div class=\"st\"><span class=\"ln\"></span><span class=\"lbl\">Not indicated</span></div></div></div>" },
+        { "name": "checkbox (on)", "html": "<div style=\"width:520px\"><div class=\"chk-row box\"><div class=\"body\"><span class=\"chk-mark on\"></span><div><div class=\"t\">Substantial-justice factor</div><div class=\"d\">Inability to fund in the foreign forum points to England.</div></div></div></div></div>" }
+      ],
+      "tokens": ["--s-low-fg met", "--c-line-2 unmet", "--c-text checkbox on"],
+      "composedBy": ["command-center"], "pages": "opportunities" },
 
     { "id": "range-bar", "name": "Range Bar", "tier": "atom",
       "role": "Low–modeled–high band with midpoint marker.",
@@ -427,6 +448,41 @@
       "composes": ["section-header"],
       "notes": "Exactly one elevated surface on the page — --c-ink-deep + --elev-float, gold-tinted glow.",
       "tokens": ["--c-ink-deep", "--elev-float", "Sora display h2", "--c-accent stats", "mono numbers"], "pages": "research" },
+
+    { "id": "matter-hero", "name": "Matter Hero", "tier": "molecule",
+      "role": "Desk's dark case header — badge + forum meta + matter title beside a conviction ring gauge, status chips, and a claim/capital/EV/p(win) stat row.",
+      "anatomy": [".op-hero (.htop(.id badge+meta, h1, .hchips) + ring-gauge) + .op-statrow"],
+      "composes": ["ring-gauge", "chip"],
+      "notes": "Dark elevated surface (--elev-float).", "tokens": ["--c-ink-deep gradient", "--elev-float", "--c-accent gauge", "mono stats"], "pages": "opportunities" },
+
+    { "id": "conviction-panel", "name": "Conviction Panel", "tier": "molecule",
+      "role": "Two-column score breakdown (Merits / Economic) of labeled bars with category means + legend.",
+      "anatomy": [".conv-head(legend) + .conv-cols > .conv-mean + .gbar…"],
+      "composes": ["labeled-bar"], "tokens": ["--c-accent bars", "Sora italic means"], "pages": "opportunities" },
+
+    { "id": "scorer", "name": "What-if Scorer", "tier": "molecule",
+      "role": "Intake — hypothetical inputs (form fields + nexus checklist) beside an indicative result (score, band chip, labeled bars, kernel gates, matched precedents, economics band).",
+      "anatomy": [".intake-grid > form card(field-grid + chk-rows) + result card(.score-big + tag-s + .sugg-grid + .gbar… + .kern-grid + .econ-band)"],
+      "composes": ["labeled-bar", "checklist-row", "chip", "input"],
+      "tokens": ["--fs-stat score", "fselect/finput", "--s-low band chip"], "pages": "opportunities" },
+
+    { "id": "market-aggregate", "name": "Market Aggregate", "tier": "molecule",
+      "role": "Market sizing — stat cards, by-harm / by-forum count bars, and a capital-vs-return deployment list.",
+      "anatomy": [".mkt-stats > .mkt-stat + .mkt-cols(.mkt-bar) + .deploy-row(.deploy-bars cap/adj)"],
+      "composes": ["chip"], "tokens": ["--c-text count bars", "--c-accent risk-adj", "mono numerals"], "pages": "opportunities" },
+
+    { "id": "source-registry", "name": "Source Registry", "tier": "molecule",
+      "role": "Sources — highest-signal lane card + ingestion table (ID · source · tier chip · feeds · stubbed status).",
+      "anatomy": [".signal-lane + .evtable (.tier chips + .chip-o feeds + tag-s ghost status)"],
+      "composes": ["table-row", "chip"], "tokens": ["--s-low primary/court tiers", "--c-surface-3 ngo/press"], "pages": "opportunities" },
+
+    { "id": "command-center", "name": "Command Center (Opportunities)", "tier": "organism",
+      "role": "The Opportunities page — a four-tab command surface: Desk (case + conviction + forum readiness), Intake (what-if scorer), Market (sizing), Sources (ingestion registry).",
+      "anatomy": [".cc-head(.cc-eye + .cc-tabbar > .cc-tab) + .cc-panel ×4"],
+      "composes": ["matter-hero", "conviction-panel", "scorer", "market-aggregate", "source-registry", "checklist-row", "labeled-bar"],
+      "states": ["tab active (.cc-tab.on / .cc-panel.on)"],
+      "interactions": ["tab switch (inline JS toggles panels)"],
+      "tokens": ["--c-accent active tab", "--c-surface cards"], "pages": "opportunities" },
 
     { "id": "login", "name": "Login", "tier": "organism",
       "role": "Auth split screen — brand panel + sign-in card.",

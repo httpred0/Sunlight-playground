@@ -12,7 +12,7 @@
     { "name": "scatter_plot", "use": "The Universe (active)", "on": "discover · rail" },
     { "name": "menu_book",    "use": "The Book",              "on": "discover · rail" },
     { "name": "manage_search","use": "Research",              "on": "discover · rail" },
-    { "name": "balance",      "use": "Legal theories",        "on": "discover · rail" },
+    { "name": "target",       "use": "Opportunities",         "on": "rail · command center" },
     { "name": "compare",      "use": "Compare",               "on": "discover · rail" },
     { "name": "description",  "use": "Evidence",              "on": "discover · rail" }
   ],
