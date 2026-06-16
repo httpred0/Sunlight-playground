@@ -671,7 +671,10 @@ body { background: var(--c-bg); background-image: radial-gradient(140% 90% at 50
     z-index:110; opacity:0; pointer-events:none; transition:opacity .22s var(--motion-ease-standard); }
   .shell.nav-open .nav-scrim { opacity:1; pointer-events:auto; }
   .mast-row { padding:0 12px; gap:10px; }
-  .mast-row .search { flex:1 1 auto; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  /* block layout so text-overflow:ellipsis applies to the placeholder (it doesn't
+     on a flex container's bare text node) */
+  .mast-row .search { flex:1 1 auto; min-width:0; display:block; line-height:36px;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .masthead .ticker { display:none; }            /* decorative marquee — drop on phones */
   .con-head { flex-wrap:wrap; gap:12px; padding:18px 0 14px; }
   /* every multi-column grid collapses to one column */
