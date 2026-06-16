@@ -334,6 +334,7 @@
   <div class="m-sheet" id="mSheet" aria-hidden="true">
     <div class="m-sheet-bar"><span class="m-sheet-title"></span><button class="m-sheet-x" aria-label="Close"><span class="mi">close</span></button></div>
     <div class="m-sheet-body"></div>
+    <div class="m-sheet-foot"></div>
   </div>
 
   <script>
@@ -540,17 +541,19 @@
     var isMobile = function () { return window.matchMedia('(max-width:640px)').matches; };
     var sheet = document.getElementById('mSheet'); if (!sheet) return;
     var body = sheet.querySelector('.m-sheet-body');
+    var foot = sheet.querySelector('.m-sheet-foot');
     var titleEl = sheet.querySelector('.m-sheet-title');
-    function openSheet(title, html) {
+    function openSheet(title, html, footHTML) {
       titleEl.textContent = title || '';
       body.innerHTML = html;
+      foot.innerHTML = footHTML || '';
       sheet.classList.add('open'); sheet.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
       body.scrollTop = 0;
     }
     function closeSheet() {
       sheet.classList.remove('open'); sheet.setAttribute('aria-hidden', 'true');
-      body.innerHTML = ''; document.body.style.overflow = '';
+      body.innerHTML = ''; foot.innerHTML = ''; document.body.style.overflow = '';
     }
     sheet.querySelector('.m-sheet-x').addEventListener('click', closeSheet);
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeSheet(); });
@@ -560,7 +563,10 @@
     document.querySelectorAll('.scatter-plot .node').forEach(function (n) {
       n.addEventListener('click', function () {
         if (!isMobile() || !fc) return;
-        openSheet('Selected matter', fc.outerHTML);
+        var clone = fc.cloneNode(true);
+        var act = clone.querySelector('.btn--primary'), footHTML = '';
+        if (act) { footHTML = act.outerHTML; var w = act.parentElement; (w && w !== clone ? w : act).remove(); }
+        openSheet('Selected matter', clone.outerHTML, footHTML);
       });
     });
 

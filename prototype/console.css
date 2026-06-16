@@ -643,7 +643,12 @@ body { background: var(--c-bg); background-image: radial-gradient(140% 90% at 50
 .m-sheet-x { width:38px; height:38px; border-radius:var(--r-md); border:1px solid rgba(20,32,27,.22); background:transparent; color:var(--c-text); display:grid; place-items:center; cursor:pointer; flex:0 0 auto; }
 .m-sheet-x .mi { font-size:22px; }
 .m-sheet-body { flex:1; overflow-y:auto; padding:16px; }
-.m-sheet-body .floatcard { width:auto !important; flex:none !important; box-shadow:none; }
+/* the matter card fills the sheet directly — no card chrome hugging it */
+.m-sheet-body .floatcard { width:auto !important; flex:none !important; border:0 !important; border-radius:0; box-shadow:none; padding:0; background:none; }
+/* bottom action bar — primary action pinned at the end for thumb reach */
+.m-sheet-foot { flex:0 0 auto; padding:14px 16px calc(14px + env(safe-area-inset-bottom)); border-top:1px solid var(--c-line); background:var(--c-bg); }
+.m-sheet-foot:empty { display:none; }
+.m-sheet-foot .btn { width:100%; height:48px; }
 /* connections list (theory → companies, vertical) */
 .conn-list { display:flex; flex-direction:column; }
 .conn-row { display:flex; align-items:center; gap:12px; padding:14px 4px; border-bottom:1px solid var(--c-line); }
